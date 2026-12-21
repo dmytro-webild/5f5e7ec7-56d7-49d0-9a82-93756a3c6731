@@ -221,7 +221,7 @@ const backgroundOf = (element: HTMLElement) => {
     if (color && color !== "transparent" && color !== "rgba(0, 0, 0, 0)") return color;
     node = node.parentElement;
   }
-  return "#0b0b0c";
+  return "#090809";
 };
 
 export default function LiquidGlassCarouselSection({
@@ -231,7 +231,7 @@ export default function LiquidGlassCarouselSection({
   description = "Photos bend and split into color as they slide through a custom glass lens.",
   items = DEFAULT_ITEMS,
   wheel = "horizontal",
-  lensColor = "#00ffff",
+  lensColor = "#ff1e27",
   ariaLabel = "Portfolio Carousel",
   className,
 }: LiquidGlassCarouselSectionProps) {
@@ -435,7 +435,7 @@ export default function LiquidGlassCarouselSection({
       widenCamera();
       const lensScene = new THREE.Scene();
       const lensCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-      const ringColor = lensColor || "#00ffff";
+      const ringColor = lensColor || "#ff1e27";
       const lensUniforms = {
         uTex: { value: rt.texture },
         uInner: { value: bufferW() / wideW() },
@@ -461,7 +461,7 @@ export default function LiquidGlassCarouselSection({
         uRimTangential: { value: 0.3 },
         uRimFreq1: { value: 2 },
         uRimFreq2: { value: 1 },
-        uBlueColor: { value: toColor(ringColor, "#00ffff") },
+        uBlueColor: { value: toColor(ringColor, "#ff1e27") },
         uRimLine: { value: 1 },
         uRimLinePos: { value: 0.488 },
         uRimLineWidth: { value: 0.003 },
