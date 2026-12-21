@@ -18,6 +18,10 @@ export default function Layout() {
               href: "#services"
             },
             {
+              name: "Portfolio",
+              href: "#portfolio"
+            },
+            {
               name: "Werkwijze",
               href: "#process-two-voice-steps"
             },
@@ -68,6 +72,10 @@ export default function Layout() {
             {
               label: "Diensten",
               href: "#services"
+            },
+            {
+              label: "Portfolio",
+              href: "#portfolio"
             },
             {
               label: "Over Daan",

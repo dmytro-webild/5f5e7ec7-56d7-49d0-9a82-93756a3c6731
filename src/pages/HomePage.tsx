@@ -1,5 +1,6 @@
 import HeroShrinkSignedCard from "@/components/sections/hero/HeroShrinkSignedCard";
 import ServicesSplitCoverSlide from "@/components/sections/features/ServicesSplitCoverSlide";
+import LiquidGlassCarouselSection from "@/components/sections/portfolio/LiquidGlassCarouselSection";
 import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoiceSteps";
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import AboutTwoVoiceStatement from "@/components/sections/about/AboutTwoVoiceStatement";
@@ -70,6 +71,66 @@ export default function HomePage() {
           coverImageAlt="Selective of a camera in the hand of a photographer"
           caption="Purmerend, 2026"
           linkText="Plan shoot"
+        />
+      </div>
+
+      <div id="portfolio" data-webild-section="LiquidGlassCarouselSection" data-webild-section-id="LiquidGlassCarouselSection-1" data-section="portfolio" data-scene>
+        <LiquidGlassCarouselSection
+          eyebrow="Cinematisch Portfolio"
+          title="Recente"
+          serifTitle="Projecten"
+          description="Beelden buigen en breken in kleur terwijl ze door het glazen element glijden."
+          lensColor="#00ffff"
+          items={[
+            {
+              image: "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
+              fallbackImage: "https://img.b2bpic.net/free-photo/man-holding-red-smoke-grenade_410324-47.jpg",
+              title: "Yellow Claw",
+              subtitle: "Solar Weekend & Mainstage Tour",
+              alt: "Man holding red smoke grenade",
+              href: "#contact-form-portrait",
+            },
+            {
+              image: "https://visualsofdaan.nl/media/artiest/lies.jpg",
+              fallbackImage: "https://img.b2bpic.net/free-photo/close-up-lights-purple-flash_23-2147798903.jpg",
+              title: "Lies Zhara",
+              subtitle: "Freshtival 2026 Aftermovie",
+              alt: "Close-up lights on purple flash",
+              href: "#contact-form-portrait",
+            },
+            {
+              image: "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
+              fallbackImage: "https://img.b2bpic.net/free-photo/portrait-fabulous-drag-queen-with-blonde-wig_23-2149138206.jpg",
+              title: "Russo",
+              subtitle: "Hello Festival Live Experience",
+              alt: "Portrait of fabulous drag queen with a blonde wig",
+              href: "#contact-form-portrait",
+            },
+            {
+              image: "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
+              fallbackImage: "https://img.b2bpic.net/free-photo/blue-holi-color-crowd_23-2148129375.jpg",
+              title: "Marc Floor",
+              subtitle: "TivoliVredenburg Concert Coverage",
+              alt: "Blue holi color over the crowd",
+              href: "#contact-form-portrait",
+            },
+            {
+              image: "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
+              fallbackImage: "https://img.b2bpic.net/free-photo/concert-crowd_23-2151953443.jpg",
+              title: "Nordin Blessing",
+              subtitle: "Matrixx At The Park",
+              alt: "Concert crowd",
+              href: "#contact-form-portrait",
+            },
+            {
+              image: "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
+              fallbackImage: "https://img.b2bpic.net/free-photo/press-reporter-fallowing-leads-case_23-2149579757.jpg",
+              title: "Smeltkroes Festival",
+              subtitle: "Stadsfestival Hoogeveen Aftermovie",
+              alt: "Press reporter fallowing leads in a case",
+              href: "#contact-form-portrait",
+            },
+          ]}
         />
       </div>
 
