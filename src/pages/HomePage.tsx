@@ -1,0 +1,261 @@
+import HeroShrinkSignedCard from "@/components/sections/hero/HeroShrinkSignedCard";
+import ServicesSplitCoverSlide from "@/components/sections/features/ServicesSplitCoverSlide";
+import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoiceSteps";
+import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
+import AboutTwoVoiceStatement from "@/components/sections/about/AboutTwoVoiceStatement";
+import TestimonialFanStack from "@/components/sections/testimonial/TestimonialFanStack";
+import ContactFormPortrait from "@/components/sections/contact/ContactFormPortrait";
+import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
+import LoaderMonogramDraw from "@/components/loaders/LoaderMonogramDraw";
+
+export default function HomePage() {
+  return (
+    <>
+      <ContourLinesBackground
+        className="text-foreground/8"
+      />
+
+      <LoaderMonogramDraw
+        label="DaanVisuals"
+        onComplete={() => {}}
+      />
+
+      <div id="hero" data-webild-section="HeroShrinkSignedCard" data-webild-section-id="HeroShrinkSignedCard-1" data-section="hero" data-scene>
+        <HeroShrinkSignedCard
+          introDelay={2.6}
+          eyebrow="Beeld dat blijft hangen."
+          title="DaanVisuals"
+          serifTitle="Videograaf in Purmerend"
+          primaryButton={{
+            text: "Plan een kennismaking",
+            href: "#contact-form-portrait"
+          }}
+          secondaryButton={{
+            text: "Geluid aan",
+            href: "#hero"
+          }}
+          imageSrc="https://img.b2bpic.net/free-photo/close-up-wall-with-dark-shadows_122409-78.jpg"
+          imageAlt="abstract dark cinematic background"
+          marquee={[
+            "Voor anderen een beeld",
+            "Voor ons een cinematisch verhaal"
+          ]}
+          ariaLabel="Introductie"
+        />
+      </div>
+
+      <div id="services" data-webild-section="ServicesSplitCoverSlide" data-webild-section-id="ServicesSplitCoverSlide-1" data-section="services" data-scene>
+        <ServicesSplitCoverSlide
+          items={[
+            {
+              serif: "Mijn",
+              title: "VIDEO",
+              description: "Cinematografische beelden met de juiste emotie.",
+              imageSrc: "https://img.b2bpic.net/free-photo/view-photographer-taking-portraits-woman-with-overweight-sports-field-park_1268-24527.jpg",
+              imageAlt: "View of a photographer taking portraits of a woman with overweight on a sports field in a park",
+              href: "#contact-form-portrait",
+              linkText: "Plan shoot"
+            },
+            {
+              serif: "Mijn",
+              title: "FOTO",
+              description: "Sprekend beeldmateriaal voor jouw merk.",
+              imageSrc: "https://img.b2bpic.net/free-photo/portrait-happy-young-man-tourists-with-camera-mountain_1150-1973.jpg",
+              imageAlt: "Portrait of happy young man, tourists with camera in mountain.",
+              href: "#contact-form-portrait",
+              linkText: "Plan shoot"
+            }
+          ]}
+          coverImageSrc="https://img.b2bpic.net/free-photo/selective-camera-hand-photographer_181624-60344.jpg"
+          coverImageAlt="Selective of a camera in the hand of a photographer"
+          caption="Purmerend, 2026"
+          linkText="Plan shoot"
+        />
+      </div>
+
+      <div id="process-two-voice-steps" data-webild-section="ProcessTwoVoiceSteps" data-webild-section-id="ProcessTwoVoiceSteps-1" data-section="process-two-voice-steps">
+        <ProcessTwoVoiceSteps
+          title="Mijn"
+          serifTitle="Werkwijze"
+          items={[
+            {
+              title: "Afstemmen",
+              description: "We bespreken het doel, de gewenste sfeer en de planning van de productie."
+            },
+            {
+              title: "Voorbereiden",
+              description: "Het script, de apparatuur en locatie-inspectie worden tot in detail geregeld."
+            },
+            {
+              title: "Filmen",
+              description: "Met professionele camera's en FPV-drones vangen we beelden die bijblijven."
+            },
+            {
+              title: "Monteren",
+              description: "Kleurcorrectie, geluidsontwerp en de finale oplevering in het gewenste formaat."
+            }
+          ]}
+        />
+      </div>
+
+      <div id="pricing-silver-tiers" data-webild-section="PricingSilverTiers" data-webild-section-id="PricingSilverTiers-1" data-section="pricing-silver-tiers">
+        <PricingSilverTiers
+          heavyTitle="Pakketten"
+          serifTitle="en tarieven"
+          items={[
+            {
+              name: "Vastgoed",
+              price: "Op maat",
+              period: "per project",
+              description: "Voor makelaars en vastgoedontwikkelaars.",
+              features: [
+                "Architectuur- en interieurfotografie",
+                "Hoogte- en FPV dronebeelden",
+                "360° virtuele rondleiding",
+                "Social media formats"
+              ],
+              cta: {
+                text: "Offerte aanvragen",
+                href: "#contact-form-portrait"
+              }
+            },
+            {
+              name: "Events & Festivals",
+              price: "Op maat",
+              period: "per event",
+              description: "Aftermovies en sfeerimpressies.",
+              featured: true,
+              badge: "Meest gekozen",
+              features: [
+                "Full-HD en 4K videografie",
+                "Dynamische FPV drone shots",
+                "Snelle oplevering van highlights",
+                "Reels en TikTok edities"
+              ],
+              cta: {
+                text: "Plan kennismaking",
+                href: "#contact-form-portrait"
+              }
+            },
+            {
+              name: "Commercieel",
+              price: "Op maat",
+              period: "per traject",
+              description: "Bedrijfsvideo's en merkcontent.",
+              features: [
+                "Concept en storyboarding",
+                "Volledige shoot en regie",
+                "Montage en color grading",
+                "Gelicentieerde muziek en audio"
+              ],
+              cta: {
+                text: "Offerte aanvragen",
+                href: "#contact-form-portrait"
+              }
+            }
+          ]}
+        />
+      </div>
+
+      <div id="about" data-webild-section="AboutTwoVoiceStatement" data-webild-section-id="AboutTwoVoiceStatement-1" data-section="about">
+        <AboutTwoVoiceStatement
+          monogram="DV"
+          label="Over Daan"
+          text="Ik help bedrijven hun verhaal te vertellen met krachtige beelden."
+          serifWords={[
+            "verhaal",
+            "beelden"
+          ]}
+        />
+      </div>
+
+      <div id="testimonial" data-webild-section="TestimonialFanStack" data-webild-section-id="TestimonialFanStack-1" data-section="testimonial">
+        <TestimonialFanStack
+          monogram="DaanVisuals"
+          heavyTitle="Ervaringen"
+          serifTitle="van partners"
+          items={[
+            {
+              quote: "De video's van de woningen zorgen direct voor meer kijkers. Strak en sfeervol gefilmd.",
+              name: "Iris Visser",
+              role: "Makelaar, Purmerend",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-view-black-woman-smile-camera_197531-33139.jpg",
+              imageAlt: "Close up view of black woman smile at camera"
+            },
+            {
+              quote: "Onze festival aftermovie legde de sfeer perfect vast. Fijne communicatie en snel geleverd.",
+              name: "Eva Meijer",
+              role: "Eventorganisator",
+              imageSrc: "https://img.b2bpic.net/free-photo/business-caucasian-young-brunette-girl-looks-screen-tablet-holding-her-hands-sitting-outdoors-concept-selfdevelopment_197531-32606.jpg",
+              imageAlt: "Business caucasian young brunette girl looks at screen of tablet holding in her hands sitting outdoors Concept of selfdevelopment"
+            },
+            {
+              quote: "Daan denkt echt mee over de visuele stijl van ons merk. De beelden zijn van topkwaliteit.",
+              name: "Stijn Mulder",
+              role: "Marketing Manager",
+              imageSrc: "https://img.b2bpic.net/free-photo/man-portrait-posing-loft-modern-space_158595-5362.jpg",
+              imageAlt: "Man portrait posing in a loft modern space"
+            },
+            {
+              quote: "Prachtige dronebeelden voor ons project. Daan werkt erg professioneel en flexibel.",
+              name: "Noor Smit",
+              role: "Gemeente Purmerend",
+              imageSrc: "https://img.b2bpic.net/free-photo/concerned-girl-glasses-look-camera-confused-working-laptop-having-trouble-with-computer-sta_1258-152565.jpg",
+              imageAlt: "Concerned girl in glasses look at camera confused working on laptop having trouble with computer sta"
+            },
+            {
+              quote: "De 360 graden beelden gaven onze locatie precies de uitstraling die we zochten.",
+              name: "Thijs Peters",
+              role: "Festivalproducent",
+              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-smiley-man-holding-camera_23-2148999107.jpg",
+              imageAlt: "Medium shot smiley man holding camera"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="contact-form-portrait" data-webild-section="ContactFormPortrait" data-webild-section-id="ContactFormPortrait-1" data-section="contact-form-portrait">
+        <ContactFormPortrait
+          heavyTitle="Neem contact"
+          serifTitle="op met Daan"
+          fields={[
+            {
+              name: "name",
+              label: "Naam",
+              type: "text",
+              required: true
+            },
+            {
+              name: "email",
+              label: "E-mailadres",
+              type: "email",
+              required: true
+            },
+            {
+              name: "project_type",
+              label: "Type project",
+              type: "text",
+              required: false
+            },
+            {
+              name: "date",
+              label: "Gewenste datum",
+              type: "text",
+              required: false
+            },
+            {
+              name: "message",
+              label: "Bericht",
+              type: "textarea",
+              required: true
+            }
+          ]}
+          submitText="Verstuur bericht"
+          successText="Bedankt! Ik neem binnen één werkdag contact met je op."
+          sendingText="Versturen..."
+          errorText="Er is iets misgegaan. Probeer het opnieuw."
+        />
+      </div>
+    </>
+  );
+}
