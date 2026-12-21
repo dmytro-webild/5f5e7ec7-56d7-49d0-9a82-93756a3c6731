@@ -61,7 +61,7 @@ export default function Layout() {
         <FooterTabPanel
           titleHeavy="Beeld dat"
           titleSerif="blijft hangen."
-          imageSrc="https://img.b2bpic.net/free-photo/portrait-bearded-young-reporter-with-photo-camera-dark-photo-studio_613910-12968.jpg"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg"
           imageAlt="Portret van Daan, videograaf en fotograaf bij DaanVisuals in Purmerend"
           pagesTitle="Navigatie"
           pages={[
