@@ -25,7 +25,7 @@ export default function HomePage() {
         <ScreenWellHero
           eyebrow="Beeld dat blijft hangen."
           title="DaanVisuals"
-          serifTitle="Videograaf in Purmerend"
+          serifTitle="Videograaf "
           primaryButton={{
             text: "Plan een kennismaking",
             href: "#contact-form-portrait"
