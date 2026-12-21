@@ -80,7 +80,7 @@ export default function HomePage() {
           title="Recente"
           serifTitle="Projecten"
           description="Beelden buigen en breken in kleur terwijl ze door het glazen element glijden."
-          lensColor="#00ffff"
+          lensColor="#ff1e27"
           items={[
             {
               image: "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
