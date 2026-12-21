@@ -40,15 +40,15 @@ export default function HomePage() {
           ]}
           screens={[
             "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
-            "video://cinematic festival mainstage concert aftermovie videography",
+            "https://videos.pexels.com/video-files/40923817/17497456_1280_720_60fps.mp4",
             "https://visualsofdaan.nl/media/artiest/lies.jpg",
-            "video://fpv drone camera flight over event crowd",
+            "https://videos.pexels.com/video-files/3917517/3917517-sd_960_506_25fps.mp4",
             "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
-            "video://photographer filming live concert show with professional camera",
+            "https://videos.pexels.com/video-files/40923817/17497456_1280_720_60fps.mp4",
             "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
-            "video://cinematic festival crowd party video",
+            "https://videos.pexels.com/video-files/3917517/3917517-sd_960_506_25fps.mp4",
             "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
-            "video://videographer recording event highlights with camera",
+            "https://videos.pexels.com/video-files/40923817/17497456_1280_720_60fps.mp4",
             "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
             "https://img.b2bpic.net/free-photo/selective-camera-hand-photographer_181624-60344.jpg"
           ]}
