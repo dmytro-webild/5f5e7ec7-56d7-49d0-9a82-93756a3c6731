@@ -90,7 +90,7 @@ export default function Layout() {
           socials={[
             {
               label: "Instagram",
-              href: "https://instagram.com/daanvisuals"
+              href: "https://www.instagram.com/anamorphia.nl/"
             },
             {
               label: "LinkedIn",
