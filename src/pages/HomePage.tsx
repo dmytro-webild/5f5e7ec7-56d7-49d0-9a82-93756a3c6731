@@ -1,5 +1,6 @@
 import HeroShrinkSignedCard from "@/components/sections/hero/HeroShrinkSignedCard";
 import ServicesSplitCoverSlide from "@/components/sections/features/ServicesSplitCoverSlide";
+import LiquidGlassCarouselSection from "@/components/sections/portfolio/LiquidGlassCarouselSection";
 import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoiceSteps";
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import AboutTwoVoiceStatement from "@/components/sections/about/AboutTwoVoiceStatement";
@@ -70,6 +71,66 @@ export default function HomePage() {
           coverImageAlt="Selective of a camera in the hand of a photographer"
           caption="Purmerend, 2026"
           linkText="Plan shoot"
+        />
+      </div>
+
+      <div id="portfolio" data-webild-section="LiquidGlassCarouselSection" data-webild-section-id="LiquidGlassCarouselSection-1" data-section="portfolio" data-scene>
+        <LiquidGlassCarouselSection
+          eyebrow="Cinematisch Portfolio"
+          title="Recente"
+          serifTitle="Projecten"
+          description="Beelden buigen en breken in kleur terwijl ze door het glazen element glijden."
+          lensColor="#00ffff"
+          items={[
+            {
+              image: "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
+              fallbackImage: "photo://yellow claw festival dj stage pyro smoke crowd aftermovie",
+              title: "Yellow Claw",
+              subtitle: "Solar Weekend & Mainstage Tour",
+              alt: "Yellow Claw live optreden gefilmd door DaanVisuals",
+              href: "#contact-form-portrait",
+            },
+            {
+              image: "https://visualsofdaan.nl/media/artiest/lies.jpg",
+              fallbackImage: "photo://music festival stage lights crowd night videography",
+              title: "Lies Zhara",
+              subtitle: "Freshtival 2026 Aftermovie",
+              alt: "Lies Zhara op Freshtival gefilmd door DaanVisuals",
+              href: "#contact-form-portrait",
+            },
+            {
+              image: "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
+              fallbackImage: "photo://concert stage performance singer lights smoke",
+              title: "Russo",
+              subtitle: "Hello Festival Live Experience",
+              alt: "Russo op Hello Festival",
+              href: "#contact-form-portrait",
+            },
+            {
+              image: "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
+              fallbackImage: "photo://live music concert audience hands up stage lighting",
+              title: "Marc Floor",
+              subtitle: "TivoliVredenburg Concert Coverage",
+              alt: "Marc Floor in TivoliVredenburg",
+              href: "#contact-form-portrait",
+            },
+            {
+              image: "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
+              fallbackImage: "photo://festival crowd cheering artist performance stage",
+              title: "Nordin Blessing",
+              subtitle: "Matrixx At The Park",
+              alt: "Nordin Blessing bij Matrixx at the Park",
+              href: "#contact-form-portrait",
+            },
+            {
+              image: "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
+              fallbackImage: "photo://event video production camera setup lighting",
+              title: "Smeltkroes Festival",
+              subtitle: "Stadsfestival Hoogeveen Aftermovie",
+              alt: "Smeltkroes Stadsfestival Hoogeveen",
+              href: "#contact-form-portrait",
+            },
+          ]}
         />
       </div>
 
