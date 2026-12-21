@@ -80,7 +80,7 @@ export default function HomePage() {
           ]}
           coverImageSrc="https://img.b2bpic.net/free-photo/selective-camera-hand-photographer_181624-60344.jpg"
           coverImageAlt="Selective of a camera in the hand of a photographer"
-          caption="Purmerend, 2026"
+          caption="Daanvisuals, 2026"
           linkText="Plan shoot"
         />
       </div>
