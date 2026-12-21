@@ -1,4 +1,4 @@
-import HeroShrinkSignedCard from "@/components/sections/hero/HeroShrinkSignedCard";
+import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import ServicesSplitCoverSlide from "@/components/sections/features/ServicesSplitCoverSlide";
 import LiquidGlassCarouselSection from "@/components/sections/portfolio/LiquidGlassCarouselSection";
 import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoiceSteps";
@@ -21,9 +21,8 @@ export default function HomePage() {
         onComplete={() => {}}
       />
 
-      <div id="hero" data-webild-section="HeroShrinkSignedCard" data-webild-section-id="HeroShrinkSignedCard-1" data-section="hero" data-scene>
-        <HeroShrinkSignedCard
-          introDelay={2.6}
+      <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
+        <ScreenWellHero
           eyebrow="Beeld dat blijft hangen."
           title="DaanVisuals"
           serifTitle="Videograaf in Purmerend"
@@ -32,16 +31,28 @@ export default function HomePage() {
             href: "#contact-form-portrait"
           }}
           secondaryButton={{
-            text: "Geluid aan",
-            href: "#hero"
+            text: "Bekijk portfolio",
+            href: "#portfolio"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/close-up-wall-with-dark-shadows_122409-78.jpg"
-          imageAlt="abstract dark cinematic background"
           marquee={[
             "Voor anderen een beeld",
             "Voor ons een cinematisch verhaal"
           ]}
-          ariaLabel="Introductie"
+          screens={[
+            "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
+            "video://cinematic festival mainstage concert aftermovie videography",
+            "https://visualsofdaan.nl/media/artiest/lies.jpg",
+            "video://fpv drone camera flight over event crowd",
+            "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
+            "video://photographer filming live concert show with professional camera",
+            "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
+            "video://cinematic festival crowd party video",
+            "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
+            "video://videographer recording event highlights with camera",
+            "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
+            "https://img.b2bpic.net/free-photo/selective-camera-hand-photographer_181624-60344.jpg"
+          ]}
+          ariaLabel="Introductie videografie tunnel"
         />
       </div>
 
