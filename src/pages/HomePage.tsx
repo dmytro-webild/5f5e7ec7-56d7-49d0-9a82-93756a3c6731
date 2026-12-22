@@ -167,7 +167,7 @@ export default function HomePage() {
           items={[
             {
               type: "video",
-              link: "https://jouwserver.nl/video1.mp4",
+              link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980971791-l3uaoo14.mp4",
               poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
               titel: "Promo - Pick It up",
             },

@@ -26,7 +26,7 @@ export interface FullWidthMediaSliderSectionProps {
 const DEFAULT_FULL_WIDTH_MEDIA_ITEMS: FullWidthMediaItem[] = [
   {
     type: "video",
-    link: "https://jouwserver.nl/video1.mp4",
+    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980971791-l3uaoo14.mp4",
     poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
     titel: "Cinematic Highlights 2026",
   },
@@ -116,6 +116,12 @@ const FALLBACK_IMAGES = [
   "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
 ];
 
+const isVideoItem = (item?: FullWidthMediaItem) => {
+  if (!item) return false;
+  if (item.type === "video") return true;
+  return !!item.link && /\.(?:mp4|webm|mov|m4v|ogv|ogg)(?:$|[?#&])/i.test(item.link);
+};
+
 export default function FullWidthMediaSliderSection({
   eyebrow = "Media Showcase",
   title = "Full Width",
@@ -172,7 +178,7 @@ export default function FullWidthMediaSliderSection({
 
   useEffect(() => {
     const currentItem = activeItems[currentIndex];
-    const isVideo = currentItem?.type === "video";
+    const isVideo = isVideoItem(currentItem);
 
     Object.entries(videoRefs.current).forEach(([key, videoEl]) => {
       const idx = Number(key);
@@ -280,7 +286,7 @@ export default function FullWidthMediaSliderSection({
             style={{ transform: `translateX(-${currentIndex * 100}%)` }}
           >
             {activeItems.map((item, idx) => {
-              const isVideo = item.type === "video";
+              const isVideo = isVideoItem(item);
               const isVisible = idx === currentIndex;
               const shouldLoad = isVisibleOrNext(idx);
               const fallbackPoster = FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length];
@@ -383,7 +389,7 @@ export default function FullWidthMediaSliderSection({
           </button>
 
           {/* Sound Toggle */}
-          {currentItem?.type === "video" && (
+          {isVideoItem(currentItem) && (
             <button
               type="button"
               onClick={toggleMute}
