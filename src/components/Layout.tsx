@@ -8,6 +8,7 @@ export default function Layout() {
       <header data-webild-section="Header">
         <NavbarMonogramSilver
           brand="DaanVisuals"
+          logoSrc="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797982180438-mbwca4og.png"
           navItems={[
             {
               name: "Showreel",
