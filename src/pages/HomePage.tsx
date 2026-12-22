@@ -41,15 +41,15 @@ export default function HomePage() {
           ]}
           screens={[
             "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
-            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797964414356-kq0i1zup.mp4",
+            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
             "https://visualsofdaan.nl/media/artiest/lies.jpg",
             "https://videos.pexels.com/video-files/3917517/3917517-sd_960_506_25fps.mp4",
             "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
-            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797964414356-kq0i1zup.mp4",
+            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
             "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
             "https://videos.pexels.com/video-files/3917517/3917517-sd_960_506_25fps.mp4",
             "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
-            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797964414356-kq0i1zup.mp4",
+            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
             "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
             "https://img.b2bpic.net/free-photo/selective-camera-hand-photographer_181624-60344.jpg"
           ]}
