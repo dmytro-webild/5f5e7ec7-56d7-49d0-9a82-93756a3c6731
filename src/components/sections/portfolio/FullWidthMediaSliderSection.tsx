@@ -104,7 +104,7 @@ const DEFAULT_FULL_WIDTH_MEDIA_ITEMS: FullWidthMediaItem[] = [
 const FALLBACK_VIDEOS = [
   "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980671409-w95rxeg3.mp4",
   "https://videos.pexels.com/video-files/3917517/3917517-sd_960_506_25fps.mp4",
-  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797969453846-2pgklgvm.mp4",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980848104-88et9gdd.mp4",
 ];
 
 const FALLBACK_IMAGES = [
