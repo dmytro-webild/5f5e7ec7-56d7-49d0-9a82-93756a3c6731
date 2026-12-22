@@ -220,7 +220,7 @@ export default function HomePage() {
               type: "video",
               link: "https://jouwserver.nl/video7.mp4",
               poster: "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
-              titel: "Artist Portrait & Shoot",
+              titel: "Promo - Pick It Up",
             },
             {
               type: "video",
