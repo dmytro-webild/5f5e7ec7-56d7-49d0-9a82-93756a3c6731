@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import JetexTitle from "@/components/kit/JetexTitle";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Film } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -15,6 +15,8 @@ export interface LiquidGlassItem {
   subtitle?: string;
   alt?: string;
   href?: string;
+  videoSrc?: string;
+  posterSrc?: string;
 }
 
 export interface LiquidGlassCarouselSectionProps {
@@ -37,6 +39,8 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     subtitle: "Solar Weekend & Mainstage Tour",
     alt: "Long hair artist holding hands in the air on stage",
     href: "#contact-form-portrait",
+    videoSrc: "https://jouwserver.nl/video.mp4",
+    posterSrc: "https://jouwserver.nl/poster.jpg",
   },
   {
     image: "https://visualsofdaan.nl/media/artiest/lies.jpg",
@@ -45,6 +49,8 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     subtitle: "Freshtival 2026 Aftermovie",
     alt: "Abstract bokeh background with colorful lights",
     href: "#contact-form-portrait",
+    videoSrc: "https://jouwserver.nl/video.mp4",
+    posterSrc: "https://jouwserver.nl/poster.jpg",
   },
   {
     image: "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
@@ -53,6 +59,8 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     subtitle: "Hello Festival Live Experience",
     alt: "Band on the stage with guitarist and vocalist",
     href: "#contact-form-portrait",
+    videoSrc: "https://jouwserver.nl/video.mp4",
+    posterSrc: "https://jouwserver.nl/poster.jpg",
   },
   {
     image: "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
@@ -61,6 +69,8 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     subtitle: "TivoliVredenburg Concert Coverage",
     alt: "Young couple spending time together at night",
     href: "#contact-form-portrait",
+    videoSrc: "https://jouwserver.nl/video.mp4",
+    posterSrc: "https://jouwserver.nl/poster.jpg",
   },
   {
     image: "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
@@ -69,6 +79,8 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     subtitle: "Matrixx At The Park",
     alt: "High angle rebellious granny having fun",
     href: "#contact-form-portrait",
+    videoSrc: "https://jouwserver.nl/video.mp4",
+    posterSrc: "https://jouwserver.nl/poster.jpg",
   },
   {
     image: "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
@@ -77,6 +89,8 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     subtitle: "Stadsfestival Hoogeveen Aftermovie",
     alt: "View of black and white light projector for theatre",
     href: "#contact-form-portrait",
+    videoSrc: "https://jouwserver.nl/video.mp4",
+    posterSrc: "https://jouwserver.nl/poster.jpg",
   },
 ];
 
@@ -900,6 +914,41 @@ export default function LiquidGlassCarouselSection({
             </div>
           </>
         )}
+      </div>
+
+      {/* Featured Video Embed Showcase for Portfolio */}
+      <div className="relative z-10 mt-8 mx-auto w-[var(--container)] max-w-4xl px-4">
+        <div className="group relative overflow-hidden rounded-[var(--radius-card)] bg-card/80 p-4 sm:p-6 shadow-[0_1.5rem_3rem_-1.5rem_color-mix(in_srgb,var(--secondary-foreground)_45%,transparent)] border border-border/40">
+          <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[var(--label-tracking)] text-primary flex items-center gap-2">
+                <Film className="size-3.5 inline-block" /> Voorbeeld Portfolio Video
+              </p>
+              <h3 className="font-serif text-[length:var(--text-h3)] text-foreground">
+                {current?.title ? `${current.title} — Video Highlight` : "Portfolio Video Preview"}
+              </h3>
+            </div>
+            {current?.subtitle && (
+              <span className="font-mono text-xs text-foreground/70 uppercase tracking-wider bg-secondary/30 px-3 py-1 rounded-full border border-border/30">
+                {current.subtitle}
+              </span>
+            )}
+          </div>
+
+          <div className="relative overflow-hidden rounded-[var(--radius-image)] border border-border/30 bg-black">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster={current?.posterSrc || current?.image || "https://jouwserver.nl/poster.jpg"}
+              className="w-full h-auto rounded-[var(--radius-image)] object-cover shadow-inner"
+              style={{ width: "100%", height: "auto", aspectRatio: "16/9" }}
+            >
+              <source src={current?.videoSrc || "https://jouwserver.nl/video.mp4"} type="video/mp4" />
+              <source src="https://videos.pexels.com/video-files/40923817/17497456_1280_720_60fps.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -100,6 +100,8 @@ export default function HomePage() {
               subtitle: "Solar Weekend & Mainstage Tour",
               alt: "Man holding red smoke grenade",
               href: "#contact-form-portrait",
+              videoSrc: "https://jouwserver.nl/video.mp4",
+              posterSrc: "https://jouwserver.nl/poster.jpg",
             },
             {
               image: "https://visualsofdaan.nl/media/artiest/lies.jpg",
@@ -108,6 +110,8 @@ export default function HomePage() {
               subtitle: "Freshtival 2026 Aftermovie",
               alt: "Close-up lights on purple flash",
               href: "#contact-form-portrait",
+              videoSrc: "https://jouwserver.nl/video.mp4",
+              posterSrc: "https://jouwserver.nl/poster.jpg",
             },
             {
               image: "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
@@ -116,6 +120,8 @@ export default function HomePage() {
               subtitle: "Hello Festival Live Experience",
               alt: "Portrait of fabulous drag queen with a blonde wig",
               href: "#contact-form-portrait",
+              videoSrc: "https://jouwserver.nl/video.mp4",
+              posterSrc: "https://jouwserver.nl/poster.jpg",
             },
             {
               image: "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
@@ -124,6 +130,8 @@ export default function HomePage() {
               subtitle: "TivoliVredenburg Concert Coverage",
               alt: "Blue holi color over the crowd",
               href: "#contact-form-portrait",
+              videoSrc: "https://jouwserver.nl/video.mp4",
+              posterSrc: "https://jouwserver.nl/poster.jpg",
             },
             {
               image: "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
@@ -132,6 +140,8 @@ export default function HomePage() {
               subtitle: "Matrixx At The Park",
               alt: "Concert crowd",
               href: "#contact-form-portrait",
+              videoSrc: "https://jouwserver.nl/video.mp4",
+              posterSrc: "https://jouwserver.nl/poster.jpg",
             },
             {
               image: "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
@@ -140,6 +150,8 @@ export default function HomePage() {
               subtitle: "Stadsfestival Hoogeveen Aftermovie",
               alt: "Press reporter fallowing leads in a case",
               href: "#contact-form-portrait",
+              videoSrc: "https://jouwserver.nl/video.mp4",
+              posterSrc: "https://jouwserver.nl/poster.jpg",
             },
           ]}
         />
