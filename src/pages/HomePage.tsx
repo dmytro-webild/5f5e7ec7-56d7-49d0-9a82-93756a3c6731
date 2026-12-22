@@ -214,7 +214,7 @@ export default function HomePage() {
               type: "video",
               link: "https://jouwserver.nl/video6.mp4",
               poster: "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
-              titel: "Concert Tour & Stage Video",
+              titel: "Same day edit",
             },
             {
               type: "video",
