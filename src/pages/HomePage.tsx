@@ -174,7 +174,7 @@ export default function HomePage() {
             {
               type: "afbeelding",
               link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
-              titel: "On Location Shoot & Production",
+              titel: "On Location Shoot & Production - Kinder Garden",
             },
             {
               type: "video",
