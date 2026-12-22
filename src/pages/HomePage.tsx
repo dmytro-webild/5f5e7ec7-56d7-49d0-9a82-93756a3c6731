@@ -146,8 +146,8 @@ export default function HomePage() {
             {
               image: "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
               fallbackImage: "https://img.b2bpic.net/free-photo/press-reporter-fallowing-leads-case_23-2149579757.jpg",
-              title: "Smeltkroes Festival",
-              subtitle: "Stadsfestival Hoogeveen Aftermovie",
+              title: "Aqua Lekdetectie",
+              subtitle: "Video Highlight",
               alt: "Press reporter fallowing leads in a case",
               href: "#contact-form-portrait",
               videoSrc: "https://jouwserver.nl/video.mp4#_wi=12",
