@@ -197,7 +197,7 @@ export default function HomePage() {
               type: "video",
               link: "https://jouwserver.nl/video4.mp4",
               poster: "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
-              titel: "Festival Mainstage Visuals",
+              titel: "Same day edit ",
             },
             {
               type: "afbeelding",
