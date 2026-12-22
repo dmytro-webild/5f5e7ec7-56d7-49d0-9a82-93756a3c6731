@@ -180,7 +180,7 @@ export default function HomePage() {
               type: "video",
               link: "https://jouwserver.nl/video2.mp4",
               poster: "https://visualsofdaan.nl/media/artiest/lies.jpg",
-              titel: "Aftermovie & Live Footage",
+              titel: "Promo - Aqua Lekdetectie",
             },
             {
               type: "afbeelding",
