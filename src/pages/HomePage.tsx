@@ -1,6 +1,7 @@
 import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import ServicesSplitCoverSlide from "@/components/sections/features/ServicesSplitCoverSlide";
 import LiquidGlassCarouselSection from "@/components/sections/portfolio/LiquidGlassCarouselSection";
+import FullWidthMediaSliderSection from "@/components/sections/portfolio/FullWidthMediaSliderSection";
 import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoiceSteps";
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import AboutTwoVoiceStatement from "@/components/sections/about/AboutTwoVoiceStatement";
@@ -152,6 +153,34 @@ export default function HomePage() {
               href: "#contact-form-portrait",
               videoSrc: "https://jouwserver.nl/video.mp4#_wi=12",
               posterSrc: "https://jouwserver.nl/poster.jpg",
+            },
+          ]}
+        />
+      </div>
+
+      <div id="full-width-media-slider" data-webild-section="FullWidthMediaSliderSection" data-webild-section-id="FullWidthMediaSliderSection-1" data-section="full-width-media-slider" data-scene>
+        <FullWidthMediaSliderSection
+          eyebrow="Media Showcase"
+          title="Full Width"
+          serifTitle="Media Slider"
+          description="Gecombineerde video- en fotocarousel over de volle breedte met automatische weergave in 16:9 verhouding."
+          items={[
+            {
+              type: "video",
+              link: "https://jouwserver.nl/video1.mp4",
+              poster: "https://jouwserver.nl/poster1.jpg",
+              titel: "Cinematic Highlights 2026",
+            },
+            {
+              type: "afbeelding",
+              link: "https://jouwserver.nl/foto1.jpg",
+              titel: "Festival & Event Fotografie",
+            },
+            {
+              type: "video",
+              link: "https://jouwserver.nl/video2.mp4",
+              poster: "https://jouwserver.nl/poster2.jpg",
+              titel: "Aftermovie & Live Footage",
             },
           ]}
         />
