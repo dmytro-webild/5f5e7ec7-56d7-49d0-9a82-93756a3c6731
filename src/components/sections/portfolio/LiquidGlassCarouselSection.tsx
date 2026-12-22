@@ -945,7 +945,7 @@ export default function LiquidGlassCarouselSection({
               style={{ width: "100%", height: "auto", aspectRatio: "16/9" }}
             >
               <source src={current?.videoSrc || "https://jouwserver.nl/video.mp4"} type="video/mp4" />
-              <source src="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797969453846-2pgklgvm.mp4" type="video/mp4" />
+              <source src="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980890516-gf9k8j96.mp4" type="video/mp4" />
             </video>
           </div>
         </div>
