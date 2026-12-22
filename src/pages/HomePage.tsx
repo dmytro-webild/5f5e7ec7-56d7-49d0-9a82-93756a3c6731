@@ -101,7 +101,7 @@ export default function HomePage() {
               subtitle: "Behind The Scenes & Productie",
               alt: "On Location shoot van Daan bij werkbus",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797964414356-kq0i1zup.mp4#_wi=1",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4#_wi=1",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
             },
             {
@@ -121,7 +121,7 @@ export default function HomePage() {
               subtitle: "Festival & Sfeerimpressie",
               alt: "Neon belicht portret",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797964414356-kq0i1zup.mp4#_wi=2",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4#_wi=2",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
             },
             {
@@ -131,7 +131,7 @@ export default function HomePage() {
               subtitle: "Solar Weekend & Mainstage Tour",
               alt: "Man holding red smoke grenade",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797964414356-kq0i1zup.mp4#_wi=3",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4#_wi=3",
               posterSrc: "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
             },
             {
@@ -151,7 +151,7 @@ export default function HomePage() {
               subtitle: "TivoliVredenburg Concert Coverage",
               alt: "Blue holi color over the crowd",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797964414356-kq0i1zup.mp4#_wi=4",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4#_wi=4",
               posterSrc: "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
             },
           ]}
