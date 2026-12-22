@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { ChevronLeft, ChevronRight, Volume2, VolumeX, Film, Image as ImageIcon } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -26,8 +26,8 @@ export interface FullWidthMediaSliderSectionProps {
 const DEFAULT_FULL_WIDTH_MEDIA_ITEMS: FullWidthMediaItem[] = [
   {
     type: "video",
-    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797964414356-kq0i1zup.mp4",
-    poster: "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
+    link: "https://jouwserver.nl/video1.mp4",
+    poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
     titel: "Cinematic Highlights 2026",
   },
   {
@@ -36,20 +36,68 @@ const DEFAULT_FULL_WIDTH_MEDIA_ITEMS: FullWidthMediaItem[] = [
     titel: "On Location Shoot & Production",
   },
   {
+    type: "video",
+    link: "https://jouwserver.nl/video2.mp4",
+    poster: "https://visualsofdaan.nl/media/artiest/lies.jpg",
+    titel: "Aftermovie & Live Footage",
+  },
+  {
     type: "afbeelding",
     link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
     titel: "Monochrome Studio Portrait",
   },
   {
     type: "video",
-    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797969453846-2pgklgvm.mp4",
-    poster: "https://visualsofdaan.nl/media/artiest/lies.jpg",
-    titel: "Aftermovie & Live Footage",
+    link: "https://jouwserver.nl/video3.mp4",
+    poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
+    titel: "Studio Performance & Recaps",
+  },
+  {
+    type: "video",
+    link: "https://jouwserver.nl/video4.mp4",
+    poster: "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
+    titel: "Festival Mainstage Visuals",
   },
   {
     type: "afbeelding",
     link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
     titel: "Cinematic Neon Visuals",
+  },
+  {
+    type: "video",
+    link: "https://jouwserver.nl/video5.mp4",
+    poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
+    titel: "Neon Lights & FPV Flight",
+  },
+  {
+    type: "video",
+    link: "https://jouwserver.nl/video6.mp4",
+    poster: "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
+    titel: "Concert Tour & Stage Video",
+  },
+  {
+    type: "video",
+    link: "https://jouwserver.nl/video7.mp4",
+    poster: "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
+    titel: "Artist Portrait & Shoot",
+  },
+  {
+    type: "video",
+    link: "https://jouwserver.nl/video8.mp4",
+    poster: "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
+    titel: "Fashion & Commercial Clip",
+  },
+  {
+    type: "video",
+    link: "https://jouwserver.nl/video9.mp4",
+    poster: "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
+    titel: "Live Event Atmosphere",
+  },
+  {
+    type: "video",
+    link: "https://jouwserver.nl/video10.mp4",
+    poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg",
+    titel: "Backstage & Special Effects",
   },
 ];
 
@@ -60,9 +108,11 @@ const FALLBACK_VIDEOS = [
 ];
 
 const FALLBACK_IMAGES = [
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
   "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
-  "https://img.b2bpic.net/free-photo/man-holding-red-smoke-grenade_410324-47.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
   "https://visualsofdaan.nl/media/artiest/lies.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
   "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
 ];
 
@@ -82,10 +132,20 @@ export default function FullWidthMediaSliderSection({
   const [imgErrorState, setImgErrorState] = useState<{ [key: number]: boolean }>({});
 
   const videoRefs = useRef<{ [key: number]: HTMLVideoElement | null }>({});
-  const activeItems = items && items.length > 0 ? items : DEFAULT_FULL_WIDTH_MEDIA_ITEMS;
+
+  // Verberg lege plekken op de live website door ongeldige of lege items eruit te filteren
+  const activeItems = useMemo(() => {
+    const rawItems = items && items.length > 0 ? items : DEFAULT_FULL_WIDTH_MEDIA_ITEMS;
+    const filtered = rawItems.filter(
+      (item) => item && typeof item.link === "string" && item.link.trim().length > 0
+    );
+    return filtered.length > 0 ? filtered : DEFAULT_FULL_WIDTH_MEDIA_ITEMS;
+  }, [items]);
+
   const totalItems = activeItems.length;
 
   const goToSlide = useCallback((index: number) => {
+    if (totalItems === 0) return;
     setCurrentIndex((((index % totalItems) + totalItems) % totalItems));
   }, [totalItems]);
 
@@ -97,11 +157,18 @@ export default function FullWidthMediaSliderSection({
     goToSlide(currentIndex - 1);
   }, [currentIndex, goToSlide]);
 
-  const isNearView = useCallback((index: number) => {
-    if (totalItems <= 3) return true;
-    const diff = Math.abs(index - currentIndex);
-    return diff <= 1 || diff === totalItems - 1;
+  // Laad alleen de zichtbare en de volgende video (of media) zodat de pagina snel blijft
+  const isVisibleOrNext = useCallback((index: number) => {
+    if (totalItems <= 1) return true;
+    const nextIndex = (currentIndex + 1) % totalItems;
+    return index === currentIndex || index === nextIndex;
   }, [currentIndex, totalItems]);
+
+  useEffect(() => {
+    if (currentIndex >= totalItems && totalItems > 0) {
+      setCurrentIndex(0);
+    }
+  }, [totalItems, currentIndex]);
 
   useEffect(() => {
     const currentItem = activeItems[currentIndex];
@@ -214,7 +281,8 @@ export default function FullWidthMediaSliderSection({
           >
             {activeItems.map((item, idx) => {
               const isVideo = item.type === "video";
-              const nearView = isNearView(idx);
+              const isVisible = idx === currentIndex;
+              const shouldLoad = isVisibleOrNext(idx);
               const fallbackPoster = FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length];
               const fallbackVideo = FALLBACK_VIDEOS[idx % FALLBACK_VIDEOS.length];
 
@@ -222,9 +290,9 @@ export default function FullWidthMediaSliderSection({
                 <div
                   key={idx}
                   className="w-full h-full flex-shrink-0 relative overflow-hidden bg-black"
-                  aria-hidden={idx !== currentIndex}
+                  aria-hidden={!isVisible}
                 >
-                  {nearView ? (
+                  {shouldLoad ? (
                     isVideo ? (
                       <video
                         ref={(el) => {
@@ -233,7 +301,7 @@ export default function FullWidthMediaSliderSection({
                         poster={item.poster || fallbackPoster}
                         muted={isMuted}
                         playsInline
-                        preload="metadata"
+                        preload={isVisible ? "auto" : "metadata"}
                         onEnded={nextSlide}
                         className="w-full h-full object-cover"
                       >
@@ -247,14 +315,15 @@ export default function FullWidthMediaSliderSection({
                         onError={() => {
                           setImgErrorState((prev) => ({ ...prev, [idx]: true }));
                         }}
-                        loading={idx === 0 ? "eager" : "lazy"}
+                        loading={isVisible ? "eager" : "lazy"}
                         className="w-full h-full object-cover"
                       />
                     )
                   ) : (
                     <img
                       src={item.poster || fallbackPoster}
-                      alt={item.titel}
+                      alt={item.titel || `Slide ${idx + 1}`}
+                      loading="lazy"
                       className="w-full h-full object-cover opacity-60"
                     />
                   )}
@@ -337,7 +406,7 @@ export default function FullWidthMediaSliderSection({
         </div>
 
         {/* Carousel Dots */}
-        <div className="flex items-center justify-center gap-2.5 mt-8">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mt-8 max-w-full px-4">
           {activeItems.map((_, idx) => (
             <button
               key={idx}
@@ -357,3 +426,4 @@ export default function FullWidthMediaSliderSection({
     </section>
   );
 }
+

@@ -167,7 +167,7 @@ export default function HomePage() {
           items={[
             {
               type: "video",
-              link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797964414356-kq0i1zup.mp4",
+              link: "https://jouwserver.nl/video1.mp4",
               poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
               titel: "Cinematic Highlights 2026",
             },
@@ -177,20 +177,68 @@ export default function HomePage() {
               titel: "On Location Shoot & Production",
             },
             {
+              type: "video",
+              link: "https://jouwserver.nl/video2.mp4",
+              poster: "https://visualsofdaan.nl/media/artiest/lies.jpg",
+              titel: "Aftermovie & Live Footage",
+            },
+            {
               type: "afbeelding",
               link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
               titel: "Monochrome Studio Portrait",
             },
             {
               type: "video",
-              link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797969453846-2pgklgvm.mp4",
-              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
-              titel: "Aftermovie & Live Footage",
+              link: "https://jouwserver.nl/video3.mp4",
+              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
+              titel: "Studio Performance & Recaps",
+            },
+            {
+              type: "video",
+              link: "https://jouwserver.nl/video4.mp4",
+              poster: "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
+              titel: "Festival Mainstage Visuals",
             },
             {
               type: "afbeelding",
               link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
               titel: "Cinematic Neon Visuals",
+            },
+            {
+              type: "video",
+              link: "https://jouwserver.nl/video5.mp4",
+              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
+              titel: "Neon Lights & FPV Flight",
+            },
+            {
+              type: "video",
+              link: "https://jouwserver.nl/video6.mp4",
+              poster: "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
+              titel: "Concert Tour & Stage Video",
+            },
+            {
+              type: "video",
+              link: "https://jouwserver.nl/video7.mp4",
+              poster: "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
+              titel: "Artist Portrait & Shoot",
+            },
+            {
+              type: "video",
+              link: "https://jouwserver.nl/video8.mp4",
+              poster: "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
+              titel: "Fashion & Commercial Clip",
+            },
+            {
+              type: "video",
+              link: "https://jouwserver.nl/video9.mp4",
+              poster: "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
+              titel: "Live Event Atmosphere",
+            },
+            {
+              type: "video",
+              link: "https://jouwserver.nl/video10.mp4",
+              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg",
+              titel: "Backstage & Special Effects",
             },
           ]}
         />
