@@ -1,4 +1,4 @@
-import VideoTunnelHero from "@/components/sections/hero/VideoTunnelHero";
+import ScreenWellHero from "@/components/showcase/ScreenWellHero";
 import ServicesSplitCoverSlide from "@/components/sections/features/ServicesSplitCoverSlide";
 import LiquidGlassCarouselSection from "@/components/sections/portfolio/LiquidGlassCarouselSection";
 import FullWidthMediaSliderSection from "@/components/sections/portfolio/FullWidthMediaSliderSection";
@@ -22,54 +22,38 @@ export default function HomePage() {
         onComplete={() => {}}
       />
 
-      <div id="hero" data-webild-section="VideoTunnelHero" data-webild-section-id="VideoTunnelHero-1" data-section="hero" data-scene>
-        <VideoTunnelHero
-          logoUrl="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797982180438-mbwca4og.png"
-          headline="Beelden die blijven hangen"
-          buttonText="Bekijk mijn werk"
-          buttonHref="#portfolio"
-          media={[
-            {
-              video: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
-              poster: "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
-              title: "Yellow Claw Live"
-            },
-            {
-              video: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980800337-6z5cch1z.mp4",
-              poster: "https://visualsofdaan.nl/media/artiest/lies.jpg",
-              title: "Lies Studio"
-            },
-            {
-              video: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980971791-l3uaoo14.mp4",
-              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
-              title: "Cinematic Festival"
-            },
-            {
-              video: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980671409-w95rxeg3.mp4",
-              poster: "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
-              title: "Russo Performance"
-            },
-            {
-              video: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980848104-88et9gdd.mp4",
-              poster: "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
-              title: "Marc Floor Tivoli"
-            },
-            {
-              video: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4",
-              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
-              title: "Festival Sfeer"
-            },
-            {
-              video: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980733626-f2vsc3z2.mp4",
-              poster: "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
-              title: "Nordin Dior Show"
-            },
-            {
-              video: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
-              poster: "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
-              title: "Smeltkroes Concert"
-            }
+      <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
+        <ScreenWellHero
+          eyebrow="Beeld dat blijft hangen."
+          title="DaanVisuals"
+          serifTitle="Videograaf "
+          primaryButton={{
+            text: "Plan een kennismaking",
+            href: "#contact-form-portrait"
+          }}
+          secondaryButton={{
+            text: "Bekijk portfolio",
+            href: "#portfolio"
+          }}
+          marquee={[
+            "Voor anderen een beeld",
+            "Voor ons een cinematisch verhaal"
           ]}
+          screens={[
+            "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
+            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
+            "https://visualsofdaan.nl/media/artiest/lies.jpg",
+            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980800337-6z5cch1z.mp4",
+            "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
+            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
+            "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
+            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980800337-6z5cch1z.mp4",
+            "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
+            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
+            "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
+            "https://img.b2bpic.net/free-photo/selective-camera-hand-photographer_181624-60344.jpg"
+          ]}
+          ariaLabel="Introductie videografie tunnel"
         />
       </div>
 
