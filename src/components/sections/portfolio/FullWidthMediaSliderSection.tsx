@@ -26,20 +26,30 @@ export interface FullWidthMediaSliderSectionProps {
 const DEFAULT_FULL_WIDTH_MEDIA_ITEMS: FullWidthMediaItem[] = [
   {
     type: "video",
-    link: "https://jouwserver.nl/video1.mp4",
-    poster: "https://jouwserver.nl/poster1.jpg",
+    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797964414356-kq0i1zup.mp4",
+    poster: "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
     titel: "Cinematic Highlights 2026",
   },
   {
     type: "afbeelding",
-    link: "https://jouwserver.nl/foto1.jpg",
-    titel: "Festival & Event Fotografie",
+    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
+    titel: "On Location Shoot & Production",
+  },
+  {
+    type: "afbeelding",
+    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
+    titel: "Monochrome Studio Portrait",
   },
   {
     type: "video",
-    link: "https://jouwserver.nl/video2.mp4",
-    poster: "https://jouwserver.nl/poster2.jpg",
+    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797969453846-2pgklgvm.mp4",
+    poster: "https://visualsofdaan.nl/media/artiest/lies.jpg",
     titel: "Aftermovie & Live Footage",
+  },
+  {
+    type: "afbeelding",
+    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
+    titel: "Cinematic Neon Visuals",
   },
 ];
 
