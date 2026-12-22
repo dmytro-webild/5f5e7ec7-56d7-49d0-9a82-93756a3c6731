@@ -270,62 +270,7 @@ export default function HomePage() {
       </div>
 
       <div id="pricing-silver-tiers" data-webild-section="PricingSilverTiers" data-webild-section-id="PricingSilverTiers-1" data-section="pricing-silver-tiers">
-        <PricingSilverTiers
-          heavyTitle="Pakketten"
-          serifTitle="en tarieven"
-          items={[
-            {
-              name: "Vastgoed",
-              price: "Op maat",
-              period: "per project",
-              description: "Voor makelaars en vastgoedontwikkelaars.",
-              features: [
-                "Architectuur- en interieurfotografie",
-                "Hoogte- en FPV dronebeelden",
-                "360° virtuele rondleiding",
-                "Social media formats"
-              ],
-              cta: {
-                text: "Offerte aanvragen",
-                href: "#contact-form-portrait"
-              }
-            },
-            {
-              name: "Events & Festivals",
-              price: "Op maat",
-              period: "per event",
-              description: "Aftermovies en sfeerimpressies.",
-              featured: true,
-              badge: "Meest gekozen",
-              features: [
-                "Full-HD en 4K videografie",
-                "Dynamische FPV drone shots",
-                "Snelle oplevering van highlights",
-                "Reels en TikTok edities"
-              ],
-              cta: {
-                text: "Plan kennismaking",
-                href: "#contact-form-portrait"
-              }
-            },
-            {
-              name: "Commercieel",
-              price: "Op maat",
-              period: "per traject",
-              description: "Bedrijfsvideo's en merkcontent.",
-              features: [
-                "Concept en storyboarding",
-                "Volledige shoot en regie",
-                "Montage en color grading",
-                "Gelicentieerde muziek en audio"
-              ],
-              cta: {
-                text: "Offerte aanvragen",
-                href: "#contact-form-portrait"
-              }
-            }
-          ]}
-        />
+        <PricingSilverTiers />
       </div>
 
       <div id="about" data-webild-section="AboutTwoVoiceStatement" data-webild-section-id="AboutTwoVoiceStatement-1" data-section="about">
