@@ -245,28 +245,7 @@ export default function HomePage() {
       </div>
 
       <div id="process-two-voice-steps" data-webild-section="ProcessTwoVoiceSteps" data-webild-section-id="ProcessTwoVoiceSteps-1" data-section="process-two-voice-steps">
-        <ProcessTwoVoiceSteps
-          title="Mijn"
-          serifTitle="Werkwijze"
-          items={[
-            {
-              title: "Afstemmen",
-              description: "We bespreken het doel, de gewenste sfeer en de planning van de productie."
-            },
-            {
-              title: "Voorbereiden",
-              description: "Het script, de apparatuur en locatie-inspectie worden tot in detail geregeld."
-            },
-            {
-              title: "Filmen",
-              description: "Met professionele camera's en FPV-drones vangen we beelden die bijblijven."
-            },
-            {
-              title: "Monteren",
-              description: "Kleurcorrectie, geluidsontwerp en de finale oplevering in het gewenste formaat."
-            }
-          ]}
-        />
+        <ProcessTwoVoiceSteps />
       </div>
 
       <div id="pricing-silver-tiers" data-webild-section="PricingSilverTiers" data-webild-section-id="PricingSilverTiers-1" data-section="pricing-silver-tiers">

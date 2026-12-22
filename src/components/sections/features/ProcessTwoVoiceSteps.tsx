@@ -2,98 +2,204 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import JetexTitle from "@/components/kit/JetexTitle";
-import { useKitMotion } from "@/components/kit/kitMotion";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-type Step = { title: string; description?: string };
+type StepItem = {
+  number: string;
+  title: string;
+  description: string;
+  subItems: string[];
+};
+
+type Phase = {
+  name: string;
+  steps: StepItem[];
+};
+
+const PHASES: Phase[] = [
+  {
+    name: "PRE-PRODUCTIE",
+    steps: [
+      {
+        number: "01",
+        title: "KENNISMAKEN",
+        description:
+          "We bespreken je doel, doelgroep en budget, en waar het beeld te zien moet zijn. Daarna ontvang je een heldere offerte.",
+        subItems: ["Intake · Doel en doelgroep · Planning · Offerte"],
+      },
+      {
+        number: "02",
+        title: "CONCEPT",
+        description:
+          "We vertalen je verhaal naar een visueel plan: de sfeer, de kleuren, de muziekrichting en de opbouw van de film of fotoserie.",
+        subItems: ["Moodboard · Script · Storyboard · Look en muziekstijl"],
+      },
+      {
+        number: "03",
+        title: "VOORBEREIDEN",
+        description:
+          "Alles is geregeld vóór de draaidag: locatie, tijden, apparatuur en toestemmingen, ook voor de drone.",
+        subItems: [
+          "Locatiecheck · Shotlist · Draaiboek · Licht- en geluidsplan · Vluchtcheck",
+        ],
+      },
+    ],
+  },
+  {
+    name: "PRODUCTIE",
+    steps: [
+      {
+        number: "04",
+        title: "OPNEMEN",
+        description:
+          "Cinematisch gefilmd en gefotografeerd, met aandacht voor licht, compositie, beweging en zuiver geluid.",
+        subItems: [
+          "Cinemacamera · Fotografie · FPV-drone · 360° · Belichting · Audio-opname",
+        ],
+      },
+    ],
+  },
+  {
+    name: "POSTPRODUCTIE",
+    steps: [
+      {
+        number: "05",
+        title: "MONTEREN",
+        description:
+          "We selecteren het sterkste materiaal en bouwen het verhaal op, met ritme dat past bij de muziek.",
+        subItems: ["Selectie · Ruwe montage · Muziek · Tempo en storytelling"],
+      },
+      {
+        number: "06",
+        title: "AFWERKEN",
+        description:
+          "Hier krijgt het beeld zijn karakter. Kleur en geluid worden tot in detail afgestemd en foto's zorgvuldig geretoucheerd.",
+        subItems: [
+          "Beeld: kleurcorrectie · color grading · motion graphics · VFX",
+          "Geluid: sound design · soundeffects · voice-over · audiomix",
+          "Foto: selectie · kleurbewerking · retouche",
+        ],
+      },
+      {
+        number: "07",
+        title: "OPLEVEREN",
+        description:
+          "Je bekijkt de eerste versie en geeft feedback. Na akkoord ontvang je alles in de juiste formaten voor website en socials.",
+        subItems: ["Feedbackronde · 16:9 en 9:16 · Ondertiteling · Online galerij"],
+      },
+    ],
+  },
+];
 
 type ProcessTwoVoiceStepsProps = {
-  title?: string;
-  serifTitle?: string;
-  description?: string;
-  items?: Step[];
-  ariaLabel?: string;
   className?: string;
 };
 
-const DEFAULT_ITEMS: Step[] = [
-  { title: "Brief", description: "Tell us where, when and who is flying." },
-  { title: "Plan", description: "We match the aircraft, crew and terminal." },
-  { title: "Fly", description: "Arrive, board and leave the rest to us." },
-];
-
-const FLIGHT_PATH = "M20 380 C140 360 200 250 300 230 C420 206 430 330 540 300 C660 268 640 120 760 96 C860 76 930 130 980 40";
-
-const ProcessTwoVoiceSteps = ({
-  title = "How it",
-  serifTitle = "Works",
-  description,
-  items = DEFAULT_ITEMS,
-  ariaLabel,
-  className,
-}: ProcessTwoVoiceStepsProps) => {
+export default function ProcessTwoVoiceSteps({ className }: ProcessTwoVoiceStepsProps) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const kit = useKitMotion();
-  const steps = items.slice(0, 8);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const draw = useTransform(scrollYProgress, [0.1, 0.75], reduce ? [1, 1] : [0, 1]);
+  const draw = useTransform(scrollYProgress, [0.1, 0.85], reduce ? [1, 1] : [0, 1]);
 
   return (
-    <section ref={ref} aria-label={ariaLabel ?? title ?? "Process"} className={cn("relative bg-secondary py-[var(--section-space)] text-secondary-foreground", className)}>
+    <section
+      ref={ref}
+      aria-label="Werkwijze"
+      className={cn("relative bg-[#8C221F] text-white py-[var(--section-space)] overflow-hidden", className)}
+    >
+      {/* Subtiele golvende lijn op de achtergrond */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 1000 420"
+        viewBox="0 0 1000 600"
         fill="none"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 top-[12%] h-[76%] w-full stroke-current opacity-[0.09]"
+        className="pointer-events-none absolute inset-0 h-full w-full stroke-[#E6BCBA] opacity-15"
       >
-        <motion.path d={FLIGHT_PATH} strokeWidth={14} strokeLinecap="round" vectorEffect="non-scaling-stroke" style={{ pathLength: draw }} />
+        <motion.path
+          d="M-70 80 C 208 13, 313 320, 590 187 C 799 93, 938 467, 1111 320"
+          strokeWidth={2}
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+          style={{ pathLength: draw }}
+        />
       </svg>
+
       <div className="relative mx-auto w-[var(--container)]">
-        {(title || serifTitle || description) && (
-          <div className="mb-[clamp(3rem,7vw,6rem)] flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <JetexTitle heavy={title} serif={serifTitle} />
-            {description && (
-              <p className="max-w-[24em] text-pretty text-[length:var(--text-body)] leading-[1.45] opacity-75 [overflow-wrap:anywhere]">{description}</p>
-            )}
-          </div>
-        )}
-        <ol className="flex flex-col">
-          {steps.map((step, i) => (
-            <li key={i} className="relative grid grid-cols-[3rem_minmax(0,1fr)] gap-x-[var(--gap)] gap-y-3 py-[clamp(1.5rem,3vw,2.25rem)] lg:grid-cols-[minmax(0,2fr)_minmax(0,5fr)_minmax(0,4fr)] lg:items-baseline">
+        {/* Title and Intro */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.7 }}
+          className="mb-14 lg:mb-20 max-w-3xl"
+        >
+          <h2 className="font-serif uppercase text-[length:var(--text-h1)] font-normal text-white tracking-tight leading-none mb-4">
+            WERKWIJZE
+          </h2>
+          <p className="font-sans text-base sm:text-lg lg:text-xl text-white/85 leading-relaxed font-light">
+            Van eerste idee tot laatste export. Zeven stappen voor video en fotografie, zodat je altijd weet waar we staan en wat je kunt verwachten.
+          </p>
+        </motion.div>
+
+        {/* Phases & Steps */}
+        <div className="flex flex-col">
+          {PHASES.map((phase) => (
+            <div key={phase.name} className="flex flex-col">
+              {/* Phase Header */}
               <motion.div
-                aria-hidden="true"
-                initial={reduce ? false : { scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: kit.slow, ease: kit.easeInOut, delay: i * 0.08 }}
-                className="absolute inset-x-0 top-0 h-px origin-left bg-current opacity-25"
-              />
-              <p aria-hidden="true" className="font-serif text-[length:var(--text-h3)] italic leading-none opacity-60">{String(i + 1).padStart(2, "0")}</p>
-              <JetexTitle as="h3" heavy={step.title} delay={0.1 + i * 0.08} className="text-[length:var(--text-h2)]" />
-              {step.description && (
-                <motion.p
-                  initial={reduce ? false : { opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.6 }}
-                  transition={{ duration: kit.base, ease: kit.ease, delay: 0.3 + i * 0.08 }}
-                  className="col-start-2 max-w-[26em] text-pretty text-[length:var(--text-body)] leading-[1.45] opacity-75 [overflow-wrap:anywhere] lg:col-start-3"
-                >
-                  {step.description}
-                </motion.p>
-              )}
-            </li>
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.5 }}
+                className="pt-10 pb-4 lg:pt-14 lg:pb-6"
+              >
+                <span className="font-sans text-xs sm:text-sm uppercase tracking-[0.25em] text-[#E6BCBA] font-semibold">
+                  FASE: {phase.name}
+                </span>
+              </motion.div>
+
+              {/* Steps in Phase */}
+              <ol className="flex flex-col">
+                {phase.steps.map((step) => (
+                  <motion.li
+                    key={step.number}
+                    initial={reduce ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.6 }}
+                    className="relative border-t border-white/20 py-7 lg:py-9 grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-baseline"
+                  >
+                    {/* Number */}
+                    <div className="lg:col-span-2 font-serif italic text-3xl sm:text-4xl lg:text-5xl text-[#E6BCBA] leading-none">
+                      {step.number}
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="lg:col-span-4 font-serif uppercase text-2xl sm:text-3xl lg:text-4xl font-normal text-white tracking-normal leading-tight">
+                      {step.title}
+                    </h3>
+
+                    {/* Description & Sub-items */}
+                    <div className="lg:col-span-6 flex flex-col gap-2">
+                      <p className="font-sans text-base lg:text-lg text-white/90 leading-relaxed font-light">
+                        {step.description}
+                      </p>
+                      <div className="mt-1 flex flex-col gap-1 text-xs sm:text-sm text-[#E6BCBA]/90 font-sans leading-normal font-normal">
+                        {step.subItems.map((sub, i) => (
+                          <div key={i}>{sub}</div>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.li>
+                ))}
+              </ol>
+            </div>
           ))}
-        </ol>
+          {/* Bottom border line */}
+          <div className="border-t border-white/20" />
+        </div>
       </div>
-      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-full z-10 h-[clamp(2rem,5vw,4.5rem)] w-full fill-secondary">
-        <path d="M0 0H100Q50 200 0 0Z" />
-      </svg>
     </section>
   );
-};
-
-export default ProcessTwoVoiceSteps;
+}
