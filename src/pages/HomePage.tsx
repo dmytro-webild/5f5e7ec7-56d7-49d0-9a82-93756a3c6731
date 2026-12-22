@@ -100,7 +100,7 @@ export default function HomePage() {
               subtitle: "Solar Weekend & Mainstage Tour",
               alt: "Man holding red smoke grenade",
               href: "#contact-form-portrait",
-              videoSrc: "https://jouwserver.nl/video.mp4",
+              videoSrc: "https://jouwserver.nl/video.mp4#_wi=7",
               posterSrc: "https://jouwserver.nl/poster.jpg",
             },
             {
@@ -110,7 +110,7 @@ export default function HomePage() {
               subtitle: "Freshtival 2026 Aftermovie",
               alt: "Close-up lights on purple flash",
               href: "#contact-form-portrait",
-              videoSrc: "https://jouwserver.nl/video.mp4",
+              videoSrc: "https://jouwserver.nl/video.mp4#_wi=8",
               posterSrc: "https://jouwserver.nl/poster.jpg",
             },
             {
@@ -120,7 +120,7 @@ export default function HomePage() {
               subtitle: "Hello Festival Live Experience",
               alt: "Portrait of fabulous drag queen with a blonde wig",
               href: "#contact-form-portrait",
-              videoSrc: "https://jouwserver.nl/video.mp4",
+              videoSrc: "https://jouwserver.nl/video.mp4#_wi=9",
               posterSrc: "https://jouwserver.nl/poster.jpg",
             },
             {
@@ -130,7 +130,7 @@ export default function HomePage() {
               subtitle: "TivoliVredenburg Concert Coverage",
               alt: "Blue holi color over the crowd",
               href: "#contact-form-portrait",
-              videoSrc: "https://jouwserver.nl/video.mp4",
+              videoSrc: "https://jouwserver.nl/video.mp4#_wi=10",
               posterSrc: "https://jouwserver.nl/poster.jpg",
             },
             {
@@ -140,7 +140,7 @@ export default function HomePage() {
               subtitle: "Matrixx At The Park",
               alt: "Concert crowd",
               href: "#contact-form-portrait",
-              videoSrc: "https://jouwserver.nl/video.mp4",
+              videoSrc: "https://jouwserver.nl/video.mp4#_wi=11",
               posterSrc: "https://jouwserver.nl/poster.jpg",
             },
             {
@@ -150,7 +150,7 @@ export default function HomePage() {
               subtitle: "Stadsfestival Hoogeveen Aftermovie",
               alt: "Press reporter fallowing leads in a case",
               href: "#contact-form-portrait",
-              videoSrc: "https://jouwserver.nl/video.mp4",
+              videoSrc: "https://jouwserver.nl/video.mp4#_wi=12",
               posterSrc: "https://jouwserver.nl/poster.jpg",
             },
           ]}

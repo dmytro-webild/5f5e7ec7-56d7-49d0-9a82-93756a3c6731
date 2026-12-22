@@ -39,7 +39,7 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     subtitle: "Solar Weekend & Mainstage Tour",
     alt: "Long hair artist holding hands in the air on stage",
     href: "#contact-form-portrait",
-    videoSrc: "https://jouwserver.nl/video.mp4",
+    videoSrc: "https://jouwserver.nl/video.mp4#_wi=1",
     posterSrc: "https://jouwserver.nl/poster.jpg",
   },
   {
@@ -49,7 +49,7 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     subtitle: "Freshtival 2026 Aftermovie",
     alt: "Abstract bokeh background with colorful lights",
     href: "#contact-form-portrait",
-    videoSrc: "https://jouwserver.nl/video.mp4",
+    videoSrc: "https://jouwserver.nl/video.mp4#_wi=2",
     posterSrc: "https://jouwserver.nl/poster.jpg",
   },
   {
@@ -59,7 +59,7 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     subtitle: "Hello Festival Live Experience",
     alt: "Band on the stage with guitarist and vocalist",
     href: "#contact-form-portrait",
-    videoSrc: "https://jouwserver.nl/video.mp4",
+    videoSrc: "https://jouwserver.nl/video.mp4#_wi=3",
     posterSrc: "https://jouwserver.nl/poster.jpg",
   },
   {
@@ -69,7 +69,7 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     subtitle: "TivoliVredenburg Concert Coverage",
     alt: "Young couple spending time together at night",
     href: "#contact-form-portrait",
-    videoSrc: "https://jouwserver.nl/video.mp4",
+    videoSrc: "https://jouwserver.nl/video.mp4#_wi=4",
     posterSrc: "https://jouwserver.nl/poster.jpg",
   },
   {
@@ -79,7 +79,7 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     subtitle: "Matrixx At The Park",
     alt: "High angle rebellious granny having fun",
     href: "#contact-form-portrait",
-    videoSrc: "https://jouwserver.nl/video.mp4",
+    videoSrc: "https://jouwserver.nl/video.mp4#_wi=5",
     posterSrc: "https://jouwserver.nl/poster.jpg",
   },
   {
@@ -89,7 +89,7 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     subtitle: "Stadsfestival Hoogeveen Aftermovie",
     alt: "View of black and white light projector for theatre",
     href: "#contact-form-portrait",
-    videoSrc: "https://jouwserver.nl/video.mp4",
+    videoSrc: "https://jouwserver.nl/video.mp4#_wi=6",
     posterSrc: "https://jouwserver.nl/poster.jpg",
   },
 ];
