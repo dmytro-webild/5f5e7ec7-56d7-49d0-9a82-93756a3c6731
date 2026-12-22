@@ -111,7 +111,7 @@ export default function HomePage() {
               subtitle: "Portret & Creative Directie",
               alt: "Zwart-wit studio portret",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797969453846-2pgklgvm.mp4#_wi=1",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980733626-f2vsc3z2.mp4#_wi=1",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
             },
             {
@@ -141,7 +141,7 @@ export default function HomePage() {
               subtitle: "Freshtival 2026 Aftermovie",
               alt: "Close-up lights on purple flash",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797969453846-2pgklgvm.mp4#_wi=2",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980733626-f2vsc3z2.mp4#_wi=2",
               posterSrc: "https://visualsofdaan.nl/media/artiest/lies.jpg",
             },
             {
