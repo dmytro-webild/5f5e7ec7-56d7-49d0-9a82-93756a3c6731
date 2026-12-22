@@ -169,7 +169,7 @@ export default function HomePage() {
               type: "video",
               link: "https://jouwserver.nl/video1.mp4",
               poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
-              titel: "Pick It up",
+              titel: "Promo - Pick It up",
             },
             {
               type: "afbeelding",
