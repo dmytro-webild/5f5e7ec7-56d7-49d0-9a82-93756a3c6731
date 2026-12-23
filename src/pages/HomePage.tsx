@@ -118,7 +118,7 @@ export default function HomePage() {
               image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
               fallbackImage: "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
               title: "Neon Lighting",
-              subtitle: "Festival & Sfeerimpressie",
+              subtitle: " Sfeerimpressie",
               alt: "Neon belicht portret",
               href: "#contact-form-portrait",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4#_wi=2",
