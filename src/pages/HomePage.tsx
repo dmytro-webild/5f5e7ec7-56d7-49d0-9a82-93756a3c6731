@@ -163,7 +163,7 @@ export default function HomePage() {
           eyebrow="Media Showcase"
           title="Full Width"
           serifTitle="Media Slider"
-          description="Gecombineerde video- en fotocarousel over de volle breedte met automatische weergave in 16:9 verhouding."
+          description=""
           items={[
             {
               type: "video",
