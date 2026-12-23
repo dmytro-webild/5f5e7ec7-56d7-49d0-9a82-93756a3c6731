@@ -33,64 +33,64 @@ export interface LiquidGlassCarouselSectionProps {
 
 const DEFAULT_ITEMS: LiquidGlassItem[] = [
   {
-    image: "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
-    fallbackImage: "https://img.b2bpic.net/free-photo/long-hair-artist-holding-hands-air-stage_23-2148751615.jpg",
-    title: "Yellow Claw",
-    subtitle: "Solar Weekend & Mainstage Tour",
-    alt: "Long hair artist holding hands in the air on stage",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
+    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
+    title: "On Location Shoot",
+    subtitle: "Behind The Scenes & Productie",
+    alt: "On Location shoot van Daan bij werkbus",
     href: "#contact-form-portrait",
-    videoSrc: "https://jouwserver.nl/video.mp4#_wi=1",
-    posterSrc: "https://jouwserver.nl/poster.jpg",
+    videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4",
+    posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
   },
   {
-    image: "https://visualsofdaan.nl/media/artiest/lies.jpg",
-    fallbackImage: "https://img.b2bpic.net/free-photo/abstract-bokeh-background-with-colorful-lights_23-2147815249.jpg",
-    title: "Lies Zhara",
-    subtitle: "Freshtival 2026 Aftermovie",
-    alt: "Abstract bokeh background with colorful lights",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
+    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
+    title: "Monochrome Studio",
+    subtitle: "Portret & Creative Directie",
+    alt: "Zwart-wit studio portret",
     href: "#contact-form-portrait",
-    videoSrc: "https://jouwserver.nl/video.mp4#_wi=2",
-    posterSrc: "https://jouwserver.nl/poster.jpg",
+    videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980733626-f2vsc3z2.mp4",
+    posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
   },
   {
-    image: "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
-    fallbackImage: "https://img.b2bpic.net/free-photo/band-stage-with-guitarist-vocalist_23-2148751625.jpg",
-    title: "Russo",
-    subtitle: "Hello Festival Live Experience",
-    alt: "Band on the stage with guitarist and vocalist",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
+    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
+    title: "Neon Lighting",
+    subtitle: "Sfeerimpressie & Belichting",
+    alt: "Neon belicht portret",
     href: "#contact-form-portrait",
-    videoSrc: "https://jouwserver.nl/video.mp4#_wi=3",
-    posterSrc: "https://jouwserver.nl/poster.jpg",
+    videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4",
+    posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
   },
   {
-    image: "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
-    fallbackImage: "https://img.b2bpic.net/free-photo/young-couple-spending-time-together-night_23-2149328362.jpg",
-    title: "Marc Floor",
-    subtitle: "TivoliVredenburg Concert Coverage",
-    alt: "Young couple spending time together at night",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+    title: "Event Registratie",
+    subtitle: "Multi-Camera & Presentatie",
+    alt: "Twee videografen met professionele camera's tijdens een evenement op locatie",
     href: "#contact-form-portrait",
-    videoSrc: "https://jouwserver.nl/video.mp4#_wi=4",
-    posterSrc: "https://jouwserver.nl/poster.jpg",
+    videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4",
+    posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
   },
   {
-    image: "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
-    fallbackImage: "https://img.b2bpic.net/free-photo/high-angle-rebellious-granny-having-fun_23-2151310102.jpg",
-    title: "Nordin Blessing",
-    subtitle: "Matrixx At The Park",
-    alt: "High angle rebellious granny having fun",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
+    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
+    title: "Drone Operations",
+    subtitle: "Luchtopnames & Buitenlocatie",
+    alt: "Daan bedient drone afstandsbediening op locatie",
     href: "#contact-form-portrait",
-    videoSrc: "https://jouwserver.nl/video.mp4#_wi=5",
-    posterSrc: "https://jouwserver.nl/poster.jpg",
+    videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4",
+    posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
   },
   {
-    image: "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
-    fallbackImage: "https://img.b2bpic.net/free-photo/view-black-white-light-projector-theatre_23-2151184681.jpg",
-    title: "Smeltkroes Festival",
-    subtitle: "Stadsfestival Hoogeveen Aftermovie",
-    alt: "View of black and white light projector for theatre",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+    title: "Cinematic Showcase",
+    subtitle: "Video & Visual Productie",
+    alt: "Cinematic video highlight van DaanVisuals",
     href: "#contact-form-portrait",
-    videoSrc: "https://jouwserver.nl/video.mp4#_wi=6",
-    posterSrc: "https://jouwserver.nl/poster.jpg",
+    videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4",
+    posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
   },
 ];
 
@@ -937,15 +937,16 @@ export default function LiquidGlassCarouselSection({
 
           <div className="relative overflow-hidden rounded-[var(--radius-image)] border border-border/30 bg-black">
             <video
+              key={active}
               controls
               playsInline
               preload="metadata"
-              poster={current?.posterSrc || current?.image || "https://jouwserver.nl/poster.jpg"}
+              poster={current?.posterSrc || current?.image || "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg"}
               className="w-full h-auto rounded-[var(--radius-image)] object-cover shadow-inner"
               style={{ width: "100%", height: "auto", aspectRatio: "16/9" }}
             >
-              <source src={current?.videoSrc || "https://jouwserver.nl/video.mp4"} type="video/mp4" />
-              <source src="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980890516-gf9k8j96.mp4" type="video/mp4" />
+              {current?.videoSrc && <source src={current.videoSrc} type="video/mp4" />}
+              <source src="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4" type="video/mp4" />
             </video>
           </div>
         </div>

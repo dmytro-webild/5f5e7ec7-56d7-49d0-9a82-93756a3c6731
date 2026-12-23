@@ -48,7 +48,7 @@ const DEFAULT_FULL_WIDTH_MEDIA_ITEMS: FullWidthMediaItem[] = [
   },
   {
     type: "video",
-    link: "https://jouwserver.nl/video3.mp4",
+    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980733626-f2vsc3z2.mp4",
     poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
     titel: "Studio Performance & Recaps",
   },
@@ -65,14 +65,14 @@ const DEFAULT_FULL_WIDTH_MEDIA_ITEMS: FullWidthMediaItem[] = [
   },
   {
     type: "video",
-    link: "https://jouwserver.nl/video5.mp4",
+    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4",
     poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
     titel: "Neon Lights & FPV Flight",
   },
   {
     type: "video",
     link: "https://jouwserver.nl/video6.mp4",
-    poster: "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
+    poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
     titel: "Concert Tour & Stage Video",
   },
   {
@@ -109,9 +109,9 @@ const FALLBACK_VIDEOS = [
 
 const FALLBACK_IMAGES = [
   "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
-  "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
   "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
-  "https://visualsofdaan.nl/media/artiest/lies.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
   "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
   "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
 ];
