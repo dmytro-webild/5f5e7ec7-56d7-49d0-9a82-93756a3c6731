@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import JetexTitle from "@/components/kit/JetexTitle";
-import { ChevronLeft, ChevronRight, Film } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -914,42 +914,6 @@ export default function LiquidGlassCarouselSection({
             </div>
           </>
         )}
-      </div>
-
-      {/* Featured Video Embed Showcase for Portfolio */}
-      <div className="relative z-10 mt-8 mx-auto w-[var(--container)] max-w-4xl px-4">
-        <div className="group relative overflow-hidden rounded-[var(--radius-card)] bg-card/80 p-4 sm:p-6 shadow-[0_1.5rem_3rem_-1.5rem_color-mix(in_srgb,var(--secondary-foreground)_45%,transparent)] border border-border/40">
-          <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[var(--label-tracking)] text-primary flex items-center gap-2">
-                <Film className="size-3.5 inline-block" /> Voorbeeld Portfolio Video
-              </p>
-              <h3 className="font-serif text-[length:var(--text-h3)] text-foreground">
-                {current?.title ? `${current.title} — Video Highlight` : "Portfolio Video Preview"}
-              </h3>
-            </div>
-            {current?.subtitle && (
-              <span className="font-mono text-xs text-foreground/70 uppercase tracking-wider bg-secondary/30 px-3 py-1 rounded-full border border-border/30">
-                {current.subtitle}
-              </span>
-            )}
-          </div>
-
-          <div className="relative overflow-hidden rounded-[var(--radius-image)] border border-border/30 bg-black">
-            <video
-              key={active}
-              controls
-              playsInline
-              preload="metadata"
-              poster={current?.posterSrc || current?.image || "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg"}
-              className="w-full h-auto rounded-[var(--radius-image)] object-cover shadow-inner"
-              style={{ width: "100%", height: "auto", aspectRatio: "16/9" }}
-            >
-              {current?.videoSrc && <source src={current.videoSrc} type="video/mp4" />}
-              <source src="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </div>
       </div>
     </section>
   );
