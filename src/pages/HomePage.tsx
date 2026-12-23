@@ -208,7 +208,7 @@ export default function HomePage() {
               type: "video",
               link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798041756113-yk7djfz9.mp4",
               poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
-              titel: "Neon Lights & FPV Flight",
+              titel: "Audities Grease - Clipjesfabriek",
             },
             {
               type: "video",
