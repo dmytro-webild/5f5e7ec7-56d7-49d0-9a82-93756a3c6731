@@ -8,18 +8,12 @@ import AboutTwoVoiceStatement from "@/components/sections/about/AboutTwoVoiceSta
 import TestimonialFanStack from "@/components/sections/testimonial/TestimonialFanStack";
 import ContactFormPortrait from "@/components/sections/contact/ContactFormPortrait";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
-import LoaderMonogramDraw from "@/components/loaders/LoaderMonogramDraw";
 
 export default function HomePage() {
   return (
     <>
       <ContourLinesBackground
         className="text-foreground/8"
-      />
-
-      <LoaderMonogramDraw
-        label="DaanVisuals"
-        onComplete={() => {}}
       />
 
       <div id="hero" data-webild-section="ScreenWellHero" data-webild-section-id="ScreenWellHero-1" data-section="hero" data-scene>
