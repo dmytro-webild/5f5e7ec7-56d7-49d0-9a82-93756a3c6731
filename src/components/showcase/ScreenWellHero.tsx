@@ -28,18 +28,18 @@ type ScreenWellHeroProps = {
 };
 
 const DEFAULT_SCREENS = [
-  "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
-  "https://videos.pexels.com/video-files/3917517/3917517-sd_960_506_25fps.mp4",
-  "https://visualsofdaan.nl/media/artiest/lies.jpg",
-  "https://videos.pexels.com/video-files/40923817/17497456_1280_720_60fps.mp4",
-  "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
-  "https://videos.pexels.com/video-files/3917517/3917517-sd_960_506_25fps.mp4",
-  "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
-  "https://videos.pexels.com/video-files/40923817/17497456_1280_720_60fps.mp4",
-  "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
-  "https://videos.pexels.com/video-files/3917517/3917517-sd_960_506_25fps.mp4",
-  "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
-  "https://img.b2bpic.net/free-photo/selective-camera-hand-photographer_181624-60344.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980800337-6z5cch1z.mp4",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
 ];
 
 const RADIUS = 5;
