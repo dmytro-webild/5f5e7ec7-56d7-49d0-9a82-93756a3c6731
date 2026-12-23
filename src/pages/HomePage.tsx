@@ -161,8 +161,8 @@ export default function HomePage() {
       <div id="full-width-media-slider" data-webild-section="FullWidthMediaSliderSection" data-webild-section-id="FullWidthMediaSliderSection-1" data-section="full-width-media-slider" data-scene>
         <FullWidthMediaSliderSection
           eyebrow="Media Showcase"
-          title="Full Width"
-          serifTitle="Media Slider"
+          title="Media"
+          serifTitle="Slider"
           description=""
           items={[
             {
