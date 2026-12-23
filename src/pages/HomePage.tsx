@@ -91,7 +91,7 @@ export default function HomePage() {
           eyebrow="Cinematisch Portfolio"
           title="Recente"
           serifTitle="Projecten"
-          description="Beelden buigen en breken in kleur terwijl ze door het glazen element glijden."
+          description=""
           lensColor="#ff1e27"
           items={[
             {
