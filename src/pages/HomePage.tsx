@@ -101,7 +101,7 @@ export default function HomePage() {
               subtitle: "Behind The Scenes & Productie",
               alt: "On Location shoot van Daan bij werkbus",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4#_wi=3",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
             },
             {
@@ -111,7 +111,7 @@ export default function HomePage() {
               subtitle: "Portret & Creative Directie",
               alt: "Zwart-wit studio portret",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980733626-f2vsc3z2.mp4",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980733626-f2vsc3z2.mp4#_wi=2",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
             },
             {
@@ -121,7 +121,7 @@ export default function HomePage() {
               subtitle: "Sfeerimpressie & Belichting",
               alt: "Neon belicht portret",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4#_wi=4",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
             },
             {
@@ -131,7 +131,7 @@ export default function HomePage() {
               subtitle: "Multi-Camera & Presentatie",
               alt: "Twee videografen met professionele camera's tijdens een evenement op locatie",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4#_wi=4",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
             },
             {
@@ -141,7 +141,7 @@ export default function HomePage() {
               subtitle: "Luchtopnames & Buitenlocatie",
               alt: "Daan bedient drone afstandsbediening op locatie",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4#_wi=5",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
             },
             {
@@ -151,7 +151,7 @@ export default function HomePage() {
               subtitle: "Video & Visual Productie Showcase",
               alt: "Cinematic video highlight van DaanVisuals",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4",
+              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4#_wi=6",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
             },
           ]}
