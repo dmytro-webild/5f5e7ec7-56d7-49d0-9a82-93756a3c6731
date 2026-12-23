@@ -6,6 +6,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
+import DaanVisualsCornerLogo from "@/components/ui/DaanVisualsCornerLogo";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -27,8 +28,6 @@ type NavbarMonogramSilverProps = {
 
 const EXPO_IN_OUT = [0.87, 0, 0.13, 1] as const;
 const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
-
-const DEFAULT_MONOGRAM = ["M34 18 L20 78", "M52 14 L38 82 L66 22 L58 86", "M8 52 C30 44 56 40 92 36"];
 
 const DEFAULT_ITEMS: NavItem[] = [
   { name: "About", href: "#about" },
@@ -82,8 +81,6 @@ const useLightUnder = (logoRef: RefObject<HTMLElement | null>, menuRef: RefObjec
 
 const NavbarMonogramSilver = ({
   brand = "Studio",
-  logoSrc,
-  monogram = DEFAULT_MONOGRAM,
   navItems = DEFAULT_ITEMS,
   primaryButton = { text: "Business enquiries", href: "#contact" },
   contact = [],
@@ -94,7 +91,7 @@ const NavbarMonogramSilver = ({
   const reduce = useReducedMotion();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<HTMLAnchorElement>(null);
+  const logoRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
   useMenuDialog(open, panelRef, close);
@@ -102,26 +99,13 @@ const NavbarMonogramSilver = ({
 
   return (
     <>
-      <a
+      <div
         ref={logoRef}
-        href="#"
-        aria-label={brand}
         data-nav-chrome
-        className={cn(
-          "fixed left-[var(--gutter)] top-[1rem] z-[80] flex h-[3rem] items-center transition-colors duration-500 lg:left-[1rem]",
-          open ? "text-deep-foreground" : light.logo ? "text-secondary-foreground" : "text-foreground mix-blend-difference",
-        )}
+        className="fixed left-[var(--gutter)] top-[1rem] z-[80] flex items-center lg:left-[1rem]"
       >
-        {logoSrc ? (
-          <img src={logoSrc} alt={brand} decoding="async" className="h-[2.5rem] w-auto max-w-[8rem] object-contain" />
-        ) : (
-          <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" className="size-[2.75rem]">
-            {monogram.map((d, i) => (
-              <path key={i} d={d} stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
-            ))}
-          </svg>
-        )}
-      </a>
+        <DaanVisualsCornerLogo />
+      </div>
 
       <nav aria-label="Main" data-nav-chrome className="fixed right-[var(--gutter)] top-[1rem] z-[80] flex items-center gap-[0.5rem] lg:right-[1rem]">
         {primaryButton && (

@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import * as THREE from "three";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { FilmWaves, waveGlsl } from "@/components/kit/filmWaves";
 import { frameBudget } from "@/components/kit/frameBudget";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
+import DaanVisualsLensLogo from "@/components/ui/DaanVisualsLensLogo";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -84,7 +85,7 @@ function makeCurvedScreen(width: number, height: number) {
 const ScreenWellHero = ({
   eyebrow = "Beeld dat blijft hangen.",
   title = "DaanVisuals",
-  serifTitle = "Videograaf in Purmerend",
+  serifTitle = "Videograaf",
   primaryButton = { text: "Plan een kennismaking", href: "#contact-form-portrait" },
   secondaryButton = { text: "Bekijk portfolio", href: "#portfolio" },
   marquee = ["Voor anderen een beeld", "Voor ons een cinematisch verhaal"],
@@ -99,6 +100,114 @@ const ScreenWellHero = ({
   const fadeRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
 
+  // Intro states & animation refs
+  const [introFinished, setIntroFinished] = useState(false);
+  const [ringAngles, setRingAngles] = useState({ r1: 0, r2: 0, r3: 0, r4: 0, r5: 0 });
+  const [textBlur, setTextBlur] = useState(14);
+  const [textOpacity, setTextOpacity] = useState(0);
+  const [flareOpacity, setFlareOpacity] = useState(0);
+  const [flareScale, setFlareScale] = useState(0.8);
+  const [apertureOpenRatio, setApertureOpenRatio] = useState(0);
+  const [introBgOpacity, setIntroBgOpacity] = useState(1);
+  const [isMobileDevice, setIsMobileDevice] = useState(false);
+
+  const introTimerRef = useRef<number | null>(null);
+  const skipTriggeredRef = useRef(false);
+
+  const skipIntro = useCallback(() => {
+    if (skipTriggeredRef.current) return;
+    skipTriggeredRef.current = true;
+    if (introTimerRef.current) cancelAnimationFrame(introTimerRef.current);
+    try {
+      sessionStorage.setItem("dv_intro_played", "true");
+    } catch {}
+    setRingAngles({ r1: 0, r2: 0, r3: 0, r4: 0, r5: 0 });
+    setTextBlur(0);
+    setTextOpacity(1);
+    setFlareOpacity(0);
+    setIntroFinished(true);
+  }, []);
+
+  // 1. INTRO ANIMATION ON LOAD (max 2.5s)
+  useEffect(() => {
+    const isMob = window.innerWidth < 768;
+    setIsMobileDevice(isMob);
+
+    let hasSeen = false;
+    try {
+      hasSeen = sessionStorage.getItem("dv_intro_played") === "true";
+    } catch {}
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (hasSeen || prefersReducedMotion) {
+      skipIntro();
+      return;
+    }
+
+    const startTime = performance.now();
+    const durationMs = isMob ? 1600 : 2300;
+    const snapAtMs = isMob ? 1200 : 1800;
+
+    const tickIntro = (now: number) => {
+      if (skipTriggeredRef.current) return;
+      const elapsed = now - startTime;
+
+      if (elapsed < snapAtMs) {
+        // Rotating lens rings focusing
+        const t = elapsed / 1000;
+        setRingAngles({
+          r1: t * 45,
+          r2: -t * 85,
+          r3: t * 130,
+          r4: -t * 165,
+          r5: t * 60,
+        });
+        setTextBlur(Math.max(0, 14 * (1 - elapsed / snapAtMs)));
+        setTextOpacity(Math.min(1, elapsed / (snapAtMs * 0.7)));
+        introTimerRef.current = requestAnimationFrame(tickIntro);
+      } else if (elapsed < durationMs) {
+        // Snap into place with crisp alignment & red light flare
+        setRingAngles({ r1: 0, r2: 0, r3: 0, r4: 0, r5: 0 });
+        setTextBlur(0);
+        setTextOpacity(1);
+
+        const flareProgress = (elapsed - snapAtMs) / (durationMs - snapAtMs);
+        if (flareProgress < 0.4) {
+          setFlareOpacity(flareProgress / 0.4);
+          setFlareScale(0.8 + (flareProgress / 0.4) * 0.6);
+        } else {
+          setFlareOpacity(Math.max(0, 1 - (flareProgress - 0.4) / 0.6));
+          setFlareScale(1.4 + (flareProgress - 0.4) * 0.8);
+        }
+        introTimerRef.current = requestAnimationFrame(tickIntro);
+      } else {
+        // Finished intro
+        skipIntro();
+      }
+    };
+
+    introTimerRef.current = requestAnimationFrame(tickIntro);
+
+    const handleSkipEvent = () => {
+      skipIntro();
+    };
+
+    window.addEventListener("wheel", handleSkipEvent, { passive: true, once: true });
+    window.addEventListener("touchmove", handleSkipEvent, { passive: true, once: true });
+    window.addEventListener("click", handleSkipEvent, { once: true });
+    window.addEventListener("keydown", handleSkipEvent, { once: true });
+
+    return () => {
+      if (introTimerRef.current) cancelAnimationFrame(introTimerRef.current);
+      window.removeEventListener("wheel", handleSkipEvent);
+      window.removeEventListener("touchmove", handleSkipEvent);
+      window.removeEventListener("click", handleSkipEvent);
+      window.removeEventListener("keydown", handleSkipEvent);
+    };
+  }, [skipIntro]);
+
+  // THREE.JS CANVAS & SCROLL FLY-THROUGH
   useEffect(() => {
     const host = canvasHostRef.current;
     const section = sectionRef.current;
@@ -321,12 +430,23 @@ const ScreenWellHero = ({
 
       const p = progressFromScroll();
 
-      const scale = (1 - 0.24 * range(p, 0, 0.8)).toFixed(3);
-      const alpha = (1 - range(p, 0.52, 0.82)).toFixed(3);
-      if (copyRef.current && scale + alpha !== lastCopy) {
-        lastCopy = scale + alpha;
-        copyRef.current.style.transform = `scale(${scale})`;
-        copyRef.current.style.opacity = alpha;
+      // 2. DOOR DE LENS: Aperture zoom opening on scroll (0.0 to 0.25)
+      const apertureRatio = clamp01(p / 0.24);
+      setApertureOpenRatio(apertureRatio);
+
+      // Dark intro background fades out as lens opens
+      const bgOp = (1 - range(p, 0.0, 0.22)).toFixed(3);
+      setIntroBgOpacity(parseFloat(bgOp));
+
+      // Hero text & buttons reveal after passing through lens (0.35 to 0.85)
+      const heroTextProgress = range(p, 0.28, 0.72);
+      const copyScale = (0.92 + 0.08 * heroTextProgress).toFixed(3);
+      const copyAlpha = heroTextProgress.toFixed(3);
+
+      if (copyRef.current && copyScale + copyAlpha !== lastCopy) {
+        lastCopy = copyScale + copyAlpha;
+        copyRef.current.style.transform = `scale(${copyScale})`;
+        copyRef.current.style.opacity = copyAlpha;
       }
 
       for (let i = 0; i < rings.length; i++) rings[i].rotation.y = p * twist[i];
@@ -353,7 +473,7 @@ const ScreenWellHero = ({
 
       if (!lost) renderer.render(scene, camera);
 
-      const fadeValue = (0.55 * range(p, 0.68, 1)).toFixed(3);
+      const fadeValue = (0.55 * range(p, 0.78, 1)).toFixed(3);
       if (fadeRef.current && fadeRef.current.style.opacity !== fadeValue) fadeRef.current.style.opacity = fadeValue;
     };
     raf = requestAnimationFrame(tick);
@@ -393,13 +513,47 @@ const ScreenWellHero = ({
       aria-label={ariaLabel || title}
     >
       <div className="sticky top-0 h-svh w-full overflow-hidden">
-        <div ref={canvasHostRef} className="absolute inset-0" />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--primary-cta)_18%,transparent)_0%,color-mix(in_srgb,var(--background)_65%,transparent)_48%,var(--background)_100%)]" />
-        <div ref={fadeRef} className="pointer-events-none absolute inset-0 bg-background opacity-0" />
+        {/* Three.js 3D Video Tunnel Canvas */}
+        <div ref={canvasHostRef} className="absolute inset-0 z-0" />
+        <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--primary-cta)_18%,transparent)_0%,color-mix(in_srgb,var(--background)_65%,transparent)_48%,var(--background)_100%)]" />
+        <div ref={fadeRef} className="pointer-events-none absolute inset-0 z-15 bg-background opacity-0" />
 
+        {/* --- LENS APERTURE INTRO OVERLAY (Centered Logo & Diaphragm Zoom) --- */}
+        {apertureOpenRatio < 0.98 && (
+          <div
+            className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-black transition-opacity duration-100 ease-out"
+            style={{ opacity: introBgOpacity }}
+          >
+            {/* Center Lens Aperture Logo */}
+            <div className="relative flex items-center justify-center">
+              <DaanVisualsLensLogo
+                size={isMobileDevice ? "clamp(260px, 75vw, 360px)" : "clamp(340px, 42vw, 560px)"}
+                ringAngles={ringAngles}
+                textBlur={textBlur}
+                textOpacity={textOpacity}
+                flareOpacity={flareOpacity}
+                flareScale={flareScale}
+                apertureOpenRatio={apertureOpenRatio}
+                isMobile={isMobileDevice}
+              />
+            </div>
+
+            {/* Scroll Indicator Prompt */}
+            {!introFinished && (
+              <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-widest animate-pulse">
+                <span>Scroll of tik om af te spelen</span>
+                <svg className="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* --- HERO COPY & BUTTONS (Fades in smoothly through/after the lens) --- */}
         <div
           ref={copyRef}
-          className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-5 text-center will-change-transform"
+          className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-5 text-center will-change-transform opacity-0"
         >
           <div className="mx-auto flex max-w-[90vw] flex-col items-center">
             {eyebrow && (
