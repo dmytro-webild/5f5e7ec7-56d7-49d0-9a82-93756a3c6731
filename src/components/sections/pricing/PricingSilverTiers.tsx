@@ -25,7 +25,7 @@ const categories: PricingCategory[] = [
   {
     id: "vastgoed",
     label: "Vastgoed",
-    unit: "per object) combinaties mogelijk",
+    unit: "Vastgoed (per object) combinaties mogelijk",
     cards: [
       {
         name: "Essential",
