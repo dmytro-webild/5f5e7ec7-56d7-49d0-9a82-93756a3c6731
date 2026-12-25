@@ -160,7 +160,7 @@ const categories: PricingCategory[] = [
       },
       {
         name: "Cinematic",
-        price: "€3.950",
+        price: "€1.950",
         tagline: '"Een merkfilm met een duidelijk verhaal."',
         featured: true,
         badge: "Meest gekozen",
