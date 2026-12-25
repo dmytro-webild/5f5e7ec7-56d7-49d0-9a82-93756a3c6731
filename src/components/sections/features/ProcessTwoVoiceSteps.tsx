@@ -41,7 +41,7 @@ const PHASES: Phase[] = [
         description:
           "Alles is geregeld voor de draaidag: locatie, tijden, apparatuur en toestemmingen, ook voor de drone.",
         subItems: [
-          "Locatiecheck · Shotlist · Draaiboek · Licht- en geluidsplan · Vluchtcheck",
+          "Locatiecheck · Shotlist · Draaiboek · Licht en geluidsplan · Vluchtcheck",
         ],
       },
     ],
