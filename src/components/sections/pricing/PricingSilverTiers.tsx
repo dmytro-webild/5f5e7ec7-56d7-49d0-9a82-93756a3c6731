@@ -30,7 +30,7 @@ const categories: PricingCategory[] = [
     cards: [
       {
         name: "Essential",
-        price: "€295",
+        price: "€395",
         tagline: '"De woning helder en compleet in beeld."',
         features: [
           "Interieur en exterieur",
@@ -45,7 +45,7 @@ const categories: PricingCategory[] = [
       },
       {
         name: "Cinematic",
-        price: "€495",
+        price: "€595",
         tagline: '"Een woningfilm die blijft hangen."',
         featured: true,
         badge: "Meest gekozen",
