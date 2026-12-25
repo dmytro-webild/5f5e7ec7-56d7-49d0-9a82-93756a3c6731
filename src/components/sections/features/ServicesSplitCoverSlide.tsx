@@ -98,7 +98,6 @@ const ServicesSplitCoverSlide = ({
                     serif={offer.serif}
                     heavy={offer.title}
                     serifFirst
-                    markerColor="var(--foreground)"
                     delay={0.2 + i * 0.12}
                     className="text-[length:min(var(--text-h1),24cqi)]"
                   />

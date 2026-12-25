@@ -250,7 +250,7 @@ export default function HomePage() {
         <AboutTwoVoiceStatement
           monogram="DV"
           label="Over Daan"
-          text="IK VERTAAL JOUW VERHAAL NAAR BEELDEN DIE BLIJVEN HANGEN."
+          text=""
           serifWords={[
             "verhaal",
             "beelden"

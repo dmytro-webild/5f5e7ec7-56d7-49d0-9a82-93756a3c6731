@@ -1,9 +1,8 @@
-import { Fragment } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { useKitMotion } from "@/components/kit/kitMotion";
-import HighlightMarkerReveal from "@/components/library/osmo/text/HighlightMarkerReveal";
+import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -12,7 +11,6 @@ type AboutTwoVoiceStatementProps = {
   label?: string;
   text?: string;
   serifWords?: string[];
-  markerColor?: string;
   ariaLabel?: string;
   className?: string;
 };
@@ -24,14 +22,12 @@ const AboutTwoVoiceStatement = ({
   label = "Founder's promise",
   text = "Every traveller who flies with us is a guest, not a passenger.",
   serifWords = ["guest", "passenger"],
-  markerColor = "var(--primary)",
   ariaLabel,
   className,
 }: AboutTwoVoiceStatementProps) => {
   const reduce = useReducedMotion();
   const kit = useKitMotion();
   const marks = serifWords.map(clean);
-  const words = text.split(/\s+/).filter(Boolean);
 
   return (
     <section aria-label={ariaLabel ?? label ?? "About"} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
@@ -52,36 +48,18 @@ const AboutTwoVoiceStatement = ({
             {label}
           </p>
         )}
-        {words.length > 0 && (
-          <HighlightMarkerReveal
-            as="h2"
-            splitKey={text}
-            ariaLabel={text}
-            align="center"
-            color={markerColor}
-            drawIn
-            stagger={110}
-            start="top 90%"
-            className="max-w-[18ch] text-center text-[length:var(--text-display)] leading-[0.92] [overflow-wrap:anywhere]"
-          >
-            {words.map((word, i) => {
-              const serif = marks.includes(clean(word));
-              const spacer = i < words.length - 1 ? " " : "";
-              return (
-                <Fragment key={`${i}-${word}`}>
-                  {serif ? (
-                    <span className="font-serif font-normal tracking-[-0.01em] opacity-85 [font-stretch:100%]">
-                      {word}
-                    </span>
-                  ) : (
-                    word
-                  )}
-                  {spacer}
-                </Fragment>
-              );
-            })}
-          </HighlightMarkerReveal>
-        )}
+        <h2 aria-label={text} className="flex max-w-[18ch] flex-wrap justify-center gap-y-[0.04em] text-[length:var(--text-display)] leading-[0.92] [overflow-wrap:anywhere]">
+          {text.split(" ").map((word, i, words) => {
+            const serif = marks.includes(clean(word));
+            return (
+              <div key={i} aria-hidden="true" className="max-w-full">
+                <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={i * 0.035} className="max-w-full" contentClassName={i < words.length - 1 ? "block pb-[0.08em] pr-[0.25em]" : "block pb-[0.08em]"}>
+                  <div className={serif ? "font-serif font-normal tracking-[-0.01em] opacity-85 [font-stretch:100%]" : undefined}>{word}</div>
+                </ColorBlockReveal>
+              </div>
+            );
+          })}
+        </h2>
       </div>
     </section>
   );

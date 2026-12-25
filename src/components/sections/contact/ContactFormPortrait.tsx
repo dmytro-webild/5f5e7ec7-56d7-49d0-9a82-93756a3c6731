@@ -68,7 +68,7 @@ const ContactFormPortrait = ({
     >
       <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-2 lg:items-stretch">
         <div className="flex min-w-0 flex-col gap-[clamp(1.25rem,2.4vw,2rem)]">
-          <JetexTitle heavy={heavyTitle} serif={serifTitle} markerColor="var(--foreground)" />
+          <JetexTitle heavy={heavyTitle} serif={serifTitle} />
           {description && <p className="max-w-[30rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-secondary-foreground/70">{description}</p>}
           <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.1} className="mt-[clamp(0.5rem,1.5vw,1rem)] rounded-[var(--radius-card)]" contentClassName="rounded-[var(--radius-card)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,currentColor_18%,transparent)]">
           <form onSubmit={form.onSubmit} className="flex flex-col p-[clamp(1.25rem,3vw,2.5rem)] gap-[clamp(1.25rem,2.2vw,1.75rem)]">

@@ -124,7 +124,7 @@ const TestimonialFanStack = ({ monogram, heavyTitle = "Trusted", serifTitle = "B
       <div className="mx-auto flex w-[var(--container)] flex-col items-center">
         <div className="flex flex-col items-center gap-[clamp(0.75rem,1.4vw,1.25rem)] text-center">
           {monogram && <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-60">{monogram}</p>}
-          <JetexTitle heavy={heavyTitle} serif={serifTitle} align="center" markerColor="var(--foreground)" />
+          <JetexTitle heavy={heavyTitle} serif={serifTitle} align="center" />
         </div>
         <div
           ref={fanRef}
