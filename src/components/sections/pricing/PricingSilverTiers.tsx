@@ -145,7 +145,7 @@ const categories: PricingCategory[] = [
     cards: [
       {
         name: "Essential",
-        price: "€1.195",
+        price: "€2.195",
         tagline: '"Eén sterke video voor je website en socials."',
         features: [
           "Intake en shotlist",
