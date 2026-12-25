@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import daanVisualsWordmark from "@/assets/daanvisuals-wordmark.png";
 
 export interface DaanVisualsLensLogoProps {
   size?: number | string;
@@ -100,33 +101,6 @@ export default function DaanVisualsLensLogo({
             <stop offset="75%" stopColor="#0c0102" stopOpacity="0.95" />
             <stop offset="100%" stopColor="#000000" stopOpacity="1" />
           </radialGradient>
-
-          {/* Red flare glow filter */}
-          <filter id={`flareGlow_${uid}`} x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="8" result="blur1" />
-            <feGaussianBlur stdDeviation="3" result="blur2" />
-            <feMerge>
-              <feMergeNode in="blur1" />
-              <feMergeNode in="blur2" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-
-          {/* Text blur filter */}
-          {textBlur > 0 && (
-            <filter id={`textBlurFilter_${uid}`} x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation={textBlur} />
-            </filter>
-          )}
-
-          {/* Flare beam gradient */}
-          <linearGradient id={`flareBeam_${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#ff1e27" stopOpacity="0" />
-            <stop offset="25%" stopColor="#ff1e27" stopOpacity="0.85" />
-            <stop offset="50%" stopColor="#ffffff" stopOpacity="1" />
-            <stop offset="75%" stopColor="#ff1e27" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#ff1e27" stopOpacity="0" />
-          </linearGradient>
 
           {/* Red highlight gradient for ring elements */}
           <linearGradient id={`redAccent_${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -294,56 +268,68 @@ export default function DaanVisualsLensLogo({
             className="transition-[stroke-dashoffset] duration-150 ease-out"
           />
         )}
+      </svg>
 
-        {/* --- CENTER LOGO TYPOGRAPHY & LIGHT FLARE ("DaanVisuals") --- */}
-        {showText && (
+      {/* --- CENTER ORIGINAL WORDMARK ("DaanVisuals") --- */}
+      {showText && (
+        <img
+          src={daanVisualsWordmark}
+          alt="DaanVisuals"
+          width={1350}
+          height={118}
+          draggable={false}
+          decoding="sync"
+          loading="eager"
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-auto max-w-none select-none"
+          style={{
+            width: "55.66%",
+            opacity: textOpacity,
+            filter: textBlur > 0 ? `blur(${textBlur}px)` : undefined,
+          }}
+        />
+      )}
+
+      {/* --- RED LIGHT FLARE OVERLAY (Unchanged snap-into-focus animation) --- */}
+      {showText && flareOpacity > 0 && (
+        <svg
+          viewBox="0 0 400 400"
+          className="pointer-events-none absolute inset-0 w-full h-full overflow-visible"
+          aria-hidden="true"
+        >
+          <defs>
+            <filter id={`flareGlow_${uid}`} x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="8" result="blur1" />
+              <feGaussianBlur stdDeviation="3" result="blur2" />
+              <feMerge>
+                <feMergeNode in="blur1" />
+                <feMergeNode in="blur2" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id={`flareBeam_${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#ff1e27" stopOpacity="0" />
+              <stop offset="25%" stopColor="#ff1e27" stopOpacity="0.85" />
+              <stop offset="50%" stopColor="#ffffff" stopOpacity="1" />
+              <stop offset="75%" stopColor="#ff1e27" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#ff1e27" stopOpacity="0" />
+            </linearGradient>
+          </defs>
           <g
             style={{
-              opacity: textOpacity,
-              filter: textBlur > 0 ? `url(#textBlurFilter_${uid})` : undefined,
+              transformOrigin: "200px 200px",
+              transform: `scale(${flareScale})`,
+              opacity: flareOpacity,
+              filter: `url(#flareGlow_${uid})`,
             }}
           >
-            {/* Custom DaanVisuals typography */}
-            <g transform="translate(200, 200)">
-              {/* "DaanVisuals" styled SVG text */}
-              <text
-                x="0"
-                y="8"
-                textAnchor="middle"
-                fill="#ffffff"
-                style={{
-                  fontFamily: "Inter, system-ui, -apple-system, sans-serif",
-                  fontWeight: 900,
-                  fontSize: "38px",
-                  letterSpacing: "-0.03em",
-                }}
-              >
-                DaanVisuals
-              </text>
-              {/* Stylized top line over "aa" to mirror the custom brand logotype */}
-              <rect x="-42" y="-22" width="34" height="4" fill="#ffffff" rx="1" />
-            </g>
-
-            {/* Red light flare overlay when snapping into focus */}
-            {flareOpacity > 0 && (
-              <g
-                style={{
-                  transformOrigin: "200px 200px",
-                  transform: `scale(${flareScale})`,
-                  opacity: flareOpacity,
-                  filter: `url(#flareGlow_${uid})`,
-                }}
-              >
-                {/* Horizontal flare streak */}
-                <rect x="20" y="196" width="360" height="8" fill={`url(#flareBeam_${uid})`} />
-                {/* Center flare glow pulse */}
-                <circle cx="200" cy="200" r="35" fill="#ff1e27" opacity="0.6" />
-                <circle cx="200" cy="200" r="18" fill="#ffffff" opacity="0.9" />
-              </g>
-            )}
+            {/* Horizontal flare streak */}
+            <rect x="20" y="196" width="360" height="8" fill={`url(#flareBeam_${uid})`} />
+            {/* Center flare glow pulse */}
+            <circle cx="200" cy="200" r="35" fill="#ff1e27" opacity="0.6" />
+            <circle cx="200" cy="200" r="18" fill="#ffffff" opacity="0.9" />
           </g>
-        )}
-      </svg>
+        </svg>
+      )}
 
       {/* --- BLINKING RED "REC" DOT (Corner hover indicator) --- */}
       {showRecDot && (
