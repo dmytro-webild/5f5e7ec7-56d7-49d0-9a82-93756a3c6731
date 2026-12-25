@@ -39,9 +39,9 @@ const PHASES: Phase[] = [
         number: "03",
         title: "VOORBEREIDEN",
         description:
-          "Alles is geregeld voor de draaidag: locatie, tijden, apparatuur en toestemmingen, ook voor de drone.",
+          "Alles is geregeld vóór de draaidag: locatie, tijden, apparatuur en toestemmingen, ook voor de drone.",
         subItems: [
-          "Locatiecheck · Shotlist · Draaiboek · Licht en geluidsplan · Vluchtcheck",
+          "Locatiecheck · Shotlist · Draaiboek · Licht- en geluidsplan · Vluchtcheck",
         ],
       },
     ],
@@ -53,7 +53,7 @@ const PHASES: Phase[] = [
         number: "04",
         title: "OPNEMEN",
         description:
-          "Cinematisch gefilmd en gefotografeerd, met aandacht voor licht, compositie, beweging en geluid.",
+          "Cinematisch gefilmd en gefotografeerd, met aandacht voor licht, compositie, beweging en zuiver geluid.",
         subItems: [
           "Cinemacamera · Fotografie · FPV-drone · 360° · Belichting · Audio-opname",
         ],
@@ -86,7 +86,7 @@ const PHASES: Phase[] = [
         title: "OPLEVEREN",
         description:
           "Je bekijkt de eerste versie en geeft feedback. Na akkoord ontvang je alles in de juiste formaten voor website en socials.",
-        subItems: ["Feedbackronde 3x  16:9 en 9:16 · Ondertiteling · Online galerij"],
+        subItems: ["Feedbackronde · 16:9 en 9:16 · Ondertiteling · Online galerij"],
       },
     ],
   },
