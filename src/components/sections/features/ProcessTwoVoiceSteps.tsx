@@ -32,7 +32,7 @@ const PHASES: Phase[] = [
         number: "02",
         title: "CONCEPT",
         description:
-          "We vertalen je verhaal naar een visueel plan: de sfeer, de kleuren, de muziekrichting en de opbouw van de film of fotoserie.",
+          "We vertalen je verhaal naar een visueel plan: de sfeer, de kleuren, de muziekrichting en de opbouw van de video of fotoserie.",
         subItems: ["Moodboard · Script · Storyboard · Look en muziekstijl"],
       },
       {
