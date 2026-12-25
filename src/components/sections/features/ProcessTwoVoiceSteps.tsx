@@ -86,7 +86,7 @@ const PHASES: Phase[] = [
         title: "OPLEVEREN",
         description:
           "Je bekijkt de eerste versie en geeft feedback. Na akkoord ontvang je alles in de juiste formaten voor website en socials.",
-        subItems: ["Feedbackronde 3x  16:9 en 9:16 · Ondertiteling · Online galerij"],
+        subItems: ["Feedbackronde · 16:9 en 9:16 · Ondertiteling · Online galerij"],
       },
     ],
   },
