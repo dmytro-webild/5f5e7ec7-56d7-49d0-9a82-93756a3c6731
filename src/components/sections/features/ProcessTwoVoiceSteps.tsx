@@ -53,7 +53,7 @@ const PHASES: Phase[] = [
         number: "04",
         title: "OPNEMEN",
         description:
-          "Cinematisch gefilmd en gefotografeerd, met aandacht voor licht, compositie, beweging en zuiver geluid.",
+          "Cinematisch gefilmd en gefotografeerd, met aandacht voor licht, compositie, beweging en geluid.",
         subItems: [
           "Cinemacamera · Fotografie · FPV-drone · 360° · Belichting · Audio-opname",
         ],
