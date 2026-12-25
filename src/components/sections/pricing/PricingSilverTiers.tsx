@@ -160,7 +160,7 @@ const categories: PricingCategory[] = [
       },
       {
         name: "Cinematic",
-        price: "€1.950",
+        price: "€3.950",
         tagline: '"Een merkfilm met een duidelijk verhaal."',
         featured: true,
         badge: "Meest gekozen",
@@ -179,7 +179,7 @@ const categories: PricingCategory[] = [
       },
       {
         name: "Signature",
-        price: "€3.250",
+        price: "€6.250",
         tagline: '"Een complete campagne uit één productie."',
         features: [
           "Alles uit Cinematic, met 2 draaidagen",
