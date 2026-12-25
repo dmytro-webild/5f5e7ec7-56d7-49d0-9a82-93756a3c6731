@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import * as THREE from "three";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -100,35 +100,60 @@ const ScreenWellHero = ({
   const fadeRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
 
-  // Intro states & animation refs
+  // Intro finished flag (flipped once, never per frame)
   const [introFinished, setIntroFinished] = useState(false);
-  const [ringAngles, setRingAngles] = useState({ r1: 0, r2: 0, r3: 0, r4: 0, r5: 0 });
-  const [textBlur, setTextBlur] = useState(14);
-  const [textOpacity, setTextOpacity] = useState(0);
-  const [flareOpacity, setFlareOpacity] = useState(0);
-  const [flareScale, setFlareScale] = useState(0.8);
-  const [apertureOpenRatio, setApertureOpenRatio] = useState(0);
-  const [introBgOpacity, setIntroBgOpacity] = useState(1);
-  const [isMobileDevice, setIsMobileDevice] = useState(false);
+  const [isMobileDevice, setIsMobileDevice] = useState(() =>
+    typeof window !== "undefined" ? window.innerWidth < 768 : false
+  );
 
-  const introTimerRef = useRef<number | null>(null);
+  // Direct DOM refs for zero-re-render 60/120fps animations
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const promptRef = useRef<HTMLDivElement>(null);
+  const group1Ref = useRef<HTMLDivElement>(null);
+  const group2Ref = useRef<HTMLDivElement>(null);
+  const group3Ref = useRef<HTMLDivElement>(null);
+  const wordmarkRef = useRef<HTMLImageElement>(null);
+  const flareRef = useRef<HTMLDivElement>(null);
+
+  const logoScrollRefs = useMemo(
+    () => ({
+      group1: group1Ref,
+      group2: group2Ref,
+      group3: group3Ref,
+      wordmark: wordmarkRef,
+      flare: flareRef,
+    }),
+    []
+  );
+
+  // Load-intro state kept strictly in a ref so the unified rAF loop blends it cleanly into scroll
+  const introRef = useRef({
+    active: false,
+    startTime: 0,
+    durationMs: 2300,
+    snapAtMs: 1800,
+    g1Rot: 0,
+    g2Rot: 0,
+    g3Rot: 0,
+    wordmarkOpacity: 1,
+    wordmarkScale: 1,
+    flareOpacity: 0,
+    flareScale: 0.8,
+  });
   const skipTriggeredRef = useRef(false);
 
   const skipIntro = useCallback(() => {
     if (skipTriggeredRef.current) return;
     skipTriggeredRef.current = true;
-    if (introTimerRef.current) cancelAnimationFrame(introTimerRef.current);
+    introRef.current.active = false;
     try {
       sessionStorage.setItem("dv_intro_played", "true");
     } catch {}
-    setRingAngles({ r1: 0, r2: 0, r3: 0, r4: 0, r5: 0 });
-    setTextBlur(0);
-    setTextOpacity(1);
-    setFlareOpacity(0);
     setIntroFinished(true);
   }, []);
 
-  // 1. INTRO ANIMATION ON LOAD (max 2.5s)
+  // 1. INTRO ANIMATION SETUP ON LOAD (max 2.3s, animated via rAF refs — zero per-frame state updates)
   useEffect(() => {
     const isMob = window.innerWidth < 768;
     setIsMobileDevice(isMob);
@@ -139,55 +164,22 @@ const ScreenWellHero = ({
     } catch {}
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const alreadyScrolled = window.scrollY > 4;
 
-    if (hasSeen || prefersReducedMotion) {
+    if (hasSeen || prefersReducedMotion || alreadyScrolled) {
       skipIntro();
       return;
     }
 
-    const startTime = performance.now();
-    const durationMs = isMob ? 1600 : 2300;
-    const snapAtMs = isMob ? 1200 : 1800;
-
-    const tickIntro = (now: number) => {
-      if (skipTriggeredRef.current) return;
-      const elapsed = now - startTime;
-
-      if (elapsed < snapAtMs) {
-        // Rotating lens rings focusing
-        const t = elapsed / 1000;
-        setRingAngles({
-          r1: t * 45,
-          r2: -t * 85,
-          r3: t * 130,
-          r4: -t * 165,
-          r5: t * 60,
-        });
-        setTextBlur(Math.max(0, 14 * (1 - elapsed / snapAtMs)));
-        setTextOpacity(Math.min(1, elapsed / (snapAtMs * 0.7)));
-        introTimerRef.current = requestAnimationFrame(tickIntro);
-      } else if (elapsed < durationMs) {
-        // Snap into place with crisp alignment & red light flare
-        setRingAngles({ r1: 0, r2: 0, r3: 0, r4: 0, r5: 0 });
-        setTextBlur(0);
-        setTextOpacity(1);
-
-        const flareProgress = (elapsed - snapAtMs) / (durationMs - snapAtMs);
-        if (flareProgress < 0.4) {
-          setFlareOpacity(flareProgress / 0.4);
-          setFlareScale(0.8 + (flareProgress / 0.4) * 0.6);
-        } else {
-          setFlareOpacity(Math.max(0, 1 - (flareProgress - 0.4) / 0.6));
-          setFlareScale(1.4 + (flareProgress - 0.4) * 0.8);
-        }
-        introTimerRef.current = requestAnimationFrame(tickIntro);
-      } else {
-        // Finished intro
-        skipIntro();
-      }
-    };
-
-    introTimerRef.current = requestAnimationFrame(tickIntro);
+    const intro = introRef.current;
+    intro.active = true;
+    intro.startTime = performance.now();
+    intro.durationMs = isMob ? 1600 : 2300;
+    intro.snapAtMs = isMob ? 1200 : 1800;
+    intro.wordmarkOpacity = 0;
+    intro.wordmarkScale = 0.94;
+    intro.flareOpacity = 0;
+    intro.flareScale = 0.8;
 
     const handleSkipEvent = () => {
       skipIntro();
@@ -199,7 +191,6 @@ const ScreenWellHero = ({
     window.addEventListener("keydown", handleSkipEvent, { once: true });
 
     return () => {
-      if (introTimerRef.current) cancelAnimationFrame(introTimerRef.current);
       window.removeEventListener("wheel", handleSkipEvent);
       window.removeEventListener("touchmove", handleSkipEvent);
       window.removeEventListener("click", handleSkipEvent);
@@ -207,7 +198,7 @@ const ScreenWellHero = ({
     };
   }, [skipIntro]);
 
-  // THREE.JS CANVAS & SCROLL FLY-THROUGH
+  // THREE.JS CANVAS & DAMPED SCROLL FLY-THROUGH
   useEffect(() => {
     const host = canvasHostRef.current;
     const section = sectionRef.current;
@@ -216,6 +207,7 @@ const ScreenWellHero = ({
     const isMobile = window.innerWidth < 768;
     const perRing = isMobile ? 9 : 12;
     const ringCount = isMobile ? 12 : 15;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const slotAngle = (Math.PI * 2) / perRing;
     const panelW = RADIUS * slotAngle * FILL;
@@ -256,9 +248,17 @@ const ScreenWellHero = ({
     const textureLoader = new THREE.TextureLoader();
     textureLoader.setCrossOrigin("anonymous");
     const videos: HTMLVideoElement[] = [];
-    const baseTextures = screens.map((src) => {
+    const textureByUrl = new Map<string, THREE.Texture>();
+    const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    let visible = true;
+
+    const isVideoUrl = (src: string) =>
+      /\.(mp4|webm|mov)(\?|$)/i.test(src) || src.startsWith("video://");
+
+    // Deduplicate & preload every unique video/image URL once so tunnel playback is stutter-free
+    for (const src of new Set(screens)) {
       let t: THREE.Texture;
-      if (/\.(mp4|webm|mov)(\?|$)/i.test(src) || src.startsWith("video://")) {
+      if (isVideoUrl(src)) {
         const video = document.createElement("video");
         video.src = src;
         video.muted = true;
@@ -266,20 +266,41 @@ const ScreenWellHero = ({
         video.playsInline = true;
         video.preload = "auto";
         video.crossOrigin = "anonymous";
-        video.addEventListener("loadedmetadata", () => {
-          if (video.duration && isFinite(video.duration)) {
-            video.currentTime = Math.random() * Math.min(4, video.duration);
+        video.setAttribute("muted", "");
+        video.setAttribute("playsinline", "");
+        video.setAttribute("webkit-playsinline", "");
+        video.addEventListener(
+          "loadedmetadata",
+          () => {
+            if (video.duration && isFinite(video.duration)) {
+              video.currentTime = Math.random() * Math.min(4, video.duration);
+            }
+          },
+          { once: true }
+        );
+        const startVideo = () => {
+          if (visible && !document.hidden) {
+            video.play().catch(() => {});
           }
-        });
+        };
+        video.addEventListener("canplay", startVideo, { once: true });
+        video.load();
+        startVideo();
         videos.push(video);
         t = new THREE.VideoTexture(video);
+        t.minFilter = THREE.LinearFilter;
+        t.magFilter = THREE.LinearFilter;
+        t.generateMipmaps = false;
       } else {
         t = textureLoader.load(src, undefined, undefined, () => {});
       }
       t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      return t;
-    });
+      t.anisotropy = maxAnisotropy;
+      textureByUrl.set(src, t);
+    }
+
+    const baseTextures = screens.map((src) => textureByUrl.get(src)!);
+    const uniqueTextures = new Set(textureByUrl.values());
     const sharedMaterials = new Map<THREE.Texture, THREE.MeshBasicMaterial>();
 
     const filmWaves = new FilmWaves();
@@ -362,6 +383,8 @@ const ScreenWellHero = ({
 
     const twist = rings.map((_, i) => (i % 2 === 0 ? 1 : -1) * (0.25 + (i / ringCount) * 0.35));
     let lastCopy = "";
+    let lastFade = "";
+    let lastOverlayVis = "";
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     const hover = new THREE.Vector2(9, 9);
     const canvasEl = renderer.domElement;
@@ -387,15 +410,24 @@ const ScreenWellHero = ({
     const ro = new ResizeObserver(resize);
     ro.observe(host);
 
+    const smoothstep = (v: number, a: number, b: number) => {
+      const t = range(v, a, b);
+      return t * t * (3 - 2 * t);
+    };
+    const easeInOutCubic = (t: number) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
     const progressFromScroll = () => {
       const rect = section.getBoundingClientRect();
       const total = rect.height - window.innerHeight;
       return total > 0 ? clamp01(-rect.top / total) : 0;
     };
 
+    // Start damped progress at current scroll position (handles reloads mid-page cleanly)
+    let smoothP = progressFromScroll();
+
     let raf = 0;
     let last = performance.now();
-    let visible = true;
     const syncVideos = () => videos.forEach((v) => (visible && !document.hidden ? v.play().catch(() => {}) : v.pause()));
     const io = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -428,35 +460,152 @@ const ScreenWellHero = ({
       if (lastDrawn > 0 && budget.measure(now - lastDrawn)) resize();
       lastDrawn = now;
 
-      const p = progressFromScroll();
+      const targetP = progressFromScroll();
 
-      // 2. DOOR DE LENS: Aperture zoom opening on scroll (0.0 to 0.25)
-      const apertureRatio = clamp01(p / 0.24);
-      setApertureOpenRatio(apertureRatio);
-
-      // Dark intro background fades out as lens opens
-      const bgOp = (1 - range(p, 0.0, 0.22)).toFixed(3);
-      setIntroBgOpacity(parseFloat(bgOp));
-
-      // Hero text & buttons reveal after passing through lens (0.35 to 0.85)
-      const heroTextProgress = range(p, 0.28, 0.72);
-      const copyScale = (0.92 + 0.08 * heroTextProgress).toFixed(3);
-      const copyAlpha = heroTextProgress.toFixed(3);
-
-      if (copyRef.current && copyScale + copyAlpha !== lastCopy) {
-        lastCopy = copyScale + copyAlpha;
-        copyRef.current.style.transform = `scale(${copyScale})`;
-        copyRef.current.style.opacity = copyAlpha;
+      // Damped scrub/lerp (~0.8s settle time: tau ≈ 0.19s -> ~98.4% settled in 0.8s), symmetric forward & back
+      if (prefersReducedMotion) {
+        smoothP = targetP;
+      } else {
+        const diff = targetP - smoothP;
+        if (Math.abs(diff) < 0.00015) {
+          smoothP = targetP;
+        } else {
+          const damp = 1 - Math.exp(-dt * 5.2);
+          smoothP += diff * damp;
+        }
       }
 
-      for (let i = 0; i < rings.length; i++) rings[i].rotation.y = p * twist[i];
+      // Advance or smoothly settle the initial load intro (zero per-frame React state updates)
+      const intro = introRef.current;
+      if (intro.active && targetP > 0.002) {
+        skipIntro();
+      }
+      if (intro.active) {
+        const elapsed = now - intro.startTime;
+        if (elapsed < intro.snapAtMs) {
+          const t = elapsed / 1000;
+          const easeOut = 1 - Math.pow(1 - elapsed / intro.snapAtMs, 3);
+          intro.g1Rot = t * 45 * (1 - easeOut * 0.4);
+          intro.g2Rot = -t * 95 * (1 - easeOut * 0.4);
+          intro.g3Rot = t * 120 * (1 - easeOut * 0.4);
+          intro.wordmarkOpacity = clamp01(elapsed / (intro.snapAtMs * 0.7));
+          intro.wordmarkScale = 0.94 + 0.06 * easeOut;
+          intro.flareOpacity = 0;
+          intro.flareScale = 0.8;
+        } else if (elapsed < intro.durationMs) {
+          intro.g1Rot *= 1 - Math.min(1, dt * 10);
+          intro.g2Rot *= 1 - Math.min(1, dt * 10);
+          intro.g3Rot *= 1 - Math.min(1, dt * 10);
+          intro.wordmarkOpacity = 1;
+          intro.wordmarkScale = 1;
+          const fp = (elapsed - intro.snapAtMs) / (intro.durationMs - intro.snapAtMs);
+          if (fp < 0.4) {
+            intro.flareOpacity = fp / 0.4;
+            intro.flareScale = 0.8 + (fp / 0.4) * 0.6;
+          } else {
+            intro.flareOpacity = Math.max(0, 1 - (fp - 0.4) / 0.6);
+            intro.flareScale = 1.4 + (fp - 0.4) * 0.8;
+          }
+        } else {
+          skipIntro();
+        }
+      } else {
+        // Smoothly damp any leftover load-intro offsets to neutral when user interrupts with scroll
+        const settle = 1 - Math.exp(-dt * 10);
+        intro.g1Rot = Math.abs(intro.g1Rot) < 0.05 ? 0 : intro.g1Rot * (1 - settle);
+        intro.g2Rot = Math.abs(intro.g2Rot) < 0.05 ? 0 : intro.g2Rot * (1 - settle);
+        intro.g3Rot = Math.abs(intro.g3Rot) < 0.05 ? 0 : intro.g3Rot * (1 - settle);
+        intro.wordmarkOpacity = Math.abs(1 - intro.wordmarkOpacity) < 0.005 ? 1 : intro.wordmarkOpacity + (1 - intro.wordmarkOpacity) * settle;
+        intro.wordmarkScale = Math.abs(1 - intro.wordmarkScale) < 0.002 ? 1 : intro.wordmarkScale + (1 - intro.wordmarkScale) * settle;
+        intro.flareOpacity = intro.flareOpacity < 0.005 ? 0 : intro.flareOpacity * (1 - settle);
+      }
+
+      // 2. PINNED 150% VIEWPORT HEIGHT LOGO -> VIDEO TUNNEL CROSSFADE
+      const scrollDist = Math.max(1, section.offsetHeight - window.innerHeight);
+      const logoEndP = Math.min(0.68, (window.innerHeight * 1.5) / scrollDist);
+      const logoP = clamp01(smoothP / logoEndP);
+      const z = easeInOutCubic(logoP);
+
+      // Wordmark "DaanVisuals" fades FIRST (transform & opacity only, no blur)
+      const wordmarkAlpha = (1 - smoothstep(logoP, 0.04, 0.3)) * intro.wordmarkOpacity;
+      const wordmarkScale = (1 + z * 0.42) * intro.wordmarkScale;
+
+      // Backdrop crossfades early so the live tunnel is visible while the logo is still zooming (never a black gap)
+      const backdropAlpha = 1 - smoothstep(logoP, 0.0, 0.56);
+
+      // Strictly 3 ring groups — continuous ease-in-out zoom + subtle rotation + staggered fade AFTER wordmark
+      const g1Scale = 1 + z * 1.9;
+      const g1Rot = z * 14 + intro.g1Rot;
+      const g1Alpha = 1 - smoothstep(logoP, 0.22, 0.72);
+
+      const g2Scale = 1 + z * 3.1;
+      const g2Rot = -z * 20 + intro.g2Rot;
+      const g2Alpha = 1 - smoothstep(logoP, 0.3, 0.84);
+
+      const g3Scale = 1 + z * 4.6;
+      const g3Rot = z * 12 + intro.g3Rot;
+      const g3Alpha = 1 - smoothstep(logoP, 0.38, 0.96);
+
+      // Toggle visibility without unmounting so scroll-back never hitches
+      const overlayVis = logoP < 0.999 ? "visible" : "hidden";
+      if (overlayRef.current && overlayVis !== lastOverlayVis) {
+        lastOverlayVis = overlayVis;
+        overlayRef.current.style.visibility = overlayVis;
+      }
+
+      if (overlayVis === "visible") {
+        if (backdropRef.current) {
+          backdropRef.current.style.opacity = backdropAlpha.toFixed(4);
+        }
+        if (group1Ref.current) {
+          group1Ref.current.style.transform = `translate3d(0, 0, 0) scale(${g1Scale.toFixed(4)}) rotate(${g1Rot.toFixed(3)}deg)`;
+          group1Ref.current.style.opacity = g1Alpha.toFixed(4);
+        }
+        if (group2Ref.current) {
+          group2Ref.current.style.transform = `translate3d(0, 0, 0) scale(${g2Scale.toFixed(4)}) rotate(${g2Rot.toFixed(3)}deg)`;
+          group2Ref.current.style.opacity = g2Alpha.toFixed(4);
+        }
+        if (group3Ref.current) {
+          group3Ref.current.style.transform = `translate3d(0, 0, 0) scale(${g3Scale.toFixed(4)}) rotate(${g3Rot.toFixed(3)}deg)`;
+          group3Ref.current.style.opacity = g3Alpha.toFixed(4);
+        }
+        if (wordmarkRef.current) {
+          wordmarkRef.current.style.transform = `translate3d(-50%, -50%, 0) scale(${wordmarkScale.toFixed(4)})`;
+          wordmarkRef.current.style.opacity = wordmarkAlpha.toFixed(4);
+        }
+        if (flareRef.current) {
+          const flareOut = intro.flareOpacity * (1 - smoothstep(logoP, 0.0, 0.12));
+          flareRef.current.style.transform = `translate3d(0, 0, 0) scale(${intro.flareScale.toFixed(4)})`;
+          flareRef.current.style.opacity = flareOut.toFixed(4);
+        }
+        if (promptRef.current) {
+          const promptAlpha = 1 - smoothstep(logoP, 0.0, 0.14);
+          promptRef.current.style.transform = `translate3d(-50%, ${(z * 16).toFixed(2)}px, 0)`;
+          promptRef.current.style.opacity = promptAlpha.toFixed(4);
+        }
+      }
+
+      // Hero text & buttons emerge gracefully as the outer ring finishes clearing the viewport
+      const heroTextProgress = smoothstep(smoothP, logoEndP * 0.72, Math.min(0.92, logoEndP + 0.24));
+      const copyScale = (0.94 + 0.06 * heroTextProgress).toFixed(4);
+      const copyAlpha = heroTextProgress.toFixed(4);
+      const copyVis = heroTextProgress > 0.01 ? "visible" : "hidden";
+
+      if (copyRef.current && copyScale + copyAlpha + copyVis !== lastCopy) {
+        lastCopy = copyScale + copyAlpha + copyVis;
+        copyRef.current.style.transform = `translate3d(0, 0, 0) scale(${copyScale})`;
+        copyRef.current.style.opacity = copyAlpha;
+        copyRef.current.style.visibility = copyVis;
+      }
+
+      for (let i = 0; i < rings.length; i++) rings[i].rotation.y = smoothP * twist[i];
 
       pointer.x += (pointer.tx - pointer.x) * (1 - Math.exp(-dt * 3));
       pointer.y += (pointer.ty - pointer.y) * (1 - Math.exp(-dt * 3));
 
-      const camY = THREE.MathUtils.lerp(topY + 3.2, floorY + 2.9, p);
+      const camY = THREE.MathUtils.lerp(topY + 3.2, floorY + 2.9, smoothP);
       camera.position.set(pointer.x * 0.35, camY, pointer.y * 0.35);
-      const roll = p * 1.5;
+      const roll = smoothP * 1.5;
       camera.up.set(Math.sin(roll), 0, -Math.cos(roll));
       camera.lookAt(pointer.x * 0.9, camY - 10, pointer.y * 0.9);
 
@@ -464,7 +613,7 @@ const ScreenWellHero = ({
         for (const child of ring.children) {
           const mesh = child as THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>;
           if (!mesh.userData.still) continue;
-          mesh.material.map!.offset.y = 0.28 * (0.5 + 0.5 * Math.sin(mesh.userData.phase + p * 14));
+          mesh.material.map!.offset.y = 0.28 * (0.5 + 0.5 * Math.sin(mesh.userData.phase + smoothP * 14));
         }
       }
 
@@ -473,8 +622,11 @@ const ScreenWellHero = ({
 
       if (!lost) renderer.render(scene, camera);
 
-      const fadeValue = (0.55 * range(p, 0.78, 1)).toFixed(3);
-      if (fadeRef.current && fadeRef.current.style.opacity !== fadeValue) fadeRef.current.style.opacity = fadeValue;
+      const fadeValue = (0.55 * smoothstep(smoothP, 0.86, 1)).toFixed(4);
+      if (fadeRef.current && fadeValue !== lastFade) {
+        lastFade = fadeValue;
+        fadeRef.current.style.opacity = fadeValue;
+      }
     };
     raf = requestAnimationFrame(tick);
 
@@ -487,10 +639,10 @@ const ScreenWellHero = ({
       io.disconnect();
       document.removeEventListener("visibilitychange", syncVideos);
       materials.forEach((m) => {
-        m.map?.dispose();
+        if (m.map && !uniqueTextures.has(m.map)) m.map.dispose();
         m.dispose();
       });
-      baseTextures.forEach((t) => t.dispose());
+      uniqueTextures.forEach((t) => t.dispose());
       videos.forEach((v) => {
         v.pause();
         v.removeAttribute("src");
@@ -503,13 +655,13 @@ const ScreenWellHero = ({
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [screens]);
+  }, [screens, skipIntro]);
 
   return (
     <section
       ref={sectionRef}
       className={cn("relative bg-background text-foreground", className)}
-      style={{ height: `${Math.max(1.5, length) * 100}svh` }}
+      style={{ height: `${Math.max(2.5, length + 0.5) * 100}svh` }}
       aria-label={ariaLabel || title}
     >
       <div className="sticky top-0 h-svh w-full overflow-hidden">
@@ -518,42 +670,47 @@ const ScreenWellHero = ({
         <div className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--primary-cta)_18%,transparent)_0%,color-mix(in_srgb,var(--background)_65%,transparent)_48%,var(--background)_100%)]" />
         <div ref={fadeRef} className="pointer-events-none absolute inset-0 z-15 bg-background opacity-0" />
 
-        {/* --- LENS APERTURE INTRO OVERLAY (Centered Logo & Diaphragm Zoom) --- */}
-        {apertureOpenRatio < 0.98 && (
+        {/* --- LENS APERTURE INTRO OVERLAY (Permanently mounted for stutter-free forward & reverse scrub) --- */}
+        <div
+          ref={overlayRef}
+          className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center"
+        >
+          {/* Separate crossfading backdrop so the live video tunnel glows through while the logo zooms */}
           <div
-            className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-black transition-opacity duration-100 ease-out"
-            style={{ opacity: introBgOpacity }}
-          >
-            {/* Center Lens Aperture Logo */}
-            <div className="relative flex items-center justify-center">
-              <DaanVisualsLensLogo
-                size={isMobileDevice ? "clamp(260px, 75vw, 360px)" : "clamp(340px, 42vw, 560px)"}
-                ringAngles={ringAngles}
-                textBlur={textBlur}
-                textOpacity={textOpacity}
-                flareOpacity={flareOpacity}
-                flareScale={flareScale}
-                apertureOpenRatio={apertureOpenRatio}
-                isMobile={isMobileDevice}
-              />
-            </div>
+            ref={backdropRef}
+            className="pointer-events-none absolute inset-0 bg-background"
+            style={{ willChange: "opacity" }}
+          />
 
-            {/* Scroll Indicator Prompt */}
-            {!introFinished && (
-              <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-widest animate-pulse">
-                <span>Scroll of tik om af te spelen</span>
-                <svg className="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-                </svg>
-              </div>
-            )}
+          {/* Center Lens Aperture Logo (3 GPU-composited ring groups + wordmark) */}
+          <div className="relative z-10 flex items-center justify-center">
+            <DaanVisualsLensLogo
+              size={isMobileDevice ? "clamp(260px, 75vw, 360px)" : "clamp(340px, 42vw, 560px)"}
+              isMobile={isMobileDevice}
+              scrollRefs={logoScrollRefs}
+            />
           </div>
-        )}
+
+          {/* Scroll Indicator Prompt */}
+          {!introFinished && (
+            <div
+              ref={promptRef}
+              className="absolute bottom-8 left-1/2 z-10 flex flex-col items-center gap-2 text-white/50 text-xs font-mono uppercase tracking-widest animate-pulse"
+              style={{ transform: "translate3d(-50%, 0, 0)", willChange: "transform, opacity" }}
+            >
+              <span>Scroll of tik om af te spelen</span>
+              <svg className="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </div>
+          )}
+        </div>
 
         {/* --- HERO COPY & BUTTONS (Fades in smoothly through/after the lens) --- */}
         <div
           ref={copyRef}
-          className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-5 text-center will-change-transform opacity-0"
+          className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-5 text-center opacity-0"
+          style={{ willChange: "transform, opacity", visibility: "hidden" }}
         >
           <div className="mx-auto flex max-w-[90vw] flex-col items-center">
             {eyebrow && (
