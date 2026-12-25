@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import HighlightMarkerReveal from "@/components/library/osmo/text/HighlightMarkerReveal";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -127,20 +128,26 @@ export default function ProcessTwoVoiceSteps({ className }: ProcessTwoVoiceSteps
 
       <div className="relative mx-auto w-[var(--container)]">
         {/* Title and Intro */}
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7 }}
-          className="mb-14 lg:mb-20 max-w-3xl"
-        >
-          <h2 className="font-serif uppercase text-[length:var(--text-h1)] font-normal text-white tracking-tight leading-none mb-4">
-            WERKWIJZE
-          </h2>
-          <p className="font-sans text-base sm:text-lg lg:text-xl text-white/85 leading-relaxed font-light">
+        <div className="mb-14 lg:mb-20 max-w-3xl">
+          <HighlightMarkerReveal
+            as="h2"
+            title="WERKWIJZE"
+            align="left"
+            color="var(--foreground)"
+            drawIn
+            start="top 92%"
+            className="font-serif uppercase text-[length:var(--text-h1)] font-normal text-white tracking-tight leading-none mb-4"
+          />
+          <motion.p
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7 }}
+            className="font-sans text-base sm:text-lg lg:text-xl text-white/85 leading-relaxed font-light"
+          >
             Van eerste idee tot laatste export. Zeven stappen voor video en fotografie, zodat je altijd weet waar we staan en wat je kunt verwachten.
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
         {/* Phases & Steps */}
         <div className="flex flex-col">
