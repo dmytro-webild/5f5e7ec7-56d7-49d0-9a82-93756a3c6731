@@ -86,7 +86,7 @@ const categories: PricingCategory[] = [
     cards: [
       {
         name: "Essential",
-        price: "€995",
+        price: "€695",
         tagline: '"De sfeer van je event, strak samengevat."',
         features: [
           "1 videograaf, tot 4 uur",
@@ -102,7 +102,7 @@ const categories: PricingCategory[] = [
       },
       {
         name: "Cinematic",
-        price: "€3.195",
+        price: "€1.195",
         tagline: '"Een aftermovie die je terug wilt voelen."',
         featured: true,
         badge: "Meest gekozen",
@@ -121,7 +121,7 @@ const categories: PricingCategory[] = [
       },
       {
         name: "Signature",
-        price: "€4.950",
+        price: "€1.950",
         tagline: '"Complete dekking, van opbouw tot slotact."',
         features: [
           "Alles uit Cinematic, met 2 makers",
@@ -160,7 +160,7 @@ const categories: PricingCategory[] = [
       },
       {
         name: "Cinematic",
-        price: "€3.950",
+        price: "€1.950",
         tagline: '"Een merkfilm met een duidelijk verhaal."',
         featured: true,
         badge: "Meest gekozen",
@@ -179,7 +179,7 @@ const categories: PricingCategory[] = [
       },
       {
         name: "Signature",
-        price: "€6.250",
+        price: "€3.250",
         tagline: '"Een complete campagne uit één productie."',
         features: [
           "Alles uit Cinematic, met 2 draaidagen",

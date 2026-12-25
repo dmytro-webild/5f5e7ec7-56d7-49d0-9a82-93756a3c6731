@@ -250,7 +250,7 @@ export default function HomePage() {
         <AboutTwoVoiceStatement
           monogram="DV"
           label="Over Daan"
-          text=""
+          text="Ik help bedrijven hun verhaal te vertellen met krachtige beelden."
           serifWords={[
             "verhaal",
             "beelden"
