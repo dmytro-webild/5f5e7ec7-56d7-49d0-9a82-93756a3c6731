@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Check } from "lucide-react";
+import HighlightMarkerReveal from "@/components/library/osmo/text/HighlightMarkerReveal";
 
 type PricingCard = {
   name: string;
@@ -217,13 +218,26 @@ export default function PricingSilverTiers() {
     <section className="relative py-[var(--section-space)] text-foreground bg-[#090809]">
       <div className="mx-auto w-[var(--container)]">
         {/* Title and Subtitle */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="text-[length:var(--text-h1)] font-extrabold uppercase tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] text-white">
-            Kies je formule.
-          </h2>
-          <p className="mt-3 text-[length:var(--text-body-lg)] text-muted-foreground font-sans">
-            Van concept tot oplevering.
-          </p>
+        <div className="text-center max-w-2xl mx-auto mb-10 flex flex-col items-center">
+          <HighlightMarkerReveal
+            as="h2"
+            title="Kies je formule."
+            align="center"
+            color="var(--primary)"
+            drawIn
+            start="top 92%"
+            className="text-[length:var(--text-h1)] font-extrabold uppercase tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] text-white"
+          />
+          <HighlightMarkerReveal
+            as="p"
+            title="Van concept tot oplevering."
+            align="center"
+            color="var(--primary)"
+            drawIn
+            delay={0.14}
+            start="top 92%"
+            className="mt-3 text-[length:var(--text-body-lg)] text-muted-foreground font-sans"
+          />
         </div>
 
         {/* Tabs */}
