@@ -478,6 +478,7 @@ export default function LiquidGlassCarouselSection({
       let lastCenter = -1;
 
       items.forEach((item, i) => {
+        if (item.gallery && item.gallery.length > 0) return;
         const primaryUrl = item.image;
         const fallbackUrl = item.fallbackImage || item.image;
 
@@ -563,7 +564,7 @@ export default function LiquidGlassCarouselSection({
         const naturalTotal = cardsW + Math.max(0, count - 1) * panelGap;
         const targetSpan = W * 0.86;
         g.effectiveGap =
-          count > 1 && naturalTotal < targetSpan
+          count > 3 && naturalTotal < targetSpan
             ? Math.max(panelGap, (targetSpan - cardsW) / (count - 1))
             : panelGap;
         g.offsets = [];
@@ -1066,10 +1067,12 @@ export default function LiquidGlassCarouselSection({
         userInteracted = true;
         if (nextHasGallery) {
           const g = galleries.get(nextSlide)!;
+          const center = galleryCenterScroll(g);
+          const entryOffset = step * Math.min(180, W * 0.14);
           g.velocity = 0;
           g.interacted = false;
-          g.scroll = galleryCenterScroll(g);
-          g.target = g.scroll;
+          g.scroll = center + entryOffset;
+          g.target = center;
           g.snapped = true;
           prevGalleryScroll = g.scroll;
           inGallery = true;
