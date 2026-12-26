@@ -140,6 +140,38 @@ export default function HomePage() {
               href: "#contact-form-portrait",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980733626-f2vsc3z2.mp4#_wi=2",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
+              gallery: [
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882196801-v2d2mscr.png",
+                  alt: "Portret van DaanVisuals",
+                  focalX: 0.5,
+                  focalY: 0.25,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg",
+                  alt: "Backstage en productiebeeld van DaanVisuals",
+                  focalX: 0.5,
+                  focalY: 0.3,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
+                  alt: "Zwart-wit studio portret",
+                  focalX: 0.5,
+                  focalY: 0.3,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
+                  alt: "Neon belicht studio portret",
+                  focalX: 0.5,
+                  focalY: 0.3,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
+                  alt: "On Location Shoot & Production - Kinder Garden",
+                  focalX: 0.5,
+                  focalY: 0.35,
+                },
+              ],
             },
             {
               image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
@@ -150,6 +182,39 @@ export default function HomePage() {
               href: "#contact-form-portrait",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4#_wi=4",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
+              gallery: [
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
+                  alt: "On Location shoot van Daan bij werkbus",
+                  focalX: 0.5,
+                  focalY: 0.35,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576435-xsmcrn0w.png",
+                  alt: "DJ achter een Pioneer-mengpaneel onder rode podiumverlichting",
+                  focalX: 0.58,
+                  focalY: 0.35,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
+                  alt: "Neon belicht portret",
+                  focalX: 0.5,
+                  focalY: 0.3,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576436-6b1xoq3w.png",
+                  alt: "Camerakraan en cameraman tijdens een grootschalig stadionevenement",
+                  focalX: 0.6,
+                  focalY: 0.5,
+                  trimBars: true,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg",
+                  alt: "Backstage sfeerimpressie van DaanVisuals",
+                  focalX: 0.5,
+                  focalY: 0.3,
+                },
+              ],
             },
             {
               image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
@@ -160,6 +225,39 @@ export default function HomePage() {
               href: "#contact-form-portrait",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4#_wi=4",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+              gallery: [
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
+                  alt: "On Location Shoot & Production - Kinder Garden",
+                  focalX: 0.5,
+                  focalY: 0.35,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576436-6b1xoq3w.png",
+                  alt: "Camerakraan en cameraman tijdens een grootschalig stadionevenement",
+                  focalX: 0.6,
+                  focalY: 0.5,
+                  trimBars: true,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+                  alt: "Twee videografen met professionele camera's tijdens een evenement op locatie",
+                  focalX: 0.5,
+                  focalY: 0.35,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576435-xsmcrn0w.png",
+                  alt: "DJ achter een Pioneer-mengpaneel onder rode podiumverlichting",
+                  focalX: 0.58,
+                  focalY: 0.35,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
+                  alt: "On Location shoot van Daan bij werkbus",
+                  focalX: 0.5,
+                  focalY: 0.35,
+                },
+              ],
             },
             {
               image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
@@ -170,16 +268,80 @@ export default function HomePage() {
               href: "#contact-form-portrait",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4#_wi=5",
               posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
+              gallery: [
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576437-k2lnpm5p.jpg",
+                  alt: "On location productie van DaanVisuals",
+                  focalX: 0.5,
+                  focalY: 0.3,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
+                  alt: "On Location shoot van Daan bij werkbus",
+                  focalX: 0.5,
+                  focalY: 0.35,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
+                  alt: "Daan bedient drone afstandsbediening op locatie",
+                  focalX: 0.5,
+                  focalY: 0.25,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
+                  alt: "On Location Shoot & Production - Kinder Garden",
+                  focalX: 0.5,
+                  focalY: 0.35,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882196801-v2d2mscr.png",
+                  alt: "Portret van DaanVisuals",
+                  focalX: 0.5,
+                  focalY: 0.25,
+                },
+              ],
             },
             {
-              image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
-              fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+              image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
+              fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
               title: "Cinematic Showcase",
               subtitle: "Video & Visual Productie Showcase",
               alt: "Cinematic video highlight van DaanVisuals",
               href: "#contact-form-portrait",
               videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4#_wi=6",
-              posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+              posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
+              gallery: [
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+                  alt: "Twee videografen met professionele camera's tijdens een evenement op locatie",
+                  focalX: 0.5,
+                  focalY: 0.35,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
+                  alt: "Zwart-wit studio portret",
+                  focalX: 0.5,
+                  focalY: 0.3,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
+                  alt: "On Location Shoot & Production - Kinder Garden",
+                  focalX: 0.5,
+                  focalY: 0.35,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
+                  alt: "Daan bedient drone afstandsbediening op locatie",
+                  focalX: 0.5,
+                  focalY: 0.25,
+                },
+                {
+                  image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576435-xsmcrn0w.png",
+                  alt: "DJ achter een Pioneer-mengpaneel onder rode podiumverlichting",
+                  focalX: 0.58,
+                  focalY: 0.35,
+                },
+              ],
             },
           ]}
         />
