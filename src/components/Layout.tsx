@@ -63,6 +63,8 @@ export default function Layout() {
           titleSerif="blijft hangen."
           imageSrc="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg"
           imageAlt="Portret van Daan, videograaf en fotograaf bij DaanVisuals in Purmerend"
+          videoSrc="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798222395388-z69gwric.mp4"
+          posterSrc="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg"
           pagesTitle="Navigatie"
           pages={[
             {
