@@ -4,6 +4,7 @@ import { twMerge } from "tailwind-merge";
 import JetexTitle from "@/components/kit/JetexTitle";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import { isVideoSrc } from "@/components/kit/mediaSrc";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -17,6 +18,8 @@ type FooterTabPanelProps = {
   titleSerif?: string;
   imageSrc?: string;
   imageAlt?: string;
+  videoSrc?: string;
+  posterSrc?: string;
   pagesTitle?: string;
   pages?: Link[];
   socialsTitle?: string;
@@ -39,6 +42,8 @@ const FooterTabPanel = ({
   titleSerif = "in motion.",
   imageSrc = "https://images.pexels.com/photos/15881359/pexels-photo-15881359.jpeg?auto=compress&cs=tinysrgb&w=800",
   imageAlt = "Portrait of the founder",
+  videoSrc,
+  posterSrc,
   pagesTitle = "Pages",
   pages = [{ label: "Home", href: "#" }, { label: "The journey", href: "#" }, { label: "Press", href: "#" }, { label: "Enquiries", href: "#" }],
   socialsTitle = "Follow",
@@ -52,6 +57,8 @@ const FooterTabPanel = ({
 }: FooterTabPanelProps) => {
   const reduce = useReducedMotion();
   const kit = useKitMotion();
+  const activeVideoSrc = videoSrc ?? (isVideoSrc(imageSrc) ? imageSrc : undefined);
+  const activePoster = posterSrc ?? (isVideoSrc(imageSrc) ? undefined : imageSrc);
 
   const linkList = (title: string, links: Link[], align: string) =>
     links.length > 0 && (
@@ -97,15 +104,36 @@ const FooterTabPanel = ({
 
             <div className="relative mt-[clamp(1.5rem,4vw,2.5rem)] grid w-full grid-cols-2 items-end gap-x-[var(--gap)] gap-y-[clamp(2rem,5vw,3rem)] lg:grid-cols-[1fr_minmax(0,26rem)_1fr]">
               {linkList(pagesTitle, pages, "lg:mb-[clamp(6rem,12vw,10rem)]")}
-              {imageSrc && (
+              {activeVideoSrc ? (
                 <ColorBlockReveal
-                  src={imageSrc}
-                  alt={imageAlt}
                   direction="right"
                   colorClassName="bg-current"
-                  contentClassName="object-top"
                   className="z-10 col-span-2 row-start-2 mx-auto aspect-[4/5] w-[min(100%,18rem)] [mask-image:radial-gradient(75%_85%_at_50%_45%,black_55%,transparent_100%)] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:w-full"
-                />
+                >
+                  <video
+                    src={activeVideoSrc}
+                    poster={activePoster}
+                    aria-label={imageAlt}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    data-webild-media=""
+                    className="size-full object-cover object-center"
+                  />
+                </ColorBlockReveal>
+              ) : (
+                imageSrc && (
+                  <ColorBlockReveal
+                    src={imageSrc}
+                    alt={imageAlt}
+                    direction="right"
+                    colorClassName="bg-current"
+                    contentClassName="object-top"
+                    className="z-10 col-span-2 row-start-2 mx-auto aspect-[4/5] w-[min(100%,18rem)] [mask-image:radial-gradient(75%_85%_at_50%_45%,black_55%,transparent_100%)] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:w-full"
+                  />
+                )
               )}
               {linkList(socialsTitle, socials, "lg:col-start-3 lg:row-start-1 lg:mb-[clamp(6rem,12vw,10rem)]")}
             </div>
