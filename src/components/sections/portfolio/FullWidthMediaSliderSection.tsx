@@ -3,6 +3,8 @@ import { ChevronLeft, ChevronRight, Volume2, VolumeX, Film, Image as ImageIcon }
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import JetexTitle from "@/components/kit/JetexTitle";
+import { isVideoSrc } from "@/components/kit/mediaSrc";
+import { VIDEOS, videoUrl } from "@/data/videos";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -26,20 +28,14 @@ export interface FullWidthMediaSliderSectionProps {
 const DEFAULT_FULL_WIDTH_MEDIA_ITEMS: FullWidthMediaItem[] = [
   {
     type: "video",
-    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980971791-l3uaoo14.mp4",
-    poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
-    titel: "Cinematic Highlights 2026",
+    link: videoUrl(VIDEOS.sliderPickItUp),
+    poster: VIDEOS.sliderPickItUp.poster,
+    titel: "Promo - Pick It up",
   },
   {
     type: "afbeelding",
-    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
-    titel: "On Location Shoot & Production",
-  },
-  {
-    type: "video",
-    link: "https://jouwserver.nl/video2.mp4",
-    poster: "https://visualsofdaan.nl/media/artiest/lies.jpg",
-    titel: "Aftermovie & Live Footage",
+    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
+    titel: "On Location Shoot & Production - Kinder Garden",
   },
   {
     type: "afbeelding",
@@ -48,15 +44,9 @@ const DEFAULT_FULL_WIDTH_MEDIA_ITEMS: FullWidthMediaItem[] = [
   },
   {
     type: "video",
-    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980733626-f2vsc3z2.mp4",
-    poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
-    titel: "Studio Performance & Recaps",
-  },
-  {
-    type: "video",
-    link: "https://jouwserver.nl/video4.mp4",
-    poster: "https://visualsofdaan.nl/media/artiest/yellowclaw.jpg",
-    titel: "Festival Mainstage Visuals",
+    link: videoUrl(VIDEOS.sliderFpvOverbeek),
+    poster: VIDEOS.sliderFpvOverbeek.poster,
+    titel: "FPV - overbeek makelaars ",
   },
   {
     type: "afbeelding",
@@ -65,46 +55,10 @@ const DEFAULT_FULL_WIDTH_MEDIA_ITEMS: FullWidthMediaItem[] = [
   },
   {
     type: "video",
-    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4",
-    poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
-    titel: "Neon Lights & FPV Flight",
+    link: videoUrl(VIDEOS.sliderAuditiesGrease),
+    poster: VIDEOS.sliderAuditiesGrease.poster,
+    titel: "Audities Grease - Clipjesfabriek",
   },
-  {
-    type: "video",
-    link: "https://jouwserver.nl/video6.mp4",
-    poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
-    titel: "Concert Tour & Stage Video",
-  },
-  {
-    type: "video",
-    link: "https://jouwserver.nl/video7.mp4",
-    poster: "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
-    titel: "Artist Portrait & Shoot",
-  },
-  {
-    type: "video",
-    link: "https://jouwserver.nl/video8.mp4",
-    poster: "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
-    titel: "Fashion & Commercial Clip",
-  },
-  {
-    type: "video",
-    link: "https://jouwserver.nl/video9.mp4",
-    poster: "https://visualsofdaan.nl/media/artiest/smeltkroes-hoogeveen.jpg",
-    titel: "Live Event Atmosphere",
-  },
-  {
-    type: "video",
-    link: "https://jouwserver.nl/video10.mp4",
-    poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg",
-    titel: "Backstage & Special Effects",
-  },
-];
-
-const FALLBACK_VIDEOS = [
-  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980671409-w95rxeg3.mp4",
-  "https://videos.pexels.com/video-files/3917517/3917517-sd_960_506_25fps.mp4",
-  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798041797028-fg36ov38.mp4",
 ];
 
 const FALLBACK_IMAGES = [
@@ -119,7 +73,7 @@ const FALLBACK_IMAGES = [
 const isVideoItem = (item?: FullWidthMediaItem) => {
   if (!item) return false;
   if (item.type === "video") return true;
-  return !!item.link && /\.(?:mp4|webm|mov|m4v|ogv|ogg)(?:$|[?#&])/i.test(item.link);
+  return isVideoSrc(item.link);
 };
 
 export default function FullWidthMediaSliderSection({
@@ -135,8 +89,16 @@ export default function FullWidthMediaSliderSection({
   const [isMuted, setIsMuted] = useState(true);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [touchEndX, setTouchEndX] = useState<number | null>(null);
-  const [imgErrorState, setImgErrorState] = useState<{ [key: number]: boolean }>({});
+  const [imgErrorState, setImgErrorState] = useState<{ [key: string]: boolean }>({});
+  const [videoErrorState, setVideoErrorState] = useState<{ [key: string]: boolean }>({});
+  const [readyVideos, setReadyVideos] = useState<{ [key: string]: boolean }>({});
+  const [isNearViewport, setIsNearViewport] = useState(false);
+  const [isInViewport, setIsInViewport] = useState(false);
+  const [isPageVisible, setIsPageVisible] = useState(() =>
+    typeof document === "undefined" ? true : document.visibilityState === "visible"
+  );
 
+  const sectionRef = useRef<HTMLElement>(null);
   const videoRefs = useRef<{ [key: number]: HTMLVideoElement | null }>({});
 
   // Verberg lege plekken op de live website door ongeldige of lege items eruit te filteren
@@ -170,6 +132,48 @@ export default function FullWidthMediaSliderSection({
     return index === currentIndex || index === nextIndex;
   }, [currentIndex, totalItems]);
 
+  // Houd bij of de slider in beeld is of bijna in beeld komt
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setIsNearViewport(true);
+      setIsInViewport(true);
+      return;
+    }
+
+    const preloadObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsNearViewport(true);
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+
+    const playObserver = new IntersectionObserver(
+      ([entry]) => {
+        setIsInViewport(entry.isIntersecting);
+      },
+      { threshold: 0.2 }
+    );
+
+    preloadObserver.observe(node);
+    playObserver.observe(node);
+
+    return () => {
+      preloadObserver.disconnect();
+      playObserver.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const onVisibilityChange = () => {
+      setIsPageVisible(document.visibilityState === "visible");
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, []);
+
   useEffect(() => {
     if (currentIndex >= totalItems && totalItems > 0) {
       setCurrentIndex(0);
@@ -178,21 +182,37 @@ export default function FullWidthMediaSliderSection({
 
   useEffect(() => {
     const currentItem = activeItems[currentIndex];
-    const isVideo = isVideoItem(currentItem);
+    const isPlayableVideo = isVideoItem(currentItem) && !videoErrorState[currentItem.link];
+    const resetTimers: number[] = [];
 
     Object.entries(videoRefs.current).forEach(([key, videoEl]) => {
       const idx = Number(key);
       if (videoEl && idx !== currentIndex) {
         videoEl.pause();
-        try {
-          videoEl.currentTime = 0;
-        } catch {
-          // ignore
-        }
+        const timer = window.setTimeout(() => {
+          if (videoRefs.current[idx] === videoEl && videoEl.paused) {
+            try {
+              videoEl.currentTime = 0;
+            } catch {
+              // ignore
+            }
+          }
+        }, 550);
+        resetTimers.push(timer);
       }
     });
 
-    if (isVideo) {
+    if (!isInViewport || !isPageVisible) {
+      const currentVideo = videoRefs.current[currentIndex];
+      if (currentVideo) {
+        currentVideo.pause();
+      }
+      return () => {
+        resetTimers.forEach((timer) => window.clearTimeout(timer));
+      };
+    }
+
+    if (isPlayableVideo) {
       const currentVideo = videoRefs.current[currentIndex];
       if (currentVideo) {
         currentVideo.muted = isMuted;
@@ -204,14 +224,20 @@ export default function FullWidthMediaSliderSection({
           });
         }
       }
-    } else {
-      const timer = setTimeout(() => {
-        nextSlide();
-      }, 5000);
-
-      return () => clearTimeout(timer);
+      return () => {
+        resetTimers.forEach((timer) => window.clearTimeout(timer));
+      };
     }
-  }, [currentIndex, activeItems, isMuted, nextSlide]);
+
+    const timer = window.setTimeout(() => {
+      nextSlide();
+    }, 5000);
+
+    return () => {
+      resetTimers.forEach((t) => window.clearTimeout(t));
+      window.clearTimeout(timer);
+    };
+  }, [currentIndex, activeItems, isMuted, isNearViewport, isInViewport, isPageVisible, nextSlide, videoErrorState]);
 
   const toggleMute = () => {
     const newMuteState = !isMuted;
@@ -247,9 +273,14 @@ export default function FullWidthMediaSliderSection({
   };
 
   const currentItem = activeItems[currentIndex];
+  const currentSlideReady =
+    !isVideoItem(currentItem) ||
+    !!readyVideos[currentItem.link] ||
+    !!videoErrorState[currentItem.link];
 
   return (
     <section
+      ref={sectionRef}
       aria-label={ariaLabel}
       className={cn("relative w-full py-[var(--section-space)] bg-background text-foreground overflow-hidden", className)}
     >
@@ -282,55 +313,64 @@ export default function FullWidthMediaSliderSection({
         >
           {/* Track */}
           <div
-            className="w-full h-full flex transition-transform duration-500 ease-out"
-            style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+            className="w-full h-full flex transition-transform duration-500 ease-out will-change-transform"
+            style={{ transform: `translate3d(-${currentIndex * 100}%, 0, 0)` }}
           >
             {activeItems.map((item, idx) => {
               const isVideo = isVideoItem(item);
               const isVisible = idx === currentIndex;
-              const shouldLoad = isVisibleOrNext(idx);
+              const shouldLoadVideo = isNearViewport && isVisibleOrNext(idx) && !videoErrorState[item.link];
               const fallbackPoster = FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length];
-              const fallbackVideo = FALLBACK_VIDEOS[idx % FALLBACK_VIDEOS.length];
+              const posterSrc = item.poster || fallbackPoster;
+              const itemKey = `${item.type}-${item.link}-${idx}`;
 
               return (
                 <div
-                  key={idx}
+                  key={itemKey}
                   className="w-full h-full flex-shrink-0 relative overflow-hidden bg-black"
                   aria-hidden={!isVisible}
                 >
-                  {shouldLoad ? (
-                    isVideo ? (
+                  {isVideo ? (
+                    shouldLoadVideo ? (
                       <video
+                        key={item.link}
                         ref={(el) => {
                           videoRefs.current[idx] = el;
                         }}
-                        poster={item.poster || fallbackPoster}
+                        src={item.link}
+                        poster={posterSrc}
                         muted={isMuted}
                         playsInline
-                        preload={isVisible ? "auto" : "metadata"}
-                        onEnded={nextSlide}
+                        loop={totalItems === 1}
+                        preload={isVisible || currentSlideReady ? "auto" : "metadata"}
+                        onCanPlay={() => {
+                          setReadyVideos((prev) =>
+                            prev[item.link] ? prev : { ...prev, [item.link]: true }
+                          );
+                        }}
+                        onError={() => {
+                          setVideoErrorState((prev) => ({ ...prev, [item.link]: true }));
+                        }}
+                        onEnded={totalItems > 1 ? nextSlide : undefined}
                         className="w-full h-full object-cover"
-                      >
-                        <source src={item.link} type="video/mp4" />
-                        <source src={fallbackVideo} type="video/mp4" />
-                      </video>
+                      />
                     ) : (
                       <img
-                        src={imgErrorState[idx] ? fallbackPoster : item.link}
+                        src={posterSrc}
                         alt={item.titel || `Slide ${idx + 1}`}
-                        onError={() => {
-                          setImgErrorState((prev) => ({ ...prev, [idx]: true }));
-                        }}
-                        loading={isVisible ? "eager" : "lazy"}
+                        loading="lazy"
                         className="w-full h-full object-cover"
                       />
                     )
                   ) : (
                     <img
-                      src={item.poster || fallbackPoster}
+                      src={imgErrorState[item.link] ? fallbackPoster : item.link}
                       alt={item.titel || `Slide ${idx + 1}`}
-                      loading="lazy"
-                      className="w-full h-full object-cover opacity-60"
+                      onError={() => {
+                        setImgErrorState((prev) => ({ ...prev, [item.link]: true }));
+                      }}
+                      loading={isVisible ? "eager" : "lazy"}
+                      className="w-full h-full object-cover"
                     />
                   )}
 
@@ -389,7 +429,7 @@ export default function FullWidthMediaSliderSection({
           </button>
 
           {/* Sound Toggle */}
-          {isVideoItem(currentItem) && (
+          {isVideoItem(currentItem) && !videoErrorState[currentItem.link] && (
             <button
               type="button"
               onClick={toggleMute}
@@ -413,9 +453,9 @@ export default function FullWidthMediaSliderSection({
 
         {/* Carousel Dots */}
         <div className="flex flex-wrap items-center justify-center gap-2.5 mt-8 max-w-full px-4">
-          {activeItems.map((_, idx) => (
+          {activeItems.map((item, idx) => (
             <button
-              key={idx}
+              key={`${item.link}-${idx}`}
               type="button"
               onClick={() => goToSlide(idx)}
               aria-label={`Ga naar slide ${idx + 1}`}

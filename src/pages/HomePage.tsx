@@ -8,6 +8,101 @@ import AboutTwoVoiceStatement from "@/components/sections/about/AboutTwoVoiceSta
 import TestimonialFanStack from "@/components/sections/testimonial/TestimonialFanStack";
 import ContactFormPortrait from "@/components/sections/contact/ContactFormPortrait";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
+import type { FullWidthMediaItem } from "@/components/sections/portfolio/FullWidthMediaSliderSection";
+import { VIDEOS, videoUrl } from "@/data/videos";
+
+const HERO_SCREENS = [
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+  videoUrl(VIDEOS.heroTunnelA),
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
+  videoUrl(VIDEOS.heroTunnelB),
+  "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
+  videoUrl(VIDEOS.heroTunnelA),
+  "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
+  videoUrl(VIDEOS.heroTunnelB),
+  "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
+  videoUrl(VIDEOS.heroTunnelA),
+  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+  "https://img.b2bpic.net/free-photo/selective-camera-hand-photographer_181624-60344.jpg",
+];
+
+const FULL_WIDTH_MEDIA_ITEMS: FullWidthMediaItem[] = [
+  {
+    type: "video",
+    link: videoUrl(VIDEOS.sliderPickItUp),
+    poster: VIDEOS.sliderPickItUp.poster,
+    titel: "Promo - Pick It up",
+  },
+  {
+    type: "afbeelding",
+    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
+    titel: "On Location Shoot & Production - Kinder Garden",
+  },
+  {
+    type: "video",
+    link: videoUrl(VIDEOS.sliderAquaLekdetectie),
+    poster: VIDEOS.sliderAquaLekdetectie.poster,
+    titel: "Promo - Aqua Lekdetectie",
+  },
+  {
+    type: "afbeelding",
+    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
+    titel: "Monochrome Studio Portrait",
+  },
+  {
+    type: "video",
+    link: videoUrl(VIDEOS.sliderFpvOverbeek),
+    poster: VIDEOS.sliderFpvOverbeek.poster,
+    titel: "FPV - overbeek makelaars ",
+  },
+  {
+    type: "video",
+    link: videoUrl(VIDEOS.sliderSameDayEdit1),
+    poster: VIDEOS.sliderSameDayEdit1.poster,
+    titel: "Same day edit ",
+  },
+  {
+    type: "afbeelding",
+    link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
+    titel: "Cinematic Neon Visuals",
+  },
+  {
+    type: "video",
+    link: videoUrl(VIDEOS.sliderAuditiesGrease),
+    poster: VIDEOS.sliderAuditiesGrease.poster,
+    titel: "Audities Grease - Clipjesfabriek",
+  },
+  {
+    type: "video",
+    link: videoUrl(VIDEOS.sliderSameDayEdit2),
+    poster: VIDEOS.sliderSameDayEdit2.poster,
+    titel: "Same day edit",
+  },
+  {
+    type: "video",
+    link: videoUrl(VIDEOS.sliderPickItUp2),
+    poster: VIDEOS.sliderPickItUp2.poster,
+    titel: "Promo - Pick It Up",
+  },
+  {
+    type: "video",
+    link: videoUrl(VIDEOS.sliderFashionCommercial),
+    poster: VIDEOS.sliderFashionCommercial.poster,
+    titel: "Fashion & Commercial Clip",
+  },
+  {
+    type: "video",
+    link: videoUrl(VIDEOS.sliderLiveEvent),
+    poster: VIDEOS.sliderLiveEvent.poster,
+    titel: "Live Event Atmosphere",
+  },
+  {
+    type: "video",
+    link: videoUrl(VIDEOS.sliderBackstageSfx),
+    poster: VIDEOS.sliderBackstageSfx.poster,
+    titel: "Backstage & Special Effects",
+  },
+];
 
 export default function HomePage() {
   return (
@@ -33,20 +128,7 @@ export default function HomePage() {
             "Voor anderen een beeld",
             "Voor ons een cinematisch verhaal"
           ]}
-          screens={[
-            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
-            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
-            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
-            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980800337-6z5cch1z.mp4",
-            "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
-            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
-            "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
-            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980800337-6z5cch1z.mp4",
-            "https://visualsofdaan.nl/media/artiest/nordin-dior.jpg",
-            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
-            "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
-            "https://img.b2bpic.net/free-photo/selective-camera-hand-photographer_181624-60344.jpg"
-          ]}
+          screens={HERO_SCREENS}
           ariaLabel="Introductie videografie tunnel"
         />
       </div>
@@ -95,8 +177,6 @@ export default function HomePage() {
               subtitle: "Behind The Scenes & Productie",
               alt: "On Location shoot van Daan bij werkbus",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4#_wi=3",
-              posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
               gallery: [
                 {
                   image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576432-64eqfpzl.jpg",
@@ -138,8 +218,6 @@ export default function HomePage() {
               subtitle: "Portret & Creative Directie",
               alt: "Zwart-wit studio portret",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980733626-f2vsc3z2.mp4#_wi=2",
-              posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
               gallery: [
                 {
                   image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
@@ -156,8 +234,6 @@ export default function HomePage() {
               subtitle: "Sfeerimpressie & Belichting",
               alt: "Neon belicht portret",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980315182-wpndhos9.mp4#_wi=4",
-              posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
               gallery: [
                 {
                   image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
@@ -180,8 +256,6 @@ export default function HomePage() {
               subtitle: "Multi-Camera & Presentatie",
               alt: "Productiebeeld Kinder Garden door DaanVisuals",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4#_wi=4",
-              posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
               gallery: [
                 {
                   image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
@@ -198,8 +272,6 @@ export default function HomePage() {
               subtitle: "Luchtopnames & Buitenlocatie",
               alt: "Opname op buitenlocatie naast open werkbus",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4#_wi=5",
-              posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
               gallery: [
                 {
                   image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
@@ -216,8 +288,6 @@ export default function HomePage() {
               subtitle: "Video & Visual Productie Showcase",
               alt: "Cinematic showcase beeld van DaanVisuals",
               href: "#contact-form-portrait",
-              videoSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4#_wi=6",
-              posterSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882196801-v2d2mscr.png",
               gallery: [
                 {
                   image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882196801-v2d2mscr.png",
@@ -237,83 +307,7 @@ export default function HomePage() {
           title="Media"
           serifTitle="Slider"
           description=""
-          items={[
-            {
-              type: "video",
-              link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798041145985-s886iwwt.mp4",
-              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
-              titel: "Promo - Pick It up",
-            },
-            {
-              type: "afbeelding",
-              link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
-              titel: "On Location Shoot & Production - Kinder Garden",
-            },
-            {
-              type: "video",
-              link: "https://jouwserver.nl/video2.mp4",
-              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
-              titel: "Promo - Aqua Lekdetectie",
-            },
-            {
-              type: "afbeelding",
-              link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
-              titel: "Monochrome Studio Portrait",
-            },
-            {
-              type: "video",
-              link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798041252471-gj743u2i.mp4",
-              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
-              titel: "FPV - overbeek makelaars ",
-            },
-            {
-              type: "video",
-              link: "https://jouwserver.nl/video4.mp4",
-              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
-              titel: "Same day edit ",
-            },
-            {
-              type: "afbeelding",
-              link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
-              titel: "Cinematic Neon Visuals",
-            },
-            {
-              type: "video",
-              link: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798041756113-yk7djfz9.mp4",
-              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
-              titel: "Audities Grease - Clipjesfabriek",
-            },
-            {
-              type: "video",
-              link: "https://jouwserver.nl/video6.mp4",
-              poster: "https://visualsofdaan.nl/media/artiest/marcfloor-tivoli.jpg",
-              titel: "Same day edit",
-            },
-            {
-              type: "video",
-              link: "https://jouwserver.nl/video7.mp4",
-              poster: "https://visualsofdaan.nl/media/artiest/russo-hello.jpg",
-              titel: "Promo - Pick It Up",
-            },
-            {
-              type: "video",
-              link: "https://jouwserver.nl/video8.mp4",
-              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
-              titel: "Fashion & Commercial Clip",
-            },
-            {
-              type: "video",
-              link: "https://jouwserver.nl/video9.mp4",
-              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
-              titel: "Live Event Atmosphere",
-            },
-            {
-              type: "video",
-              link: "https://jouwserver.nl/video10.mp4",
-              poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg",
-              titel: "Backstage & Special Effects",
-            },
-          ]}
+          items={FULL_WIDTH_MEDIA_ITEMS}
         />
       </div>
 
