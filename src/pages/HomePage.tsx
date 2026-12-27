@@ -344,39 +344,36 @@ export default function HomePage() {
           serifTitle="van partners"
           items={[
             {
-              quote: "De video's van de woningen zorgen direct voor meer kijkers. Strak en sfeervol gefilmd.",
-              name: "Iris Visser",
-              role: "Makelaar, Purmerend",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-view-black-woman-smile-camera_197531-33139.jpg",
-              imageAlt: "Close up view of black woman smile at camera"
+              quote: "Ik vond het vooral heel gezellig en leuk met iedereen, en dat maakte de sfeer echt top. De planning was duidelijk en Daan weet wat hij doet. Uit de beelden is echt het beste eindresultaat gehaald.",
+              name: "Kenneth",
+              role: "Rapper",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798369061590-3n20ot76.jpg",
+              imageAlt: "Portret van Kenneth",
+              imagePosition: "52% 20%"
             },
             {
-              quote: "Onze festival aftermovie legde de sfeer perfect vast. Fijne communicatie en snel geleverd.",
-              name: "Eva Meijer",
-              role: "Eventorganisator",
-              imageSrc: "https://img.b2bpic.net/free-photo/business-caucasian-young-brunette-girl-looks-screen-tablet-holding-her-hands-sitting-outdoors-concept-selfdevelopment_197531-32606.jpg",
-              imageAlt: "Business caucasian young brunette girl looks at screen of tablet holding in her hands sitting outdoors Concept of selfdevelopment"
+              quote: "Daan functioneert al als een zelfstandige professional. Hij denkt vooruit, gaat goed om met opdrachtgevers en werkt door als het nodig is. Door zijn energieke, positieve en vriendelijke houding is hij een fijne collega. Hij leert snel en wil graag.",
+              name: "Aike",
+              role: "Grip",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798369061592-yy4hp4v5.jpg",
+              imageAlt: "Aike met headset tijdens een liveproductie",
+              imagePosition: "25% 25%"
             },
             {
-              quote: "Daan denkt echt mee over de visuele stijl van ons merk. De beelden zijn van topkwaliteit.",
-              name: "Stijn Mulder",
-              role: "Marketing Manager",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-portrait-posing-loft-modern-space_158595-5362.jpg",
-              imageAlt: "Man portrait posing in a loft modern space"
+              quote: "Ik word altijd vrolijk van Daans positieve instelling. Hij pakt snel dingen op, schakelt snel en ziet wat er moet gebeuren. Sociaal is hij echt een professional: hij praat met iedereen. Hij is scherp en werkt hard, met ook tijd voor een grapje.",
+              name: "Tom",
+              role: "Egripment",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798369061592-vcv2qohz.png",
+              imageAlt: "Portret van Tom in een boot op de gracht",
+              imagePosition: "12% 50%"
             },
             {
-              quote: "Prachtige dronebeelden voor ons project. Daan werkt erg professioneel en flexibel.",
-              name: "Noor Smit",
-              role: "Gemeente Purmerend",
-              imageSrc: "https://img.b2bpic.net/free-photo/concerned-girl-glasses-look-camera-confused-working-laptop-having-trouble-with-computer-sta_1258-152565.jpg",
-              imageAlt: "Concerned girl in glasses look at camera confused working on laptop having trouble with computer sta"
-            },
-            {
-              quote: "De 360 graden beelden gaven onze locatie precies de uitstraling die we zochten.",
-              name: "Thijs Peters",
-              role: "Festivalproducent",
-              imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-smiley-man-holding-camera_23-2148999107.jpg",
-              imageAlt: "Medium shot smiley man holding camera"
+              quote: "Daan doet het erg goed, zowel persoonlijk als technisch. Hij heeft het camerawerk goed onder de knie en werkt in de montage aan sound design, kleurcorrectie en creatieve edits. Hij denkt goed mee, toont veel initiatief en is in het team echt de verbinder en sfeermaker.",
+              name: "Jelle",
+              role: "Clipjesfabriek",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798369061594-07w5d9tq.png",
+              imageAlt: "Portret van Jelle in de bergen",
+              imagePosition: "70% 35%"
             }
           ]}
         />
