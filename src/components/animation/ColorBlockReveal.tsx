@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -32,6 +32,7 @@ type ColorBlockRevealProps = {
   children?: ReactNode;
   className?: string;
   contentClassName?: string;
+  contentStyle?: CSSProperties;
   colorClassName?: string;
   delay?: number;
   direction?: "down" | "up" | "left" | "right";
@@ -47,6 +48,7 @@ const ColorBlockReveal = ({
   children,
   className,
   contentClassName,
+  contentStyle,
   colorClassName = "bg-deep",
   delay = 0,
   direction = "down",
@@ -83,6 +85,7 @@ const ColorBlockReveal = ({
           src={src}
           alt={alt ?? ""}
           draggable={draggable}
+          style={contentStyle}
           variants={{ hidden: { clipPath: hidden }, shown: { clipPath: shownClip, transition: { duration: 1, ease: expoInOut, delay: delay + 0.1 } } }}
           onAnimationComplete={(def) => def === "shown" && setDone(true)}
           loading="lazy"
