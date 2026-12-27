@@ -6,8 +6,10 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { FilmWaves, waveGlsl } from "@/components/kit/filmWaves";
 import { frameBudget } from "@/components/kit/frameBudget";
+import { isVideoSrc } from "@/components/kit/mediaSrc";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import DaanVisualsLensLogo from "@/components/ui/DaanVisualsLensLogo";
+import { VIDEOS, videoUrl } from "@/data/videos";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -30,15 +32,15 @@ type ScreenWellHeroProps = {
 
 const DEFAULT_SCREENS = [
   "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
-  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4",
+  videoUrl(VIDEOS.heroTunnelA),
   "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
-  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980800337-6z5cch1z.mp4",
+  videoUrl(VIDEOS.heroTunnelB),
   "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
-  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
+  videoUrl(VIDEOS.heroTunnelA),
   "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
-  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389411-kdkqdsus.mp4",
+  videoUrl(VIDEOS.heroTunnelB),
   "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
-  "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980174829-ozi3rc61.mp4",
+  videoUrl(VIDEOS.heroTunnelA),
   "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
   "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
 ];
@@ -252,16 +254,15 @@ const ScreenWellHero = ({
     const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
     let visible = true;
 
-    const isVideoUrl = (src: string) =>
-      /\.(mp4|webm|mov)(\?|$)/i.test(src) || src.startsWith("video://");
+    const isVideoUrl = (src: string) => isVideoSrc(src) || src.startsWith("video://");
 
     // Deduplicate & preload every unique video/image URL once so tunnel playback is stutter-free
     for (const src of new Set(screens)) {
       let t: THREE.Texture;
       if (isVideoUrl(src)) {
         const video = document.createElement("video");
-        video.src = src;
         video.muted = true;
+        video.defaultMuted = true;
         video.loop = true;
         video.playsInline = true;
         video.preload = "auto";
@@ -269,23 +270,13 @@ const ScreenWellHero = ({
         video.setAttribute("muted", "");
         video.setAttribute("playsinline", "");
         video.setAttribute("webkit-playsinline", "");
-        video.addEventListener(
-          "loadedmetadata",
-          () => {
-            if (video.duration && isFinite(video.duration)) {
-              video.currentTime = Math.random() * Math.min(4, video.duration);
-            }
-          },
-          { once: true }
-        );
         const startVideo = () => {
           if (visible && !document.hidden) {
             video.play().catch(() => {});
           }
         };
         video.addEventListener("canplay", startVideo, { once: true });
-        video.load();
-        startVideo();
+        video.src = src;
         videos.push(video);
         t = new THREE.VideoTexture(video);
         t.minFilter = THREE.LinearFilter;

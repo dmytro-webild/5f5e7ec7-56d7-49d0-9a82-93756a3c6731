@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -59,6 +60,64 @@ const FooterTabPanel = ({
   const kit = useKitMotion();
   const activeVideoSrc = videoSrc ?? (isVideoSrc(imageSrc) ? imageSrc : undefined);
   const activePoster = posterSrc ?? (isVideoSrc(imageSrc) ? undefined : imageSrc);
+  const footerRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isNearView, setIsNearView] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const [isPageVisible, setIsPageVisible] = useState(() =>
+    typeof document === "undefined" ? true : document.visibilityState === "visible"
+  );
+
+  useEffect(() => {
+    if (!activeVideoSrc) return;
+    const node = footerRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setIsNearView(true);
+      setIsInView(true);
+      return;
+    }
+
+    const preloadObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setIsNearView(true);
+      },
+      { rootMargin: "350px 0px" }
+    );
+    const playObserver = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+
+    preloadObserver.observe(node);
+    playObserver.observe(node);
+
+    return () => {
+      preloadObserver.disconnect();
+      playObserver.disconnect();
+    };
+  }, [activeVideoSrc]);
+
+  useEffect(() => {
+    if (!activeVideoSrc) return;
+    const onVisibilityChange = () => {
+      setIsPageVisible(document.visibilityState === "visible");
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
+  }, [activeVideoSrc]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !activeVideoSrc) return;
+    if (isInView && isPageVisible) {
+      video.muted = true;
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [activeVideoSrc, isInView, isPageVisible]);
 
   const linkList = (title: string, links: Link[], align: string) =>
     links.length > 0 && (
@@ -77,7 +136,7 @@ const FooterTabPanel = ({
     );
 
   return (
-    <footer aria-label={ariaLabel ?? "Footer"} className={cn("relative bg-secondary px-[0.8125rem] pb-[0.8125rem] pt-[clamp(1rem,3vw,2.5rem)] text-secondary-foreground", className)}>
+    <footer ref={footerRef} aria-label={ariaLabel ?? "Footer"} className={cn("relative bg-secondary px-[0.8125rem] pb-[0.8125rem] pt-[clamp(1rem,3vw,2.5rem)] text-secondary-foreground", className)}>
       <div className="relative isolate overflow-hidden rounded-[var(--radius-card)] bg-deep text-foreground">
         <div aria-hidden="true" className="kit-pattern !absolute">
           <ContourLinesBackground className="text-foreground/10" />
@@ -111,14 +170,15 @@ const FooterTabPanel = ({
                   className="z-10 col-span-2 row-start-2 mx-auto aspect-[4/5] w-[min(100%,18rem)] [mask-image:radial-gradient(75%_85%_at_50%_45%,black_55%,transparent_100%)] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:w-full"
                 >
                   <video
+                    key={activeVideoSrc}
+                    ref={videoRef}
                     src={activeVideoSrc}
                     poster={activePoster}
                     aria-label={imageAlt}
-                    autoPlay
                     muted
                     loop
                     playsInline
-                    preload="auto"
+                    preload={isInView ? "auto" : isNearView ? "metadata" : "none"}
                     data-webild-media=""
                     className="size-full object-cover object-center"
                   />

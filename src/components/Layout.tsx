@@ -1,6 +1,7 @@
 import { Outlet } from "react-router-dom";
 import NavbarMonogramSilver from "@/components/navbars/NavbarMonogramSilver";
 import FooterTabPanel from "@/components/sections/footer/FooterTabPanel";
+import { VIDEOS, videoUrl } from "@/data/videos";
 
 export default function Layout() {
   return (
@@ -61,10 +62,10 @@ export default function Layout() {
         <FooterTabPanel
           titleHeavy="Beeld dat"
           titleSerif="blijft hangen."
-          imageSrc="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg"
+          imageSrc={VIDEOS.footerPortrait.poster}
           imageAlt="Portret van Daan, videograaf en fotograaf bij DaanVisuals in Purmerend"
-          videoSrc="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798369659949-j2gwj1kb.mp4"
-          posterSrc="https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg"
+          videoSrc={videoUrl(VIDEOS.footerPortrait)}
+          posterSrc={VIDEOS.footerPortrait.poster}
           pagesTitle="Navigatie"
           pages={[
             {
