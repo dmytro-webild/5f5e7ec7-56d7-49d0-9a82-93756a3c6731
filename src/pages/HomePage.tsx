@@ -49,6 +49,7 @@ const PORTFOLIO_ITEMS: LiquidGlassItem[] = [
     focalX: 0.6,
     focalY: 0.5,
     trimBars: true,
+    gamma: 1.6,
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576437-k2lnpm5p.jpg",
@@ -121,6 +122,7 @@ const PORTFOLIO_ITEMS: LiquidGlassItem[] = [
     href: "#contact-form-portrait",
     focalX: 0.5,
     focalY: 0.3,
+    gamma: 1.6,
   },
 ];
 

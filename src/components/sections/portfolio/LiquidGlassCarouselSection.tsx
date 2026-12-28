@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import * as THREE from "three";
 import { clsx, type ClassValue } from "clsx";
@@ -18,6 +18,8 @@ export interface LiquidGlassItem {
   focalX?: number;
   focalY?: number;
   trimBars?: boolean;
+  gamma?: number;
+  brightness?: number;
 }
 
 export interface LiquidGlassCarouselSectionProps {
@@ -28,6 +30,8 @@ export interface LiquidGlassCarouselSectionProps {
   items?: LiquidGlassItem[];
   wheel?: "horizontal" | "all" | "off";
   lensColor?: string;
+  defaultGamma?: number;
+  defaultBrightness?: number;
   ariaLabel?: string;
   className?: string;
 }
@@ -69,6 +73,7 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     focalX: 0.6,
     focalY: 0.5,
     trimBars: true,
+    gamma: 1.6,
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576437-k2lnpm5p.jpg",
@@ -141,8 +146,37 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     href: "#contact-form-portrait",
     focalX: 0.5,
     focalY: 0.3,
+    gamma: 1.6,
   },
 ];
+
+const panelVertexShader = `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const panelFragmentShader = `
+  precision highp float;
+  uniform sampler2D uMap;
+  uniform float uHasMap;
+  uniform float uGamma;
+  uniform float uGain;
+  varying vec2 vUv;
+  void main() {
+    if (uHasMap < 0.5) {
+      gl_FragColor = vec4(0.0, 0.0, 0.0, 0.0);
+      return;
+    }
+    vec4 tex = texture2D(uMap, vUv);
+    vec3 safeCol = max(tex.rgb, vec3(0.00001));
+    vec3 lifted = pow(safeCol, vec3(1.0 / max(uGamma, 0.1))) * uGain;
+    vec3 outRgb = mix(vec3(0.0), clamp(lifted, 0.0, 1.0), step(vec3(0.0001), tex.rgb));
+    gl_FragColor = vec4(outRgb, 1.0);
+  }
+`;
 
 const vertexShader = `
   varying vec2 vUv;
@@ -391,6 +425,8 @@ export default function LiquidGlassCarouselSection({
   items = DEFAULT_ITEMS,
   wheel = "horizontal",
   lensColor = "#ff1e27",
+  defaultGamma = 1.45,
+  defaultBrightness = 1.0,
   ariaLabel = "Portfolio Carousel",
   className,
 }: LiquidGlassCarouselSectionProps) {
@@ -404,6 +440,8 @@ export default function LiquidGlassCarouselSection({
   const [displayPos, setDisplayPos] = useState(0);
   const [readyCount, setReadyCount] = useState(0);
   const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
+  const reactId = useId();
+  const filterPrefix = reactId.replace(/[^a-zA-Z0-9_-]/g, "");
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
@@ -617,10 +655,22 @@ export default function LiquidGlassCarouselSection({
       });
 
       const panelGeometry = new THREE.PlaneGeometry(1, 1);
-      const pool: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial }[] = [];
+      const pool: { mesh: THREE.Mesh; mat: THREE.ShaderMaterial }[] = [];
       const acquirePanel = (slotIdx: number) => {
         while (pool.length <= slotIdx) {
-          const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: false });
+          const mat = new THREE.ShaderMaterial({
+            vertexShader: panelVertexShader,
+            fragmentShader: panelFragmentShader,
+            uniforms: {
+              uMap: { value: null },
+              uHasMap: { value: 0 },
+              uGamma: { value: defaultGamma },
+              uGain: { value: defaultBrightness },
+            },
+            transparent: false,
+            depthTest: false,
+            depthWrite: false,
+          });
           const mesh = new THREE.Mesh(panelGeometry, mat);
           mesh.visible = false;
           mesh.frustumCulled = false;
@@ -740,11 +790,13 @@ export default function LiquidGlassCarouselSection({
             const centerX = rawX + k * totalWidth;
             if (Math.abs(centerX) > half + slotW) continue;
             const p = acquirePanel(used);
-            if (p.mat.map !== src.tex) {
-              p.mat.map = src.tex;
-              p.mat.color.set(0xffffff);
-              p.mat.needsUpdate = true;
+            const srcItem = items[srcIndex];
+            if (p.mat.uniforms.uMap.value !== src.tex) {
+              p.mat.uniforms.uMap.value = src.tex;
             }
+            p.mat.uniforms.uHasMap.value = 1;
+            p.mat.uniforms.uGamma.value = srcItem?.gamma ?? defaultGamma;
+            p.mat.uniforms.uGain.value = srcItem?.brightness ?? defaultBrightness;
             p.mesh.visible = true;
             p.mesh.position.set(centerX, 0, 0);
             p.mesh.scale.set(w, h, 1);
@@ -1021,9 +1073,33 @@ export default function LiquidGlassCarouselSection({
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => setup());
     return () => mm.revert();
-  }, [items, wheel, lensColor]);
+  }, [items, wheel, lensColor, defaultGamma, defaultBrightness]);
 
   const fallbackItems = items.filter((item) => !failedUrls[item.image]);
+  const { fallbackFilterDefs, getFallbackFilterId } = useMemo(() => {
+    const map = new Map<string, { id: string; gamma: number; gain: number }>();
+    const defs: { id: string; gamma: number; gain: number }[] = [];
+    for (const item of items) {
+      const gamma = Math.max(item.gamma ?? defaultGamma, 0.1);
+      const gain = item.brightness ?? defaultBrightness;
+      if (Math.abs(gamma - 1) < 0.001 && Math.abs(gain - 1) < 0.001) continue;
+      const key = `${gamma.toFixed(4)}_${gain.toFixed(4)}`;
+      if (!map.has(key)) {
+        const def = { id: `lgc-gamma-${filterPrefix}-${defs.length}`, gamma, gain };
+        map.set(key, def);
+        defs.push(def);
+      }
+    }
+    return {
+      fallbackFilterDefs: defs,
+      getFallbackFilterId: (item: LiquidGlassItem) => {
+        const gamma = Math.max(item.gamma ?? defaultGamma, 0.1);
+        const gain = item.brightness ?? defaultBrightness;
+        if (Math.abs(gamma - 1) < 0.001 && Math.abs(gain - 1) < 0.001) return undefined;
+        return map.get(`${gamma.toFixed(4)}_${gain.toFixed(4)}`)?.id;
+      },
+    };
+  }, [items, defaultGamma, defaultBrightness, filterPrefix]);
   const hasReady = readyCount > 0;
   const totalCount = canvasOn ? readyCount : fallbackItems.length;
   const safeDisplayPos = totalCount > 0 ? Math.min(displayPos, totalCount - 1) : 0;
@@ -1064,6 +1140,24 @@ export default function LiquidGlassCarouselSection({
       aria-label={ariaLabel}
       className={cn("relative flex min-h-[85svh] flex-col justify-between overflow-clip bg-background py-[var(--section-space)] text-foreground", className)}
     >
+      {!canvasOn && fallbackFilterDefs.length > 0 && (
+        <svg aria-hidden="true" width="0" height="0" className="pointer-events-none fixed size-0 overflow-hidden">
+          <defs>
+            {fallbackFilterDefs.map((def) => {
+              const exponent = 1 / def.gamma;
+              return (
+                <filter key={def.id} id={def.id} colorInterpolationFilters="sRGB" x="0%" y="0%" width="100%" height="100%">
+                  <feComponentTransfer>
+                    <feFuncR type="gamma" amplitude={def.gain} exponent={exponent} offset={0} />
+                    <feFuncG type="gamma" amplitude={def.gain} exponent={exponent} offset={0} />
+                    <feFuncB type="gamma" amplitude={def.gain} exponent={exponent} offset={0} />
+                  </feComponentTransfer>
+                </filter>
+              );
+            })}
+          </defs>
+        </svg>
+      )}
       <div className="relative z-10 mx-auto w-[var(--container)]">
         {(eyebrow || title || serifTitle || description) && (
           <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
@@ -1098,6 +1192,7 @@ export default function LiquidGlassCarouselSection({
         >
           {fallbackItems.map((item, i) => {
             const origIndex = items.indexOf(item);
+            const filterId = getFallbackFilterId(item);
             const body = (
               <div className="group relative overflow-hidden">
                 <img
@@ -1110,6 +1205,7 @@ export default function LiquidGlassCarouselSection({
                   }}
                   style={{
                     objectPosition: `${Math.round((item.focalX ?? 0.5) * 100)}% ${Math.round((item.focalY ?? 0.35) * 100)}%`,
+                    filter: filterId ? `url(#${filterId})` : undefined,
                   }}
                   className="block h-[35svh] w-auto object-cover"
                 />
