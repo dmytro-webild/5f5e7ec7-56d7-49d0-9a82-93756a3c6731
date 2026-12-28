@@ -129,8 +129,9 @@ const fragmentShader = `
   uniform float uRotation;
   uniform int   uSamples;
   uniform float uInner;
+  uniform vec3  uBgColor;
   const int MAX_SAMPLES = 16;
-  vec3 scene(vec2 at) { return texture2D(uTex, vec2((at.x - 0.5) * uInner + 0.5, at.y)).rgb; }
+  vec4 sceneRgba(vec2 at) { return texture2D(uTex, vec2((at.x - 0.5) * uInner + 0.5, at.y)); }
   vec3 discLens(vec2 center, float aspectCorrect, out float outA) {
     vec2 p = (vUv - center);
     p.x *= aspectCorrect;
@@ -158,23 +159,27 @@ const fragmentShader = `
     int N = uSamples;
     if (N < 2) N = 2;
     if (N > MAX_SAMPLES) N = MAX_SAMPLES;
-    vec3 col = vec3(0.0);
+    vec3 colRgb = vec3(0.0);
+    vec3 colA = vec3(0.0);
     vec3 caW = vec3(0.0);
     for (int i = 0; i < MAX_SAMPLES; i++) {
       if (i >= N) break;
       float t = float(i) / float(N - 1);
       vec2 sUV = baseUV + dispDir * (t - 0.5);
-      vec3 s = scene(sUV);
+      vec4 s = sceneRgba(sUV);
       vec3 w = vec3(
         exp(-pow((t - 0.00) / 0.38, 2.0)),
         exp(-pow((t - 0.50) / 0.38, 2.0)),
         exp(-pow((t - 1.00) / 0.38, 2.0))
       );
-      col += s * w;
+      colRgb += s.rgb * w;
+      colA += s.a * w;
       caW += w;
     }
-    col /= max(caW, vec3(0.001));
-    col *= mix(0.91, 1.0, smoothstep(0.0, 0.38, shapeND));
+    colRgb /= max(caW, vec3(0.001));
+    colA /= max(caW, vec3(0.001));
+    colRgb *= mix(0.91, 1.0, smoothstep(0.0, 0.38, shapeND));
+    vec3 col = colRgb + uBgColor * (1.0 - colA);
     float r2 = shapeND * shapeND * 0.25;
     float gs = max(uNovaSize * uGlow * 0.003, 0.004);
     float nova = exp(-r2 / gs) + exp(-r2 / (gs * 7.0)) * 0.18;
@@ -193,8 +198,8 @@ const fragmentShader = `
     return col;
   }
   void main(){
-    vec3 base = scene(vUv);
-    vec3 outc = base;
+    vec4 base = sceneRgba(vUv);
+    vec3 outc = base.rgb + uBgColor * (1.0 - base.a);
     float a = 0.0;
     vec3 c = discLens(uCenter, uAspect, a);
     outc = mix(outc, c, a);
@@ -221,6 +226,20 @@ const toColor = (css: string, fallback: string) => {
   ctx.fillRect(0, 0, 1, 1);
   const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
   return new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
+};
+
+const toSrgbVec3 = (css: string, fallback: string) => {
+  if (typeof document === "undefined") return new THREE.Vector3(9 / 255, 8 / 255, 9 / 255);
+  const c = document.createElement("canvas");
+  c.width = 1;
+  c.height = 1;
+  const ctx = c.getContext("2d");
+  if (!ctx) return new THREE.Vector3(9 / 255, 8 / 255, 9 / 255);
+  ctx.fillStyle = fallback;
+  ctx.fillStyle = css;
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+  return new THREE.Vector3(r / 255, g / 255, b / 255);
 };
 
 const backgroundOf = (element: HTMLElement) => {
@@ -388,7 +407,7 @@ export default function LiquidGlassCarouselSection({
       }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
-      renderer.setClearColor(toColor(backgroundOf(wrapper), "#0b0b0c"), 1);
+      renderer.setClearColor(0x000000, 0);
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -100, 100);
       camera.position.z = 10;
@@ -690,7 +709,7 @@ export default function LiquidGlassCarouselSection({
         uZoom: { value: 0.4 },
         uDispersion: { value: 11 },
         uGlow: { value: 4 },
-        uWhiteGlow: { value: 0.1 },
+        uWhiteGlow: { value: 0 },
         uNovaSize: { value: 12 },
         uBlueRing: { value: 1 },
         uRingRadius: { value: 0.49 },
@@ -711,13 +730,15 @@ export default function LiquidGlassCarouselSection({
         uVignette: { value: 0 },
         uVignetteSize: { value: 0.3 },
         uSamples: { value: 16 },
+        uBgColor: { value: toSrgbVec3(backgroundOf(wrapper), "#090809") },
       };
       const lensMat = new THREE.ShaderMaterial({ uniforms: lensUniforms, vertexShader, fragmentShader });
       const lensQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), lensMat);
       lensScene.add(lensQuad);
 
       const applyLook = () => {
-        renderer.setClearColor(toColor(backgroundOf(wrapper), "#0b0b0c"), 1);
+        renderer.setClearColor(0x000000, 0);
+        lensUniforms.uBgColor.value.copy(toSrgbVec3(backgroundOf(wrapper), "#090809"));
         const current = sourceIndex(scroll);
         measurePanel();
         recomputeTotal();
