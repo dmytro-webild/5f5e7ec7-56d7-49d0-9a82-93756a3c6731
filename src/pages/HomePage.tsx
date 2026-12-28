@@ -43,7 +43,7 @@ const PORTFOLIO_ITEMS: LiquidGlassItem[] = [
   {
     image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576436-6b1xoq3w.png",
     title: "Live Productie",
-    subtitle: "Crane broa & olympische spelen",
+    subtitle: "Crane broadcast - olympische spelen",
     alt: "Camerakraan en cameraman tijdens een grootschalig stadionevenement",
     href: "#contact-form-portrait",
     focalX: 0.6,
