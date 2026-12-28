@@ -46,7 +46,7 @@ export const VIDEOS = {
     label: "Media Slider — Promo - Pick It up",
   },
   sliderFpvOverbeek: {
-    url: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798041252471-gj743u2i.mp4",
+    url: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798492754351-cpnhlyzg.mp4",
     version: 1,
     poster: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
     label: "Media Slider — FPV - overbeek makelaars",
