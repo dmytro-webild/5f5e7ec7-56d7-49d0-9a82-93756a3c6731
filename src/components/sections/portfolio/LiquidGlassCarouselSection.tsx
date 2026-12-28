@@ -1,9 +1,6 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import * as THREE from "three";
-import { createRenderer, releaseRenderer } from "@/components/kit/webgl";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import JetexTitle from "@/components/kit/JetexTitle";
@@ -11,12 +8,22 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
+export interface LiquidGlassGalleryImage {
+  image: string;
+  alt?: string;
+  focalX?: number;
+  focalY?: number;
+  trimBars?: boolean;
+}
+
 export interface LiquidGlassItem {
   image: string;
+  fallbackImage?: string;
   title: string;
   subtitle?: string;
   alt?: string;
   href?: string;
+  gallery?: LiquidGlassGalleryImage[];
 }
 
 export interface LiquidGlassCarouselSectionProps {
@@ -33,80 +40,51 @@ export interface LiquidGlassCarouselSectionProps {
 
 const DEFAULT_ITEMS: LiquidGlassItem[] = [
   {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576432-64eqfpzl.jpg",
-    title: "Event Registratie",
-    subtitle: "Multi-Camera & Liveproductie",
-    alt: "Twee cameramannen met professionele camera's op statieven tijdens een evenement",
-    href: "#contact-form-portrait",
-  },
-  {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576434-5dlp2zcd.jpg",
-    title: "Drone Operations",
-    subtitle: "Luchtopnames & Buitenlocatie",
-    alt: "Twee mannen buiten met een drone-afstandsbediening",
-    href: "#contact-form-portrait",
-  },
-  {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576435-xsmcrn0w.png",
-    title: "Club & Festival",
-    subtitle: "Podiumverlichting & Live Sfeer",
-    alt: "DJ achter een Pioneer-mengpaneel onder rode podiumverlichting",
-    href: "#contact-form-portrait",
-  },
-  {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576436-6b1xoq3w.png",
-    title: "Stadionproductie",
-    subtitle: "Camerakraan & Groot Evenement",
-    alt: "Camerakraan en cameraman tijdens een grootschalig stadionevenement",
-    href: "#contact-form-portrait",
-  },
-  {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576437-k2lnpm5p.jpg",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
+    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
     title: "On Location Shoot",
     subtitle: "Behind The Scenes & Productie",
-    alt: "On location productie van DaanVisuals",
+    alt: "On Location shoot van Daan bij werkbus",
     href: "#contact-form-portrait",
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
+    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
     title: "Monochrome Studio",
     subtitle: "Portret & Creative Directie",
-    alt: "Zwart-wit studioportret van Daan met hoed",
+    alt: "Zwart-wit studio portret",
     href: "#contact-form-portrait",
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
-    title: "Neon Portret",
-    subtitle: "Sfeerimpressie & Belichting",
-    alt: "Portret van een vrouw in rood en blauw neonlicht",
-    href: "#contact-form-portrait",
-  },
-  {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg",
+    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
     title: "Neon Lighting",
-    subtitle: "Rood & Blauw Studiolicht",
-    alt: "Portret van Daan in rood en blauw neonlicht",
+    subtitle: "Sfeerimpressie & Belichting",
+    alt: "Neon belicht portret",
     href: "#contact-form-portrait",
   },
   {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
-    title: "Kinder Garden",
-    subtitle: "On Location Productie",
-    alt: "Productiebeeld Kinder Garden door DaanVisuals",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+    title: "Event Registratie",
+    subtitle: "Multi-Camera & Presentatie",
+    alt: "Twee videografen met professionele camera's tijdens een evenement op locatie",
     href: "#contact-form-portrait",
   },
   {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
-    title: "Buitenlocatie",
-    subtitle: "Opname op Set",
-    alt: "Opname op buitenlocatie naast open werkbus",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
+    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
+    title: "Drone Operations",
+    subtitle: "Luchtopnames & Buitenlocatie",
+    alt: "Daan bedient drone afstandsbediening op locatie",
     href: "#contact-form-portrait",
   },
   {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882196801-v2d2mscr.png",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
     title: "Cinematic Showcase",
     subtitle: "Video & Visual Productie",
-    alt: "Cinematic showcase beeld van DaanVisuals",
+    alt: "Cinematic video highlight van DaanVisuals",
     href: "#contact-form-portrait",
   },
 ];
@@ -228,11 +206,11 @@ const fragmentShader = `
       outc *= clamp(vig, 0.0, 1.0);
     }
     gl_FragColor = vec4(outc, 1.0);
-    #include <colorspace_fragment>
   }
 `;
 
 const toColor = (css: string, fallback: string) => {
+  if (typeof document === "undefined") return new THREE.Color(fallback);
   const c = document.createElement("canvas");
   c.width = 1;
   c.height = 1;
@@ -255,14 +233,103 @@ const backgroundOf = (element: HTMLElement) => {
   return "#090809";
 };
 
+const detectSideBarBounds = (image: HTMLImageElement, width: number, height: number): { left: number; right: number } => {
+  try {
+    const sampleW = Math.min(width, 600);
+    const sampleH = Math.max(1, Math.round((height / width) * sampleW));
+    const probe = document.createElement("canvas");
+    probe.width = sampleW;
+    probe.height = sampleH;
+    const pctx = probe.getContext("2d", { willReadFrequently: true });
+    if (!pctx) return { left: 0, right: width };
+    pctx.drawImage(image, 0, 0, sampleW, sampleH);
+    const data = pctx.getImageData(0, 0, sampleW, sampleH).data;
+    const maxTrim = Math.floor(sampleW * 0.2);
+    const rowStart = Math.floor(sampleH * 0.08);
+    const rowEnd = Math.ceil(sampleH * 0.92);
+    const rowStep = Math.max(1, Math.floor((rowEnd - rowStart) / 40));
+
+    const isBlackColumn = (col: number) => {
+      let sum = 0;
+      let peak = 0;
+      let count = 0;
+      for (let y = rowStart; y < rowEnd; y += rowStep) {
+        const idx = (y * sampleW + col) * 4;
+        const m = Math.max(data[idx], data[idx + 1], data[idx + 2]);
+        sum += m;
+        if (m > peak) peak = m;
+        count++;
+      }
+      return count > 0 && sum / count < 12 && peak < 28;
+    };
+
+    let leftSample = 0;
+    while (leftSample < maxTrim && isBlackColumn(leftSample)) leftSample++;
+    let rightSample = sampleW - 1;
+    while (sampleW - 1 - rightSample < maxTrim && isBlackColumn(rightSample)) rightSample--;
+
+    const scale = width / sampleW;
+    const left = leftSample > 0 ? Math.min(Math.round((leftSample + 1) * scale), Math.floor(width * 0.2)) : 0;
+    const right =
+      rightSample < sampleW - 1
+        ? Math.max(Math.round(rightSample * scale), Math.ceil(width * 0.8))
+        : width;
+    if (right - left < width * 0.5) return { left: 0, right: width };
+    return { left, right };
+  } catch {
+    return { left: 0, right: width };
+  }
+};
+
+const cropAndFitImage = (
+  image: HTMLImageElement,
+  cap: number,
+  options: { focalX?: number; focalY?: number; trimBars?: boolean }
+): { canvas: HTMLCanvasElement; aspect: number } => {
+  const width = image.naturalWidth || image.width;
+  const height = image.naturalHeight || image.height;
+  const bounds = options.trimBars ? detectSideBarBounds(image, width, height) : { left: 0, right: width };
+  const trimW = Math.max(1, bounds.right - bounds.left);
+  const trimH = Math.max(1, height);
+  const srcAspect = trimW / trimH;
+  const targetAspect = Math.min(1.4, Math.max(0.75, srcAspect));
+
+  const focalX = Math.max(0, Math.min(1, options.focalX ?? 0.5));
+  const focalY = Math.max(0, Math.min(1, options.focalY ?? 0.35));
+
+  let sx = bounds.left;
+  let sy = 0;
+  let sw = trimW;
+  let sh = trimH;
+
+  if (srcAspect > targetAspect) {
+    sw = trimH * targetAspect;
+    sx = bounds.left + Math.max(0, Math.min(trimW - sw, (trimW - sw) * focalX));
+  } else if (srcAspect < targetAspect) {
+    sh = trimW / targetAspect;
+    sy = Math.max(0, Math.min(trimH - sh, (trimH - sh) * focalY));
+  }
+
+  const outH = Math.max(1, Math.min(Math.round(sh), Math.max(1, cap)));
+  const outW = Math.max(1, Math.round(outH * targetAspect));
+  const canvas = document.createElement("canvas");
+  canvas.width = outW;
+  canvas.height = outH;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.drawImage(image, sx, sy, sw, sh, 0, 0, outW, outH);
+  }
+  return { canvas, aspect: targetAspect };
+};
+
 export default function LiquidGlassCarouselSection({
   title = "Recente",
   serifTitle = "Projecten",
-  eyebrow = "Cinematisch Portfolio",
-  description = "",
+  eyebrow = "CINEMATISCH PORTFOLIO",
+  description = "Photos bend and split into color as they slide through a custom glass lens.",
   items = DEFAULT_ITEMS,
   wheel = "horizontal",
-  lensColor,
+  lensColor = "#ff1e27",
   ariaLabel = "Portfolio Carousel",
   className,
 }: LiquidGlassCarouselSectionProps) {
@@ -280,7 +347,7 @@ export default function LiquidGlassCarouselSection({
     if (!wrapper || !mount || !items.length) return;
 
     const sideRoom = 0.25;
-    const panelHeight = 0.35;
+    const panelHeight = 0.38;
     const panelGap = 40;
     const lensWidth = 1;
     const lensHeight = 0.6;
@@ -313,16 +380,20 @@ export default function LiquidGlassCarouselSection({
       let H = Math.max(1, mount.clientHeight);
       let narrow = W < narrowBreakpoint;
       let panelH = 0;
-      const renderer = createRenderer({ antialias: true, alpha: false, canvas: mount });
-      if (!renderer) return undefined;
+      let renderer: THREE.WebGLRenderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, canvas: mount });
+      } catch {
+        return undefined;
+      }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(W, H, false);
-      renderer.setClearColor(toColor(backgroundOf(wrapper), "#090809"), 1);
+      renderer.setClearColor(toColor(backgroundOf(wrapper), "#0b0b0c"), 1);
       const scene = new THREE.Scene();
       const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -100, 100);
       camera.position.z = 10;
       const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
-      const sources: { tex: THREE.Texture | null; aspect: number }[] = items.map(() => ({ tex: null, aspect: 1 }));
+      const sources: { tex: THREE.Texture | null; aspect: number }[] = items.map(() => ({ tex: null, aspect: 1.33 }));
       const loader = new THREE.TextureLoader();
       loader.setCrossOrigin("anonymous");
       let disposed = false;
@@ -393,42 +464,203 @@ export default function LiquidGlassCarouselSection({
       let lastCenter = -1;
 
       items.forEach((item, i) => {
-        loader.load(item.image, (tex) => {
-          if (disposed) {
-            tex.dispose();
-            return;
-          }
-          const img = tex.image as HTMLImageElement;
-          if (!img.naturalWidth || !img.naturalHeight) return;
-          sources[i].aspect = img.naturalWidth / img.naturalHeight;
-          measurePanel();
-          tex.image = fitToPanel(img) as HTMLImageElement;
-          tex.minFilter = THREE.LinearMipmapLinearFilter;
-          tex.magFilter = THREE.LinearFilter;
-          tex.generateMipmaps = true;
-          tex.anisotropy = maxAnisotropy;
-          tex.colorSpace = THREE.SRGBColorSpace;
-          tex.needsUpdate = true;
-          sources[i].tex = tex;
-          recomputeTotal();
-          if (!userInteracted) {
-            scroll = centerForIndex(0);
-            target = scroll;
-          }
-        });
+        if (item.gallery && item.gallery.length > 0) return;
+        const primaryUrl = item.image;
+        const fallbackUrl = item.fallbackImage || item.image;
+
+        const loadWithUrl = (url: string, isFallback: boolean) => {
+          loader.load(
+            url,
+            (tex) => {
+              if (disposed) {
+                tex.dispose();
+                return;
+              }
+              const img = tex.image as HTMLImageElement;
+              if (!img.naturalWidth || !img.naturalHeight) return;
+              sources[i].aspect = img.naturalWidth / img.naturalHeight;
+              measurePanel();
+              tex.image = fitToPanel(img) as HTMLImageElement;
+              tex.minFilter = THREE.LinearMipmapLinearFilter;
+              tex.magFilter = THREE.LinearFilter;
+              tex.generateMipmaps = true;
+              tex.anisotropy = maxAnisotropy;
+              tex.colorSpace = THREE.SRGBColorSpace;
+              tex.needsUpdate = true;
+              sources[i].tex = tex;
+              recomputeTotal();
+              if (!userInteracted) {
+                scroll = centerForIndex(0);
+                target = scroll;
+              }
+            },
+            undefined,
+            () => {
+              if (!isFallback && fallbackUrl && fallbackUrl !== primaryUrl) {
+                loadWithUrl(fallbackUrl, true);
+              }
+            }
+          );
+        };
+
+        loadWithUrl(primaryUrl, false);
       });
 
       const panelGeometry = new THREE.PlaneGeometry(1, 1);
       const pool: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; srcIndex: number; bound: boolean }[] = [];
       for (let r = 0; r < repeats; r++) {
         for (let i = 0; i < total; i++) {
-          const mat = new THREE.MeshBasicMaterial({ color: 0x161213, transparent: true });
+          const mat = new THREE.MeshBasicMaterial({ color: 0x1a1a1b, transparent: true });
           const mesh = new THREE.Mesh(panelGeometry, mat);
           mesh.visible = false;
           scene.add(mesh);
           pool.push({ mesh, mat, srcIndex: i, bound: false });
         }
       }
+
+      // Per-slide unique galleries (no repeats/clones)
+      type GallerySource = {
+        tex: THREE.Texture | null;
+        aspect: number;
+        mesh: THREE.Mesh;
+        mat: THREE.MeshBasicMaterial;
+        bound: boolean;
+      };
+      type GalleryState = {
+        slideIndex: number;
+        items: LiquidGlassGalleryImage[];
+        sources: GallerySource[];
+        offsets: number[];
+        effectiveGap: number;
+        totalWidth: number;
+        scroll: number;
+        target: number;
+        velocity: number;
+        interacted: boolean;
+        snapped: boolean;
+        lastInput: number;
+      };
+
+      const galleries = new Map<number, GalleryState>();
+      const recomputeGallery = (g: GalleryState) => {
+        const count = g.sources.length;
+        if (!count) return;
+        let cardsW = 0;
+        for (let i = 0; i < count; i++) cardsW += g.sources[i].aspect * panelH;
+        const naturalTotal = cardsW + Math.max(0, count - 1) * panelGap;
+        const targetSpan = W * 0.86;
+        g.effectiveGap =
+          count > 3 && naturalTotal < targetSpan
+            ? Math.max(panelGap, (targetSpan - cardsW) / (count - 1))
+            : panelGap;
+        g.offsets = [];
+        let acc = 0;
+        for (let i = 0; i < count; i++) {
+          g.offsets.push(acc);
+          acc += g.sources[i].aspect * panelH + g.effectiveGap;
+        }
+        g.totalWidth = Math.max(0, acc - g.effectiveGap);
+      };
+      const gallerySlotCenter = (g: GalleryState, idx: number) =>
+        (g.offsets[idx] ?? 0) + (g.sources[idx].aspect * panelH) / 2;
+      const galleryCenterScroll = (g: GalleryState) => {
+        const count = g.sources.length;
+        if (!count) return 0;
+        if (g.totalWidth <= W * 0.96) return g.totalWidth / 2;
+        return gallerySlotCenter(g, Math.floor((count - 1) / 2));
+      };
+      const galleryBounds = (g: GalleryState): [number, number] => {
+        const count = g.sources.length;
+        if (!count) return [0, 0];
+        if (g.totalWidth <= W * 0.96) {
+          const mid = g.totalWidth / 2;
+          return [mid, mid];
+        }
+        return [gallerySlotCenter(g, 0), gallerySlotCenter(g, count - 1)];
+      };
+      const galleryNearest = (g: GalleryState, value: number) => {
+        let best = 0;
+        let bestDist = Infinity;
+        for (let i = 0; i < g.sources.length; i++) {
+          const dist = Math.abs(gallerySlotCenter(g, i) - value);
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = i;
+          }
+        }
+        return best;
+      };
+
+      items.forEach((item, slideIndex) => {
+        if (!item.gallery || !item.gallery.length) return;
+        const gItems = item.gallery;
+        const gSources: GallerySource[] = gItems.map(() => {
+          const mat = new THREE.MeshBasicMaterial({ color: 0x1a1a1b, transparent: true, opacity: 1 });
+          const mesh = new THREE.Mesh(panelGeometry, mat);
+          mesh.visible = false;
+          scene.add(mesh);
+          return { tex: null, aspect: 1.0, mesh, mat, bound: false };
+        });
+        const state: GalleryState = {
+          slideIndex,
+          items: gItems,
+          sources: gSources,
+          offsets: [],
+          effectiveGap: panelGap,
+          totalWidth: 0,
+          scroll: 0,
+          target: 0,
+          velocity: 0,
+          interacted: false,
+          snapped: true,
+          lastInput: performance.now(),
+        };
+        recomputeGallery(state);
+        state.scroll = galleryCenterScroll(state);
+        state.target = state.scroll;
+        galleries.set(slideIndex, state);
+
+        gItems.forEach((gItem, gi) => {
+          loader.load(gItem.image, (tex) => {
+            if (disposed) {
+              tex.dispose();
+              return;
+            }
+            const img = tex.image as HTMLImageElement;
+            if (!img.naturalWidth || !img.naturalHeight) return;
+            const dprLocal = Math.min(window.devicePixelRatio || 1, 2);
+            const cap = Math.round(panelH * dprLocal * textureDetail);
+            const { canvas, aspect } = cropAndFitImage(img, cap, {
+              focalX: gItem.focalX,
+              focalY: gItem.focalY,
+              trimBars: gItem.trimBars,
+            });
+            gSources[gi].aspect = aspect;
+            tex.image = canvas as unknown as HTMLImageElement;
+            tex.minFilter = THREE.LinearMipmapLinearFilter;
+            tex.magFilter = THREE.LinearFilter;
+            tex.generateMipmaps = true;
+            tex.anisotropy = maxAnisotropy;
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.needsUpdate = true;
+            gSources[gi].tex = tex;
+            recomputeGallery(state);
+            if (!state.interacted) {
+              state.scroll = galleryCenterScroll(state);
+              state.target = state.scroll;
+            } else {
+              const [minB, maxB] = galleryBounds(state);
+              state.target = Math.max(minB, Math.min(maxB, state.target));
+              state.scroll = Math.max(minB, Math.min(maxB, state.scroll));
+            }
+          });
+        });
+      });
+
+      let activeSlide = 0;
+      let inGallery = galleries.has(0);
+      let galleryBlend = inGallery ? 1 : 0;
+      const activeGallery = () => (inGallery ? galleries.get(activeSlide) ?? null : null);
 
       const dpr = renderer.getPixelRatio() || 1;
       const bufferW = () => Math.max(1, Math.round(W * dpr));
@@ -446,7 +678,7 @@ export default function LiquidGlassCarouselSection({
       widenCamera();
       const lensScene = new THREE.Scene();
       const lensCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-      const ringColor = lensColor ?? getComputedStyle(wrapper).getPropertyValue("--color-primary").trim();
+      const ringColor = lensColor || "#ff1e27";
       const lensUniforms = {
         uTex: { value: rt.texture },
         uInner: { value: bufferW() / wideW() },
@@ -472,7 +704,7 @@ export default function LiquidGlassCarouselSection({
         uRimTangential: { value: 0.3 },
         uRimFreq1: { value: 2 },
         uRimFreq2: { value: 1 },
-        uBlueColor: { value: toColor(ringColor || "#009dff", "#009dff") },
+        uBlueColor: { value: toColor(ringColor, "#ff1e27") },
         uRimLine: { value: 1 },
         uRimLinePos: { value: 0.488 },
         uRimLineWidth: { value: 0.003 },
@@ -485,27 +717,56 @@ export default function LiquidGlassCarouselSection({
       lensScene.add(lensQuad);
 
       const applyLook = () => {
-        renderer.setClearColor(toColor(backgroundOf(wrapper), "#090809"), 1);
+        renderer.setClearColor(toColor(backgroundOf(wrapper), "#0b0b0c"), 1);
         const current = sourceIndex(scroll);
         measurePanel();
         recomputeTotal();
         scroll = centerForIndex(current);
         target = scroll;
+        galleries.forEach((g) => {
+          recomputeGallery(g);
+          if (!g.interacted) {
+            g.scroll = galleryCenterScroll(g);
+            g.target = g.scroll;
+          } else {
+            const [minB, maxB] = galleryBounds(g);
+            g.target = Math.max(minB, Math.min(maxB, g.target));
+            g.scroll = Math.max(minB, Math.min(maxB, g.scroll));
+          }
+        });
         lensUniforms.uAspect.value = W / H;
         lensUniforms.uSizeX.value = (narrow ? lensWidthNarrow : lensWidth) * (W / H);
         lensUniforms.uSizeY.value = (narrow ? lensHeightNarrow : lensHeight) * (W / H);
         lensUniforms.uRotation.value = ((narrow ? lensRotationNarrow : lensRotation) * Math.PI) / 180;
       };
 
-      type PanelRect = { left: number; right: number; top: number; bottom: number; poolIdx: number; srcIndex: number; centerX: number };
+      type PanelRect = {
+        left: number;
+        right: number;
+        top: number;
+        bottom: number;
+        poolIdx: number;
+        srcIndex: number;
+        centerX: number;
+        isGallery?: boolean;
+        galleryIdx?: number;
+      };
       let panelRects: PanelRect[] = [];
-      let centeredPanel: { srcIndex: number; poolIdx: number } | null = null;
+      let centeredPanel: { srcIndex: number; poolIdx: number; isGallery?: boolean; galleryIdx?: number } | null = null;
       const layout = () => {
         panelRects = [];
         centeredPanel = null;
         let centeredDist = Infinity;
         const half = W * (0.5 + sideRoom);
+        const carouselOpacity = Math.max(0, Math.min(1, 1 - galleryBlend));
+        const gOpacity = Math.max(0, Math.min(1, galleryBlend));
+        const currentGallery = activeGallery();
+
         pool.forEach((p, poolIdx) => {
+          if (carouselOpacity <= 0.005) {
+            p.mesh.visible = false;
+            return;
+          }
           const rep = Math.floor(poolIdx / total);
           const i = p.srcIndex;
           const src = sources[i];
@@ -527,16 +788,72 @@ export default function LiquidGlassCarouselSection({
             p.mat.needsUpdate = true;
             p.bound = true;
           }
+          p.mat.opacity = carouselOpacity;
           p.mesh.visible = true;
           p.mesh.position.set(centerX, 0, 0);
           p.mesh.scale.set(w, h, 1);
-          const sx = centerX + W / 2;
-          const sy = H / 2;
-          panelRects.push({ left: sx - w / 2, right: sx + w / 2, top: sy - h / 2, bottom: sy + h / 2, poolIdx, srcIndex: i, centerX });
-          if (Math.abs(centerX) < centeredDist) {
-            centeredDist = Math.abs(centerX);
-            centeredPanel = { srcIndex: i, poolIdx };
+          if (!currentGallery) {
+            const sx = centerX + W / 2;
+            const sy = H / 2;
+            panelRects.push({
+              left: sx - w / 2,
+              right: sx + w / 2,
+              top: sy - h / 2,
+              bottom: sy + h / 2,
+              poolIdx,
+              srcIndex: i,
+              centerX,
+            });
+            if (Math.abs(centerX) < centeredDist) {
+              centeredDist = Math.abs(centerX);
+              centeredPanel = { srcIndex: i, poolIdx };
+            }
           }
+        });
+
+        galleries.forEach((g) => {
+          const isThisActive = g.slideIndex === activeSlide;
+          if (!isThisActive || gOpacity <= 0.005) {
+            g.sources.forEach((s) => {
+              s.mesh.visible = false;
+            });
+            return;
+          }
+          const shrink = 1 - 0.25 * scrollEnergy;
+          g.sources.forEach((s, gi) => {
+            const centerX = gallerySlotCenter(g, gi) - g.scroll;
+            const h = panelH * shrink;
+            const w = s.aspect * panelH * shrink;
+            if (s.tex && !s.bound) {
+              s.mat.map = s.tex;
+              s.mat.color.set(0xffffff);
+              s.mat.needsUpdate = true;
+              s.bound = true;
+            }
+            s.mat.opacity = gOpacity;
+            s.mesh.visible = Math.abs(centerX) <= half + w;
+            s.mesh.position.set(centerX, 0, 0);
+            s.mesh.scale.set(w, h, 1);
+            if (s.mesh.visible) {
+              const sx = centerX + W / 2;
+              const sy = H / 2;
+              panelRects.push({
+                left: sx - w / 2,
+                right: sx + w / 2,
+                top: sy - h / 2,
+                bottom: sy + h / 2,
+                poolIdx: gi,
+                srcIndex: g.slideIndex,
+                centerX,
+                isGallery: true,
+                galleryIdx: gi,
+              });
+              if (Math.abs(centerX) < centeredDist) {
+                centeredDist = Math.abs(centerX);
+                centeredPanel = { srcIndex: g.slideIndex, poolIdx: gi, isGallery: true, galleryIdx: gi };
+              }
+            }
+          });
         });
       };
 
@@ -578,6 +895,15 @@ export default function LiquidGlassCarouselSection({
         const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
         if (wheel === "horizontal" && !sideways) return;
         e.preventDefault();
+        const g = activeGallery();
+        if (g) {
+          const [minB, maxB] = galleryBounds(g);
+          g.interacted = true;
+          g.target = Math.max(minB, Math.min(maxB, g.target + (sideways ? e.deltaX : e.deltaY) * wheelSpeed));
+          g.lastInput = performance.now();
+          g.snapped = false;
+          return;
+        }
         userInteracted = true;
         target += (sideways ? e.deltaX : e.deltaY) * wheelSpeed;
         lastInput = performance.now();
@@ -602,6 +928,14 @@ export default function LiquidGlassCarouselSection({
         dragVel = 0;
         dragMoveT = performance.now();
         setHover(false);
+        const g = activeGallery();
+        if (g) {
+          g.velocity = 0;
+          g.interacted = true;
+          g.snapped = false;
+          g.lastInput = dragMoveT;
+          return;
+        }
         velocity = 0;
         userInteracted = true;
         snapped = false;
@@ -613,11 +947,21 @@ export default function LiquidGlassCarouselSection({
           const dx = e.clientX - dragLastX;
           dragLastX = e.clientX;
           dragDist += Math.abs(dx);
-          target -= dx * sens;
-          dragVel = dragVel * 0.6 + -dx * sens * 0.4;
-          dragMoveT = performance.now();
-          lastInput = dragMoveT;
-          snapped = false;
+          const g = activeGallery();
+          if (g) {
+            const [minB, maxB] = galleryBounds(g);
+            g.target = Math.max(minB, Math.min(maxB, g.target - dx * sens));
+            dragVel = dragVel * 0.6 + -dx * sens * 0.4;
+            dragMoveT = performance.now();
+            g.lastInput = dragMoveT;
+            g.snapped = false;
+          } else {
+            target -= dx * sens;
+            dragVel = dragVel * 0.6 + -dx * sens * 0.4;
+            dragMoveT = performance.now();
+            lastInput = dragMoveT;
+            snapped = false;
+          }
         }
         lastPointerX = e.clientX;
         lastPointerY = e.clientY;
@@ -634,10 +978,17 @@ export default function LiquidGlassCarouselSection({
           if (el.hasPointerCapture(dragPointerId)) el.releasePointerCapture(dragPointerId);
           dragPointerId = null;
         }
-        velocity = performance.now() - dragMoveT > flickIdle ? 0 : dragVel;
+        const g = activeGallery();
+        if (g) {
+          g.velocity = performance.now() - dragMoveT > flickIdle ? 0 : dragVel;
+          g.lastInput = performance.now();
+          g.snapped = false;
+        } else {
+          velocity = performance.now() - dragMoveT > flickIdle ? 0 : dragVel;
+          lastInput = performance.now();
+          snapped = false;
+        }
         dragVel = 0;
-        lastInput = performance.now();
-        snapped = false;
         suppressClick = dragDist > (dragPointerType === "mouse" ? clickSlop : touchClickSlop);
         if (dragPointerType === "mouse") setHover(rectOf(lastPointerX, lastPointerY) !== null);
         else setHover(false);
@@ -666,7 +1017,20 @@ export default function LiquidGlassCarouselSection({
         }
         const hit = rectOf(e.clientX, e.clientY);
         if (!hit) return;
-        if (centeredPanel && hit.poolIdx === centeredPanel.poolIdx) {
+        const g = activeGallery();
+        if (g && hit.isGallery && hit.galleryIdx !== undefined) {
+          if (centeredPanel && centeredPanel.isGallery && hit.galleryIdx === centeredPanel.galleryIdx) {
+            followLink(hit.srcIndex, e);
+            return;
+          }
+          g.interacted = true;
+          g.velocity = 0;
+          g.target = gallerySlotCenter(g, hit.galleryIdx);
+          g.snapped = true;
+          setHover(false);
+          return;
+        }
+        if (centeredPanel && !centeredPanel.isGallery && hit.poolIdx === centeredPanel.poolIdx) {
           followLink(hit.srcIndex, e);
           return;
         }
@@ -677,11 +1041,36 @@ export default function LiquidGlassCarouselSection({
         setHover(false);
       };
 
+      let prevGalleryScroll = activeGallery()?.scroll ?? 0;
       goRef.current = (step) => {
-        userInteracted = true;
+        const nextSlide = ((activeSlide + step) % total + total) % total;
+        const nextHasGallery = galleries.has(nextSlide);
+        const currentHasGallery = inGallery;
+        activeSlide = nextSlide;
+        lastCenter = nextSlide;
+        setActive(nextSlide);
         velocity = 0;
-        target = centerForIndex(nearestIndex(target) + step);
-        snapped = true;
+        userInteracted = true;
+        if (nextHasGallery) {
+          const g = galleries.get(nextSlide)!;
+          const center = galleryCenterScroll(g);
+          const entryOffset = step * Math.min(180, W * 0.14);
+          g.velocity = 0;
+          g.interacted = false;
+          g.scroll = center + entryOffset;
+          g.target = center;
+          g.snapped = true;
+          prevGalleryScroll = g.scroll;
+          inGallery = true;
+        } else {
+          target = centerForIndex(nextSlide);
+          if (currentHasGallery) {
+            scroll = target;
+            prevScroll = scroll;
+          }
+          snapped = true;
+          inGallery = false;
+        }
       };
 
       el.addEventListener("wheel", onWheel, { passive: false });
@@ -696,24 +1085,74 @@ export default function LiquidGlassCarouselSection({
       let raf = 0;
       let visible = true;
       const tick = () => {
-        if (!dragging) {
-          target += velocity;
-          velocity *= friction;
-          if (Math.abs(velocity) < 0.05) velocity = 0;
-          if (!snapped && performance.now() - lastInput > snapIdle) {
-            target = centerForIndex(nearestIndex(scroll));
-            snapped = true;
+        const g = activeGallery();
+        const targetBlend = g ? 1 : 0;
+        galleryBlend += (targetBlend - galleryBlend) * 0.14;
+        if (Math.abs(targetBlend - galleryBlend) < 0.002) galleryBlend = targetBlend;
+
+        let rawSpeed = 0;
+        if (g) {
+          if (!dragging) {
+            const [minB, maxB] = galleryBounds(g);
+            g.target += g.velocity;
+            if (g.target < minB) {
+              g.target = minB;
+              g.velocity = 0;
+            } else if (g.target > maxB) {
+              g.target = maxB;
+              g.velocity = 0;
+            }
+            g.velocity *= friction;
+            if (Math.abs(g.velocity) < 0.05) g.velocity = 0;
+            if (!g.snapped && performance.now() - g.lastInput > snapIdle) {
+              if (g.totalWidth <= W * 0.96) {
+                g.target = g.totalWidth / 2;
+              } else {
+                g.target = gallerySlotCenter(g, galleryNearest(g, g.scroll));
+              }
+              g.snapped = true;
+            }
+          }
+          const follow = dragging && dragPointerType !== "mouse" ? touchEase : g.snapped ? snapEase : ease;
+          g.scroll += (g.target - g.scroll) * follow;
+          rawSpeed = g.scroll - prevGalleryScroll;
+          prevGalleryScroll = g.scroll;
+        } else {
+          if (!dragging) {
+            target += velocity;
+            velocity *= friction;
+            if (Math.abs(velocity) < 0.05) velocity = 0;
+            if (!snapped && performance.now() - lastInput > snapIdle) {
+              target = centerForIndex(nearestIndex(scroll));
+              snapped = true;
+            }
+          }
+          const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? snapEase : ease;
+          scroll += (target - scroll) * follow;
+          const ci = sourceIndex(scroll);
+          if (ci !== lastCenter) {
+            lastCenter = ci;
+            activeSlide = ci;
+            setActive(ci);
+          }
+          rawSpeed = scroll - prevScroll;
+          prevScroll = scroll;
+          if (
+            galleries.has(ci) &&
+            !dragging &&
+            Math.abs(velocity) < 0.05 &&
+            snapped &&
+            Math.abs(target - scroll) < 1.5
+          ) {
+            const settledGallery = galleries.get(ci)!;
+            settledGallery.interacted = false;
+            settledGallery.scroll = galleryCenterScroll(settledGallery);
+            settledGallery.target = settledGallery.scroll;
+            prevGalleryScroll = settledGallery.scroll;
+            inGallery = true;
           }
         }
-        const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? snapEase : ease;
-        scroll += (target - scroll) * follow;
-        const ci = sourceIndex(scroll);
-        if (ci !== lastCenter) {
-          lastCenter = ci;
-          setActive(ci);
-        }
-        const rawSpeed = scroll - prevScroll;
-        prevScroll = scroll;
+
         const norm = Math.min(1, Math.abs(rawSpeed) / Math.max(1, shrinkMax));
         const k = norm > scrollEnergy ? shrinkAttack : shrinkDecay;
         scrollEnergy += (norm - scrollEnergy) * k;
@@ -765,13 +1204,19 @@ export default function LiquidGlassCarouselSection({
         el.removeEventListener("pointerleave", onLeave);
         el.removeEventListener("click", onClick);
         el.style.cursor = "";
-        releaseRenderer(renderer);
+        renderer.dispose();
         rt.dispose();
         lensQuad.geometry.dispose();
         lensMat.dispose();
         panelGeometry.dispose();
         pool.forEach((p) => p.mat.dispose());
         sources.forEach((s) => s.tex?.dispose());
+        galleries.forEach((g) => {
+          g.sources.forEach((s) => {
+            s.mat.dispose();
+            s.tex?.dispose();
+          });
+        });
         setCanvasOn(false);
       };
     };
@@ -784,7 +1229,7 @@ export default function LiquidGlassCarouselSection({
   useEffect(() => {
     const el = captionRef.current;
     if (!el || !canvasOn) return;
-    const tween = gsap.fromTo(el, { yPercent: 25, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: "power3.out" });
+    const tween = gsap.fromTo(el, { yPercent: 20, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.35, ease: "power2.out" });
     return () => {
       tween.kill();
     };
@@ -796,14 +1241,11 @@ export default function LiquidGlassCarouselSection({
     <section
       ref={wrapperRef}
       aria-label={ariaLabel}
-      className={cn(
-        "relative flex min-h-svh flex-col overflow-clip bg-background pt-[var(--section-space)] text-foreground",
-        className,
-      )}
+      className={cn("relative flex min-h-[85svh] flex-col justify-between overflow-clip bg-background py-[var(--section-space)] text-foreground", className)}
     >
-      {(eyebrow || title || serifTitle || description) && (
-        <div className="relative z-10 mx-auto w-[var(--container)]">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="relative z-10 mx-auto w-[var(--container)]">
+        {(eyebrow || title || serifTitle || description) && (
+          <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               {eyebrow && (
                 <p className="mb-2 font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-primary">
@@ -818,43 +1260,58 @@ export default function LiquidGlassCarouselSection({
               </p>
             )}
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
-      <div className="relative mx-[calc(50%-50vw+var(--sbw,0px)/2)] flex h-[80svh] min-h-[560px] w-[calc(100vw-var(--sbw,0px))] max-w-none items-center justify-center">
+      <div className="relative flex-1 min-h-[50svh] w-full flex items-center justify-center">
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className={cn(
-            "absolute inset-0 block size-full select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]",
-            !canvasOn && "invisible",
-          )}
+          className={cn("absolute inset-0 block size-full select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none]", !canvasOn && "invisible")}
         />
         <div
           className={cn(
-            "absolute inset-0 flex snap-x snap-mandatory items-center justify-start gap-4 overflow-x-auto px-8",
-            canvasOn && "sr-only",
+            "absolute inset-0 flex snap-x snap-mandatory items-center justify-start gap-6 overflow-x-auto px-8",
+            canvasOn && "sr-only"
           )}
         >
           {items.map((item, i) => {
             const body = (
-              <>
-                <img
-                  src={item.image}
-                  alt={item.alt ?? item.title}
-                  crossOrigin="anonymous"
-                  draggable={false}
-                  className="block h-[35svh] w-auto object-cover"
-                />
+              <div className="group relative overflow-hidden rounded-[var(--radius-card)] bg-card p-4 transition-transform hover:scale-[1.02]">
+                {item.gallery && item.gallery.length > 0 ? (
+                  <div className="flex items-center gap-4">
+                    {item.gallery.map((gItem) => (
+                      <img
+                        key={gItem.image}
+                        src={gItem.image}
+                        alt={gItem.alt ?? item.title}
+                        crossOrigin="anonymous"
+                        draggable={false}
+                        style={{
+                          objectPosition: `${Math.round((gItem.focalX ?? 0.5) * 100)}% ${Math.round((gItem.focalY ?? 0.35) * 100)}%`,
+                        }}
+                        className="block h-[35svh] w-auto max-w-[46svh] rounded-[var(--radius-image)] object-cover"
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <img
+                    src={item.image}
+                    alt={item.alt ?? item.title}
+                    crossOrigin="anonymous"
+                    draggable={false}
+                    className="block h-[35svh] w-auto rounded-[var(--radius-image)] object-cover"
+                  />
+                )}
                 <div className="mt-3">
                   <p className="font-serif text-lg leading-tight uppercase">{item.title}</p>
-                  {item.subtitle && <p className="font-mono text-xs leading-tight opacity-60 uppercase">{item.subtitle}</p>}
+                  {item.subtitle && <p className="font-mono text-xs opacity-60 uppercase">{item.subtitle}</p>}
                 </div>
-              </>
+              </div>
             );
             return item.href ? (
               <a
-                key={`${item.title}-${item.image}`}
+                key={i}
                 href={item.href}
                 ref={(node) => {
                   itemRefs.current[i] = node;
@@ -865,7 +1322,7 @@ export default function LiquidGlassCarouselSection({
               </a>
             ) : (
               <div
-                key={`${item.title}-${item.image}`}
+                key={i}
                 ref={(node) => {
                   itemRefs.current[i] = node;
                 }}
@@ -882,35 +1339,35 @@ export default function LiquidGlassCarouselSection({
             <div
               ref={captionRef}
               aria-live="polite"
-              className="pointer-events-none absolute left-1/2 top-[10%] z-10 -translate-x-1/2 px-4 text-center"
+              className="pointer-events-none absolute left-1/2 top-[8%] -translate-x-1/2 px-4 text-center z-10"
             >
-              <p className="font-serif text-[length:var(--text-h2)] leading-none uppercase tracking-wide text-foreground">
+              <p className="font-serif text-[length:var(--text-h2)] leading-none uppercase tracking-wide text-foreground drop-shadow-md">
                 {current.title}
               </p>
               {current.subtitle && (
-                <p className="mt-1 font-mono text-xs uppercase tracking-wider text-primary opacity-80">
+                <p className="mt-1 font-mono text-xs tracking-wider opacity-80 uppercase text-primary">
                   {current.subtitle}
                 </p>
               )}
             </div>
 
-            <div className="absolute bottom-[10%] left-1/2 z-10 flex -translate-x-1/2 items-center gap-4">
+            <div className="absolute bottom-[6%] left-1/2 z-10 flex -translate-x-1/2 items-center gap-4">
               <button
                 type="button"
                 aria-label="Vorige project"
                 onClick={() => goRef.current(-1)}
-                className="btn-secondary flex size-12 !min-h-0 items-center justify-center rounded-full !p-0 transition-colors hover:text-primary"
+                className="btn-secondary size-12 !p-0 !min-h-0 rounded-full flex items-center justify-center hover:text-primary transition-colors"
               >
                 <ChevronLeft className="size-5" />
               </button>
-              <p className="min-w-[4.5em] text-center font-mono text-xs tracking-widest tabular-nums text-foreground/80">
+              <p className="min-w-[4em] text-center font-mono text-xs tracking-widest tabular-nums text-foreground/80">
                 {`${String(active + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}
               </p>
               <button
                 type="button"
                 aria-label="Volgende project"
                 onClick={() => goRef.current(1)}
-                className="btn-primary flex size-12 !min-h-0 items-center justify-center rounded-full !p-0 transition-colors"
+                className="btn-primary size-12 !p-0 !min-h-0 rounded-full flex items-center justify-center transition-colors"
               >
                 <ChevronRight className="size-5" />
               </button>
