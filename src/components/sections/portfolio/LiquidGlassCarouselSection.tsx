@@ -8,14 +8,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-export interface LiquidGlassGalleryImage {
-  image: string;
-  alt?: string;
-  focalX?: number;
-  focalY?: number;
-  trimBars?: boolean;
-}
-
 export interface LiquidGlassItem {
   image: string;
   fallbackImage?: string;
@@ -23,7 +15,9 @@ export interface LiquidGlassItem {
   subtitle?: string;
   alt?: string;
   href?: string;
-  gallery?: LiquidGlassGalleryImage[];
+  focalX?: number;
+  focalY?: number;
+  trimBars?: boolean;
 }
 
 export interface LiquidGlassCarouselSectionProps {
@@ -40,52 +34,104 @@ export interface LiquidGlassCarouselSectionProps {
 
 const DEFAULT_ITEMS: LiquidGlassItem[] = [
   {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
-    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576432-64eqfpzl.jpg",
+    title: "Event Registratie",
+    subtitle: "Multi-Camera & Presentatie",
+    alt: "Twee cameramannen met professionele camera's op statieven tijdens een evenement",
+    href: "#contact-form-portrait",
+    focalX: 0.5,
+    focalY: 0.35,
+  },
+  {
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576434-5dlp2zcd.jpg",
+    title: "Drone Operations",
+    subtitle: "Luchtopnames & Buitenlocatie",
+    alt: "Twee mannen buiten met een drone-afstandsbediening",
+    href: "#contact-form-portrait",
+    focalX: 0.5,
+    focalY: 0.25,
+  },
+  {
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576435-xsmcrn0w.png",
+    title: "Club & Festival",
+    subtitle: "Podiumverlichting & Live Sfeer",
+    alt: "DJ achter een Pioneer-mengpaneel onder rode podiumverlichting",
+    href: "#contact-form-portrait",
+    focalX: 0.58,
+    focalY: 0.35,
+  },
+  {
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576436-6b1xoq3w.png",
+    title: "Live Productie",
+    subtitle: "Camerakraan & Stadionevenement",
+    alt: "Camerakraan en cameraman tijdens een grootschalig stadionevenement",
+    href: "#contact-form-portrait",
+    focalX: 0.6,
+    focalY: 0.5,
+    trimBars: true,
+  },
+  {
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576437-k2lnpm5p.jpg",
     title: "On Location Shoot",
     subtitle: "Behind The Scenes & Productie",
-    alt: "On Location shoot van Daan bij werkbus",
+    alt: "On location productie van DaanVisuals",
     href: "#contact-form-portrait",
+    focalX: 0.5,
+    focalY: 0.3,
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
-    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-35kaur29.png",
     title: "Monochrome Studio",
     subtitle: "Portret & Creative Directie",
-    alt: "Zwart-wit studio portret",
+    alt: "Zwart-wit studioportret van Daan met hoed",
     href: "#contact-form-portrait",
+    focalX: 0.56,
+    focalY: 0.38,
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
-    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770105-eog39vn1.jpg",
     title: "Neon Lighting",
     subtitle: "Sfeerimpressie & Belichting",
-    alt: "Neon belicht portret",
+    alt: "Portret van een vrouw in rood en blauw neonlicht",
     href: "#contact-form-portrait",
+    focalX: 0.5,
+    focalY: 0.3,
   },
   {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
-    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
-    title: "Event Registratie",
-    subtitle: "Multi-Camera & Presentatie",
-    alt: "Twee videografen met professionele camera's tijdens een evenement op locatie",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882254504-ewgjkxgp.jpg",
+    title: "Neon Portret",
+    subtitle: "Kleurcontrast & Belichting",
+    alt: "Portret van Daan in rood en blauw neonlicht",
     href: "#contact-form-portrait",
+    focalX: 0.55,
+    focalY: 0.32,
   },
   {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
-    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389410-nops230m.jpg",
-    title: "Drone Operations",
-    subtitle: "Luchtopnames & Buitenlocatie",
-    alt: "Daan bedient drone afstandsbediening op locatie",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
+    title: "Kinder Garden",
+    subtitle: "On Location Productie",
+    alt: "Productiebeeld Kinder Garden door DaanVisuals",
     href: "#contact-form-portrait",
+    focalX: 0.5,
+    focalY: 0.35,
   },
   {
-    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
-    fallbackImage: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798040389409-98o8r9cs.jpg",
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797972770104-cq40ak4l.jpg",
+    title: "Behind The Scenes",
+    subtitle: "Opname op Buitenlocatie",
+    alt: "Opname op buitenlocatie naast open werkbus",
+    href: "#contact-form-portrait",
+    focalX: 0.58,
+    focalY: 0.28,
+  },
+  {
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797882196801-v2d2mscr.png",
     title: "Cinematic Showcase",
     subtitle: "Video & Visual Productie",
-    alt: "Cinematic video highlight van DaanVisuals",
+    alt: "Cinematic showcase beeld van DaanVisuals",
     href: "#contact-form-portrait",
+    focalX: 0.5,
+    focalY: 0.35,
   },
 ];
 
@@ -424,18 +470,6 @@ export default function LiquidGlassCarouselSection({
       };
       measurePanel();
 
-      const fitToPanel = (image: HTMLImageElement) => {
-        const cap = Math.round(panelH * Math.min(window.devicePixelRatio || 1, 2) * textureDetail);
-        const height = image.naturalHeight || image.height;
-        const width = image.naturalWidth || image.width;
-        if (!height || height <= cap) return image;
-        const scaled = document.createElement("canvas");
-        scaled.width = Math.max(1, Math.round(width * (cap / height)));
-        scaled.height = cap;
-        scaled.getContext("2d")?.drawImage(image, 0, 0, scaled.width, scaled.height);
-        return scaled;
-      };
-
       const slotWidth = (index: number) => sources[index].aspect * panelH + panelGap;
       let offsets: number[] = [];
       let totalWidth = 0;
@@ -475,15 +509,15 @@ export default function LiquidGlassCarouselSection({
       let scroll = centerForIndex(0);
       let target = scroll;
       let userInteracted = false;
+      let dragging = false;
       let velocity = 0;
-      let prevScroll = 0;
+      let prevScroll = scroll;
       let scrollEnergy = 0;
       let lastInput = performance.now();
       let snapped = false;
       let lastCenter = -1;
 
       items.forEach((item, i) => {
-        if (item.gallery && item.gallery.length > 0) return;
         const primaryUrl = item.image;
         const fallbackUrl = item.fallbackImage || item.image;
 
@@ -497,9 +531,18 @@ export default function LiquidGlassCarouselSection({
               }
               const img = tex.image as HTMLImageElement;
               if (!img.naturalWidth || !img.naturalHeight) return;
-              sources[i].aspect = img.naturalWidth / img.naturalHeight;
+              const prevNearest = nearestIndex(target);
+              const prevDelta = scroll - target;
+              const dprLocal = Math.min(window.devicePixelRatio || 1, 2);
+              const cap = Math.round(panelH * dprLocal * textureDetail);
+              const { canvas, aspect } = cropAndFitImage(img, cap, {
+                focalX: item.focalX,
+                focalY: item.focalY,
+                trimBars: item.trimBars,
+              });
+              sources[i].aspect = aspect;
               measurePanel();
-              tex.image = fitToPanel(img) as HTMLImageElement;
+              tex.image = canvas as unknown as HTMLImageElement;
               tex.minFilter = THREE.LinearMipmapLinearFilter;
               tex.magFilter = THREE.LinearFilter;
               tex.generateMipmaps = true;
@@ -511,6 +554,11 @@ export default function LiquidGlassCarouselSection({
               if (!userInteracted) {
                 scroll = centerForIndex(0);
                 target = scroll;
+                prevScroll = scroll;
+              } else if (!dragging) {
+                target = centerForIndex(prevNearest);
+                scroll = target + prevDelta;
+                prevScroll = scroll;
               }
             },
             undefined,
@@ -529,157 +577,13 @@ export default function LiquidGlassCarouselSection({
       const pool: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; srcIndex: number; bound: boolean }[] = [];
       for (let r = 0; r < repeats; r++) {
         for (let i = 0; i < total; i++) {
-          const mat = new THREE.MeshBasicMaterial({ color: 0x1a1a1b, transparent: true });
+          const mat = new THREE.MeshBasicMaterial({ color: 0x090809, transparent: true });
           const mesh = new THREE.Mesh(panelGeometry, mat);
           mesh.visible = false;
           scene.add(mesh);
           pool.push({ mesh, mat, srcIndex: i, bound: false });
         }
       }
-
-      // Per-slide unique galleries (no repeats/clones)
-      type GallerySource = {
-        tex: THREE.Texture | null;
-        aspect: number;
-        mesh: THREE.Mesh;
-        mat: THREE.MeshBasicMaterial;
-        bound: boolean;
-      };
-      type GalleryState = {
-        slideIndex: number;
-        items: LiquidGlassGalleryImage[];
-        sources: GallerySource[];
-        offsets: number[];
-        effectiveGap: number;
-        totalWidth: number;
-        scroll: number;
-        target: number;
-        velocity: number;
-        interacted: boolean;
-        snapped: boolean;
-        lastInput: number;
-      };
-
-      const galleries = new Map<number, GalleryState>();
-      const recomputeGallery = (g: GalleryState) => {
-        const count = g.sources.length;
-        if (!count) return;
-        let cardsW = 0;
-        for (let i = 0; i < count; i++) cardsW += g.sources[i].aspect * panelH;
-        const naturalTotal = cardsW + Math.max(0, count - 1) * panelGap;
-        const targetSpan = W * 0.86;
-        g.effectiveGap =
-          count > 3 && naturalTotal < targetSpan
-            ? Math.max(panelGap, (targetSpan - cardsW) / (count - 1))
-            : panelGap;
-        g.offsets = [];
-        let acc = 0;
-        for (let i = 0; i < count; i++) {
-          g.offsets.push(acc);
-          acc += g.sources[i].aspect * panelH + g.effectiveGap;
-        }
-        g.totalWidth = Math.max(0, acc - g.effectiveGap);
-      };
-      const gallerySlotCenter = (g: GalleryState, idx: number) =>
-        (g.offsets[idx] ?? 0) + (g.sources[idx].aspect * panelH) / 2;
-      const galleryCenterScroll = (g: GalleryState) => {
-        const count = g.sources.length;
-        if (!count) return 0;
-        if (g.totalWidth <= W * 0.96) return g.totalWidth / 2;
-        return gallerySlotCenter(g, Math.floor((count - 1) / 2));
-      };
-      const galleryBounds = (g: GalleryState): [number, number] => {
-        const count = g.sources.length;
-        if (!count) return [0, 0];
-        if (g.totalWidth <= W * 0.96) {
-          const mid = g.totalWidth / 2;
-          return [mid, mid];
-        }
-        return [gallerySlotCenter(g, 0), gallerySlotCenter(g, count - 1)];
-      };
-      const galleryNearest = (g: GalleryState, value: number) => {
-        let best = 0;
-        let bestDist = Infinity;
-        for (let i = 0; i < g.sources.length; i++) {
-          const dist = Math.abs(gallerySlotCenter(g, i) - value);
-          if (dist < bestDist) {
-            bestDist = dist;
-            best = i;
-          }
-        }
-        return best;
-      };
-
-      items.forEach((item, slideIndex) => {
-        if (!item.gallery || !item.gallery.length) return;
-        const gItems = item.gallery;
-        const gSources: GallerySource[] = gItems.map(() => {
-          const mat = new THREE.MeshBasicMaterial({ color: 0x1a1a1b, transparent: true, opacity: 1 });
-          const mesh = new THREE.Mesh(panelGeometry, mat);
-          mesh.visible = false;
-          scene.add(mesh);
-          return { tex: null, aspect: 1.0, mesh, mat, bound: false };
-        });
-        const state: GalleryState = {
-          slideIndex,
-          items: gItems,
-          sources: gSources,
-          offsets: [],
-          effectiveGap: panelGap,
-          totalWidth: 0,
-          scroll: 0,
-          target: 0,
-          velocity: 0,
-          interacted: false,
-          snapped: true,
-          lastInput: performance.now(),
-        };
-        recomputeGallery(state);
-        state.scroll = galleryCenterScroll(state);
-        state.target = state.scroll;
-        galleries.set(slideIndex, state);
-
-        gItems.forEach((gItem, gi) => {
-          loader.load(gItem.image, (tex) => {
-            if (disposed) {
-              tex.dispose();
-              return;
-            }
-            const img = tex.image as HTMLImageElement;
-            if (!img.naturalWidth || !img.naturalHeight) return;
-            const dprLocal = Math.min(window.devicePixelRatio || 1, 2);
-            const cap = Math.round(panelH * dprLocal * textureDetail);
-            const { canvas, aspect } = cropAndFitImage(img, cap, {
-              focalX: gItem.focalX,
-              focalY: gItem.focalY,
-              trimBars: gItem.trimBars,
-            });
-            gSources[gi].aspect = aspect;
-            tex.image = canvas as unknown as HTMLImageElement;
-            tex.minFilter = THREE.LinearMipmapLinearFilter;
-            tex.magFilter = THREE.LinearFilter;
-            tex.generateMipmaps = true;
-            tex.anisotropy = maxAnisotropy;
-            tex.colorSpace = THREE.SRGBColorSpace;
-            tex.needsUpdate = true;
-            gSources[gi].tex = tex;
-            recomputeGallery(state);
-            if (!state.interacted) {
-              state.scroll = galleryCenterScroll(state);
-              state.target = state.scroll;
-            } else {
-              const [minB, maxB] = galleryBounds(state);
-              state.target = Math.max(minB, Math.min(maxB, state.target));
-              state.scroll = Math.max(minB, Math.min(maxB, state.scroll));
-            }
-          });
-        });
-      });
-
-      let activeSlide = 0;
-      let inGallery = galleries.has(0);
-      let galleryBlend = inGallery ? 1 : 0;
-      const activeGallery = () => (inGallery ? galleries.get(activeSlide) ?? null : null);
 
       const dpr = renderer.getPixelRatio() || 1;
       const bufferW = () => Math.max(1, Math.round(W * dpr));
@@ -744,17 +648,7 @@ export default function LiquidGlassCarouselSection({
         recomputeTotal();
         scroll = centerForIndex(current);
         target = scroll;
-        galleries.forEach((g) => {
-          recomputeGallery(g);
-          if (!g.interacted) {
-            g.scroll = galleryCenterScroll(g);
-            g.target = g.scroll;
-          } else {
-            const [minB, maxB] = galleryBounds(g);
-            g.target = Math.max(minB, Math.min(maxB, g.target));
-            g.scroll = Math.max(minB, Math.min(maxB, g.scroll));
-          }
-        });
+        prevScroll = scroll;
         lensUniforms.uAspect.value = W / H;
         lensUniforms.uSizeX.value = (narrow ? lensWidthNarrow : lensWidth) * (W / H);
         lensUniforms.uSizeY.value = (narrow ? lensHeightNarrow : lensHeight) * (W / H);
@@ -769,25 +663,16 @@ export default function LiquidGlassCarouselSection({
         poolIdx: number;
         srcIndex: number;
         centerX: number;
-        isGallery?: boolean;
-        galleryIdx?: number;
       };
       let panelRects: PanelRect[] = [];
-      let centeredPanel: { srcIndex: number; poolIdx: number; isGallery?: boolean; galleryIdx?: number } | null = null;
+      let centeredPanel: { srcIndex: number; poolIdx: number } | null = null;
       const layout = () => {
         panelRects = [];
         centeredPanel = null;
         let centeredDist = Infinity;
         const half = W * (0.5 + sideRoom);
-        const carouselOpacity = Math.max(0, Math.min(1, 1 - galleryBlend));
-        const gOpacity = Math.max(0, Math.min(1, galleryBlend));
-        const currentGallery = activeGallery();
 
         pool.forEach((p, poolIdx) => {
-          if (carouselOpacity <= 0.005) {
-            p.mesh.visible = false;
-            return;
-          }
           const rep = Math.floor(poolIdx / total);
           const i = p.srcIndex;
           const src = sources[i];
@@ -809,72 +694,25 @@ export default function LiquidGlassCarouselSection({
             p.mat.needsUpdate = true;
             p.bound = true;
           }
-          p.mat.opacity = carouselOpacity;
+          p.mat.opacity = 1;
           p.mesh.visible = true;
           p.mesh.position.set(centerX, 0, 0);
           p.mesh.scale.set(w, h, 1);
-          if (!currentGallery) {
-            const sx = centerX + W / 2;
-            const sy = H / 2;
-            panelRects.push({
-              left: sx - w / 2,
-              right: sx + w / 2,
-              top: sy - h / 2,
-              bottom: sy + h / 2,
-              poolIdx,
-              srcIndex: i,
-              centerX,
-            });
-            if (Math.abs(centerX) < centeredDist) {
-              centeredDist = Math.abs(centerX);
-              centeredPanel = { srcIndex: i, poolIdx };
-            }
-          }
-        });
-
-        galleries.forEach((g) => {
-          const isThisActive = g.slideIndex === activeSlide;
-          if (!isThisActive || gOpacity <= 0.005) {
-            g.sources.forEach((s) => {
-              s.mesh.visible = false;
-            });
-            return;
-          }
-          const shrink = 1 - 0.25 * scrollEnergy;
-          g.sources.forEach((s, gi) => {
-            const centerX = gallerySlotCenter(g, gi) - g.scroll;
-            const h = panelH * shrink;
-            const w = s.aspect * panelH * shrink;
-            if (s.tex && !s.bound) {
-              s.mat.map = s.tex;
-              s.mat.color.set(0xffffff);
-              s.mat.needsUpdate = true;
-              s.bound = true;
-            }
-            s.mat.opacity = gOpacity;
-            s.mesh.visible = Math.abs(centerX) <= half + w;
-            s.mesh.position.set(centerX, 0, 0);
-            s.mesh.scale.set(w, h, 1);
-            if (s.mesh.visible) {
-              const sx = centerX + W / 2;
-              const sy = H / 2;
-              panelRects.push({
-                left: sx - w / 2,
-                right: sx + w / 2,
-                top: sy - h / 2,
-                bottom: sy + h / 2,
-                poolIdx: gi,
-                srcIndex: g.slideIndex,
-                centerX,
-                isGallery: true,
-                galleryIdx: gi,
-              });
-              if (Math.abs(centerX) < centeredDist) {
-                centeredDist = Math.abs(centerX);
-                centeredPanel = { srcIndex: g.slideIndex, poolIdx: gi, isGallery: true, galleryIdx: gi };
-              }
-            }
+          const sx = centerX + W / 2;
+          const sy = H / 2;
+          panelRects.push({
+            left: sx - w / 2,
+            right: sx + w / 2,
+            top: sy - h / 2,
+            bottom: sy + h / 2,
+            poolIdx,
+            srcIndex: i,
+            centerX,
           });
+          if (Math.abs(centerX) < centeredDist) {
+            centeredDist = Math.abs(centerX);
+            centeredPanel = { srcIndex: i, poolIdx };
+          }
         });
       };
 
@@ -891,7 +729,6 @@ export default function LiquidGlassCarouselSection({
         return null;
       };
 
-      let dragging = false;
       let dragPointerId: number | null = null;
       let dragLastX = 0;
       let dragDist = 0;
@@ -916,15 +753,6 @@ export default function LiquidGlassCarouselSection({
         const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
         if (wheel === "horizontal" && !sideways) return;
         e.preventDefault();
-        const g = activeGallery();
-        if (g) {
-          const [minB, maxB] = galleryBounds(g);
-          g.interacted = true;
-          g.target = Math.max(minB, Math.min(maxB, g.target + (sideways ? e.deltaX : e.deltaY) * wheelSpeed));
-          g.lastInput = performance.now();
-          g.snapped = false;
-          return;
-        }
         userInteracted = true;
         target += (sideways ? e.deltaX : e.deltaY) * wheelSpeed;
         lastInput = performance.now();
@@ -949,14 +777,6 @@ export default function LiquidGlassCarouselSection({
         dragVel = 0;
         dragMoveT = performance.now();
         setHover(false);
-        const g = activeGallery();
-        if (g) {
-          g.velocity = 0;
-          g.interacted = true;
-          g.snapped = false;
-          g.lastInput = dragMoveT;
-          return;
-        }
         velocity = 0;
         userInteracted = true;
         snapped = false;
@@ -968,21 +788,11 @@ export default function LiquidGlassCarouselSection({
           const dx = e.clientX - dragLastX;
           dragLastX = e.clientX;
           dragDist += Math.abs(dx);
-          const g = activeGallery();
-          if (g) {
-            const [minB, maxB] = galleryBounds(g);
-            g.target = Math.max(minB, Math.min(maxB, g.target - dx * sens));
-            dragVel = dragVel * 0.6 + -dx * sens * 0.4;
-            dragMoveT = performance.now();
-            g.lastInput = dragMoveT;
-            g.snapped = false;
-          } else {
-            target -= dx * sens;
-            dragVel = dragVel * 0.6 + -dx * sens * 0.4;
-            dragMoveT = performance.now();
-            lastInput = dragMoveT;
-            snapped = false;
-          }
+          target -= dx * sens;
+          dragVel = dragVel * 0.6 + -dx * sens * 0.4;
+          dragMoveT = performance.now();
+          lastInput = dragMoveT;
+          snapped = false;
         }
         lastPointerX = e.clientX;
         lastPointerY = e.clientY;
@@ -999,17 +809,10 @@ export default function LiquidGlassCarouselSection({
           if (el.hasPointerCapture(dragPointerId)) el.releasePointerCapture(dragPointerId);
           dragPointerId = null;
         }
-        const g = activeGallery();
-        if (g) {
-          g.velocity = performance.now() - dragMoveT > flickIdle ? 0 : dragVel;
-          g.lastInput = performance.now();
-          g.snapped = false;
-        } else {
-          velocity = performance.now() - dragMoveT > flickIdle ? 0 : dragVel;
-          lastInput = performance.now();
-          snapped = false;
-        }
+        velocity = performance.now() - dragMoveT > flickIdle ? 0 : dragVel;
         dragVel = 0;
+        lastInput = performance.now();
+        snapped = false;
         suppressClick = dragDist > (dragPointerType === "mouse" ? clickSlop : touchClickSlop);
         if (dragPointerType === "mouse") setHover(rectOf(lastPointerX, lastPointerY) !== null);
         else setHover(false);
@@ -1038,20 +841,7 @@ export default function LiquidGlassCarouselSection({
         }
         const hit = rectOf(e.clientX, e.clientY);
         if (!hit) return;
-        const g = activeGallery();
-        if (g && hit.isGallery && hit.galleryIdx !== undefined) {
-          if (centeredPanel && centeredPanel.isGallery && hit.galleryIdx === centeredPanel.galleryIdx) {
-            followLink(hit.srcIndex, e);
-            return;
-          }
-          g.interacted = true;
-          g.velocity = 0;
-          g.target = gallerySlotCenter(g, hit.galleryIdx);
-          g.snapped = true;
-          setHover(false);
-          return;
-        }
-        if (centeredPanel && !centeredPanel.isGallery && hit.poolIdx === centeredPanel.poolIdx) {
+        if (centeredPanel && hit.poolIdx === centeredPanel.poolIdx) {
           followLink(hit.srcIndex, e);
           return;
         }
@@ -1062,36 +852,11 @@ export default function LiquidGlassCarouselSection({
         setHover(false);
       };
 
-      let prevGalleryScroll = activeGallery()?.scroll ?? 0;
       goRef.current = (step) => {
-        const nextSlide = ((activeSlide + step) % total + total) % total;
-        const nextHasGallery = galleries.has(nextSlide);
-        const currentHasGallery = inGallery;
-        activeSlide = nextSlide;
-        lastCenter = nextSlide;
-        setActive(nextSlide);
-        velocity = 0;
         userInteracted = true;
-        if (nextHasGallery) {
-          const g = galleries.get(nextSlide)!;
-          const center = galleryCenterScroll(g);
-          const entryOffset = step * Math.min(180, W * 0.14);
-          g.velocity = 0;
-          g.interacted = false;
-          g.scroll = center + entryOffset;
-          g.target = center;
-          g.snapped = true;
-          prevGalleryScroll = g.scroll;
-          inGallery = true;
-        } else {
-          target = centerForIndex(nextSlide);
-          if (currentHasGallery) {
-            scroll = target;
-            prevScroll = scroll;
-          }
-          snapped = true;
-          inGallery = false;
-        }
+        velocity = 0;
+        target = centerForIndex(nearestIndex(target) + step);
+        snapped = true;
       };
 
       el.addEventListener("wheel", onWheel, { passive: false });
@@ -1106,74 +871,24 @@ export default function LiquidGlassCarouselSection({
       let raf = 0;
       let visible = true;
       const tick = () => {
-        const g = activeGallery();
-        const targetBlend = g ? 1 : 0;
-        galleryBlend += (targetBlend - galleryBlend) * 0.14;
-        if (Math.abs(targetBlend - galleryBlend) < 0.002) galleryBlend = targetBlend;
-
-        let rawSpeed = 0;
-        if (g) {
-          if (!dragging) {
-            const [minB, maxB] = galleryBounds(g);
-            g.target += g.velocity;
-            if (g.target < minB) {
-              g.target = minB;
-              g.velocity = 0;
-            } else if (g.target > maxB) {
-              g.target = maxB;
-              g.velocity = 0;
-            }
-            g.velocity *= friction;
-            if (Math.abs(g.velocity) < 0.05) g.velocity = 0;
-            if (!g.snapped && performance.now() - g.lastInput > snapIdle) {
-              if (g.totalWidth <= W * 0.96) {
-                g.target = g.totalWidth / 2;
-              } else {
-                g.target = gallerySlotCenter(g, galleryNearest(g, g.scroll));
-              }
-              g.snapped = true;
-            }
-          }
-          const follow = dragging && dragPointerType !== "mouse" ? touchEase : g.snapped ? snapEase : ease;
-          g.scroll += (g.target - g.scroll) * follow;
-          rawSpeed = g.scroll - prevGalleryScroll;
-          prevGalleryScroll = g.scroll;
-        } else {
-          if (!dragging) {
-            target += velocity;
-            velocity *= friction;
-            if (Math.abs(velocity) < 0.05) velocity = 0;
-            if (!snapped && performance.now() - lastInput > snapIdle) {
-              target = centerForIndex(nearestIndex(scroll));
-              snapped = true;
-            }
-          }
-          const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? snapEase : ease;
-          scroll += (target - scroll) * follow;
-          const ci = sourceIndex(scroll);
-          if (ci !== lastCenter) {
-            lastCenter = ci;
-            activeSlide = ci;
-            setActive(ci);
-          }
-          rawSpeed = scroll - prevScroll;
-          prevScroll = scroll;
-          if (
-            galleries.has(ci) &&
-            !dragging &&
-            Math.abs(velocity) < 0.05 &&
-            snapped &&
-            Math.abs(target - scroll) < 1.5
-          ) {
-            const settledGallery = galleries.get(ci)!;
-            settledGallery.interacted = false;
-            settledGallery.scroll = galleryCenterScroll(settledGallery);
-            settledGallery.target = settledGallery.scroll;
-            prevGalleryScroll = settledGallery.scroll;
-            inGallery = true;
+        if (!dragging) {
+          target += velocity;
+          velocity *= friction;
+          if (Math.abs(velocity) < 0.05) velocity = 0;
+          if (!snapped && performance.now() - lastInput > snapIdle) {
+            target = centerForIndex(nearestIndex(scroll));
+            snapped = true;
           }
         }
-
+        const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? snapEase : ease;
+        scroll += (target - scroll) * follow;
+        const ci = sourceIndex(scroll);
+        if (ci !== lastCenter) {
+          lastCenter = ci;
+          setActive(ci);
+        }
+        const rawSpeed = scroll - prevScroll;
+        prevScroll = scroll;
         const norm = Math.min(1, Math.abs(rawSpeed) / Math.max(1, shrinkMax));
         const k = norm > scrollEnergy ? shrinkAttack : shrinkDecay;
         scrollEnergy += (norm - scrollEnergy) * k;
@@ -1232,12 +947,6 @@ export default function LiquidGlassCarouselSection({
         panelGeometry.dispose();
         pool.forEach((p) => p.mat.dispose());
         sources.forEach((s) => s.tex?.dispose());
-        galleries.forEach((g) => {
-          g.sources.forEach((s) => {
-            s.mat.dispose();
-            s.tex?.dispose();
-          });
-        });
         setCanvasOn(false);
       };
     };
@@ -1298,41 +1007,26 @@ export default function LiquidGlassCarouselSection({
         >
           {items.map((item, i) => {
             const body = (
-              <div className="group relative overflow-hidden rounded-[var(--radius-card)] bg-card p-4 transition-transform hover:scale-[1.02]">
-                {item.gallery && item.gallery.length > 0 ? (
-                  <div className="flex items-center gap-4">
-                    {item.gallery.map((gItem) => (
-                      <img
-                        key={gItem.image}
-                        src={gItem.image}
-                        alt={gItem.alt ?? item.title}
-                        crossOrigin="anonymous"
-                        draggable={false}
-                        style={{
-                          objectPosition: `${Math.round((gItem.focalX ?? 0.5) * 100)}% ${Math.round((gItem.focalY ?? 0.35) * 100)}%`,
-                        }}
-                        className="block h-[35svh] w-auto max-w-[46svh] rounded-[var(--radius-image)] object-cover"
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <img
-                    src={item.image}
-                    alt={item.alt ?? item.title}
-                    crossOrigin="anonymous"
-                    draggable={false}
-                    className="block h-[35svh] w-auto rounded-[var(--radius-image)] object-cover"
-                  />
-                )}
+              <div className="group relative overflow-hidden">
+                <img
+                  src={item.image}
+                  alt={item.alt ?? item.title}
+                  crossOrigin="anonymous"
+                  draggable={false}
+                  style={{
+                    objectPosition: `${Math.round((item.focalX ?? 0.5) * 100)}% ${Math.round((item.focalY ?? 0.35) * 100)}%`,
+                  }}
+                  className="block h-[35svh] w-auto object-cover"
+                />
                 <div className="mt-3">
-                  <p className="font-serif text-lg leading-tight uppercase">{item.title}</p>
+                  <p className="font-serif text-lg leading-tight uppercase text-foreground">{item.title}</p>
                   {item.subtitle && <p className="font-mono text-xs opacity-60 uppercase">{item.subtitle}</p>}
                 </div>
               </div>
             );
             return item.href ? (
               <a
-                key={i}
+                key={item.image}
                 href={item.href}
                 ref={(node) => {
                   itemRefs.current[i] = node;
@@ -1343,7 +1037,7 @@ export default function LiquidGlassCarouselSection({
               </a>
             ) : (
               <div
-                key={i}
+                key={item.image}
                 ref={(node) => {
                   itemRefs.current[i] = node;
                 }}
