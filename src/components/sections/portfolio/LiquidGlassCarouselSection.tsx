@@ -133,6 +133,15 @@ const DEFAULT_ITEMS: LiquidGlassItem[] = [
     focalX: 0.5,
     focalY: 0.35,
   },
+  {
+    image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798487248111-r058yxn6.png",
+    title: "Jo&Co",
+    subtitle: "Horeca & Teamfotografie",
+    alt: "Groepsfoto van het team van Jo&Co in feestelijke sfeer bij een bakstenen muur",
+    href: "#contact-form-portrait",
+    focalX: 0.5,
+    focalY: 0.3,
+  },
 ];
 
 const vertexShader = `
@@ -349,7 +358,7 @@ const detectSideBarBounds = (image: HTMLImageElement, width: number, height: num
 const cropAndFitImage = (
   image: HTMLImageElement,
   cap: number,
-  options: { focalX?: number; focalY?: number; trimBars?: boolean }
+  options: { focalX?: number; focalY?: number; trimBars?: boolean; bgColor?: string }
 ): { canvas: HTMLCanvasElement; aspect: number } => {
   const width = image.naturalWidth || image.width;
   const height = image.naturalHeight || image.height;
@@ -382,6 +391,8 @@ const cropAndFitImage = (
   canvas.height = outH;
   const ctx = canvas.getContext("2d");
   if (ctx) {
+    ctx.fillStyle = options.bgColor || "#090809";
+    ctx.fillRect(0, 0, outW, outH);
     ctx.drawImage(image, sx, sy, sw, sh, 0, 0, outW, outH);
   }
   return { canvas, aspect: targetAspect };
@@ -405,6 +416,9 @@ export default function LiquidGlassCarouselSection({
   const goRef = useRef<(step: number) => void>(() => {});
   const [canvasOn, setCanvasOn] = useState(false);
   const [active, setActive] = useState(0);
+  const [displayPos, setDisplayPos] = useState(0);
+  const [readyCount, setReadyCount] = useState(0);
+  const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
@@ -423,7 +437,6 @@ export default function LiquidGlassCarouselSection({
     const textureDetail = 1.5;
     const panelWidthMax = 0.78;
     const narrowBreakpoint = 768;
-    const repeats = 4;
     const ease = 0.09;
     const wheelSpeed = 1.4;
     const dragSpeed = 1.6;
@@ -458,132 +471,179 @@ export default function LiquidGlassCarouselSection({
       const camera = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, -100, 100);
       camera.position.z = 10;
       const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
-      const sources: { tex: THREE.Texture | null; aspect: number }[] = items.map(() => ({ tex: null, aspect: 1.33 }));
-      const loader = new THREE.TextureLoader();
-      loader.setCrossOrigin("anonymous");
+      const useMipmaps = renderer.capabilities.isWebGL2;
+      const resolvedBg = backgroundOf(wrapper);
+
+      const sources: { tex: THREE.Texture | null; aspect: number; ready: boolean }[] = items.map(() => ({
+        tex: null,
+        aspect: 1.33,
+        ready: false,
+      }));
+      let readyIndices: number[] = [];
       let disposed = false;
 
       const measurePanel = () => {
         let widest = 1;
-        for (let i = 0; i < sources.length; i++) widest = Math.max(widest, sources[i].aspect);
+        for (let i = 0; i < readyIndices.length; i++) {
+          widest = Math.max(widest, sources[readyIndices[i]].aspect);
+        }
         panelH = Math.min(H * panelHeight, (W * panelWidthMax) / widest);
       };
       measurePanel();
 
-      const slotWidth = (index: number) => sources[index].aspect * panelH + panelGap;
+      const slotWidthBySrc = (srcIdx: number) => sources[srcIdx].aspect * panelH + panelGap;
       let offsets: number[] = [];
       let totalWidth = 0;
       const recomputeTotal = () => {
+        readyIndices = [];
+        for (let i = 0; i < total; i++) {
+          if (sources[i].ready && sources[i].tex) readyIndices.push(i);
+        }
+        measurePanel();
         offsets = [];
         let acc = 0;
-        for (let i = 0; i < sources.length; i++) {
+        for (let pos = 0; pos < readyIndices.length; pos++) {
           offsets.push(acc);
-          acc += slotWidth(i);
+          acc += slotWidthBySrc(readyIndices[pos]);
         }
         totalWidth = acc;
       };
       recomputeTotal();
-      const slotCenter = (index: number) => offsets[index] + slotWidth(index) / 2 - panelGap / 2;
-      const centerForIndex = (index: number) => {
-        const loop = Math.floor(index / total);
-        const s = ((index % total) + total) % total;
-        return slotCenter(s) + loop * totalWidth;
+
+      const posMod = (pos: number) => {
+        const count = readyIndices.length;
+        if (!count) return 0;
+        return ((pos % count) + count) % count;
       };
-      const nearestIndex = (value: number) => {
-        if (!totalWidth) return 0;
+      const slotCenter = (pos: number) => {
+        const srcIdx = readyIndices[pos];
+        return offsets[pos] + slotWidthBySrc(srcIdx) / 2 - panelGap / 2;
+      };
+      const centerForPos = (pos: number) => {
+        const count = readyIndices.length;
+        if (!count || !totalWidth) return 0;
+        const loop = Math.floor(pos / count);
+        const p = posMod(pos);
+        return slotCenter(p) + loop * totalWidth;
+      };
+      const nearestPos = (value: number) => {
+        const count = readyIndices.length;
+        if (!count || !totalWidth) return 0;
         let best = 0;
         let bestDist = Infinity;
-        for (let i = 0; i < total; i++) {
-          const center = slotCenter(i);
+        for (let pos = 0; pos < count; pos++) {
+          const center = slotCenter(pos);
           const k = Math.round((value - center) / totalWidth);
           const dist = Math.abs(center + k * totalWidth - value);
           if (dist < bestDist) {
             bestDist = dist;
-            best = i + k * total;
+            best = pos + k * count;
           }
         }
         return best;
       };
-      const sourceIndex = (value: number) => ((nearestIndex(value) % total) + total) % total;
 
-      let scroll = centerForIndex(0);
-      let target = scroll;
+      let scroll = 0;
+      let target = 0;
       let userInteracted = false;
       let dragging = false;
       let velocity = 0;
-      let prevScroll = scroll;
+      let prevScroll = 0;
       let scrollEnergy = 0;
       let lastInput = performance.now();
       let snapped = false;
-      let lastCenter = -1;
+      let lastActiveSrc = -1;
+      let lastDisplayPos = -1;
+      let lastReadyCount = -1;
+
+      const buildTextureFromImage = (img: HTMLImageElement, item: LiquidGlassItem) => {
+        const dprLocal = Math.min(window.devicePixelRatio || 1, 2);
+        const cap = Math.max(512, Math.round(panelH * dprLocal * textureDetail));
+        try {
+          const { canvas, aspect } = cropAndFitImage(img, cap, {
+            focalX: item.focalX,
+            focalY: item.focalY,
+            trimBars: item.trimBars,
+            bgColor: resolvedBg,
+          });
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.minFilter = useMipmaps ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          tex.generateMipmaps = useMipmaps;
+          tex.anisotropy = maxAnisotropy;
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.needsUpdate = true;
+          return { tex, aspect };
+        } catch {
+          const tex = new THREE.Texture(img);
+          tex.minFilter = useMipmaps ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          tex.generateMipmaps = useMipmaps;
+          tex.anisotropy = maxAnisotropy;
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.needsUpdate = true;
+          const aspect = Math.min(1.4, Math.max(0.75, img.naturalWidth / img.naturalHeight));
+          return { tex, aspect };
+        }
+      };
 
       items.forEach((item, i) => {
         const primaryUrl = item.image;
-        const fallbackUrl = item.fallbackImage || item.image;
+        const fallbackUrl = item.fallbackImage || "";
 
         const loadWithUrl = (url: string, isFallback: boolean) => {
-          loader.load(
-            url,
-            (tex) => {
-              if (disposed) {
-                tex.dispose();
-                return;
-              }
-              const img = tex.image as HTMLImageElement;
-              if (!img.naturalWidth || !img.naturalHeight) return;
-              const prevNearest = nearestIndex(target);
-              const prevDelta = scroll - target;
-              const dprLocal = Math.min(window.devicePixelRatio || 1, 2);
-              const cap = Math.round(panelH * dprLocal * textureDetail);
-              const { canvas, aspect } = cropAndFitImage(img, cap, {
-                focalX: item.focalX,
-                focalY: item.focalY,
-                trimBars: item.trimBars,
-              });
-              sources[i].aspect = aspect;
-              measurePanel();
-              tex.image = canvas as unknown as HTMLImageElement;
-              tex.minFilter = THREE.LinearMipmapLinearFilter;
-              tex.magFilter = THREE.LinearFilter;
-              tex.generateMipmaps = true;
-              tex.anisotropy = maxAnisotropy;
-              tex.colorSpace = THREE.SRGBColorSpace;
-              tex.needsUpdate = true;
-              sources[i].tex = tex;
-              recomputeTotal();
-              if (!userInteracted) {
-                scroll = centerForIndex(0);
-                target = scroll;
-                prevScroll = scroll;
-              } else if (!dragging) {
-                target = centerForIndex(prevNearest);
-                scroll = target + prevDelta;
-                prevScroll = scroll;
-              }
-            },
-            undefined,
-            () => {
-              if (!isFallback && fallbackUrl && fallbackUrl !== primaryUrl) {
-                loadWithUrl(fallbackUrl, true);
-              }
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.decoding = "async";
+          img.onload = () => {
+            if (disposed || !img.naturalWidth || !img.naturalHeight) return;
+            const prevCount = readyIndices.length;
+            const prevPos = prevCount ? posMod(nearestPos(target)) : 0;
+            const prevSrcIdx = prevCount ? readyIndices[prevPos] : -1;
+            const prevDelta = scroll - target;
+
+            const { tex, aspect } = buildTextureFromImage(img, item);
+            sources[i].aspect = aspect;
+            sources[i].tex = tex;
+            sources[i].ready = true;
+            recomputeTotal();
+
+            if (!userInteracted) {
+              scroll = centerForPos(0);
+              target = scroll;
+              prevScroll = scroll;
+            } else if (!dragging) {
+              const nextPos = prevSrcIdx >= 0 ? readyIndices.indexOf(prevSrcIdx) : 0;
+              target = centerForPos(nextPos >= 0 ? nextPos : 0);
+              scroll = target + prevDelta;
+              prevScroll = scroll;
             }
-          );
+          };
+          img.onerror = () => {
+            if (disposed) return;
+            if (!isFallback && fallbackUrl && fallbackUrl !== primaryUrl) {
+              loadWithUrl(fallbackUrl, true);
+            }
+          };
+          img.src = url;
         };
 
         loadWithUrl(primaryUrl, false);
       });
 
       const panelGeometry = new THREE.PlaneGeometry(1, 1);
-      const pool: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; srcIndex: number; bound: boolean }[] = [];
-      for (let r = 0; r < repeats; r++) {
-        for (let i = 0; i < total; i++) {
-          const mat = new THREE.MeshBasicMaterial({ color: 0x090809, transparent: true });
+      const pool: { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial }[] = [];
+      const acquirePanel = (slotIdx: number) => {
+        while (pool.length <= slotIdx) {
+          const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: false });
           const mesh = new THREE.Mesh(panelGeometry, mat);
           mesh.visible = false;
+          mesh.frustumCulled = false;
           scene.add(mesh);
-          pool.push({ mesh, mat, srcIndex: i, bound: false });
+          pool.push({ mesh, mat });
         }
-      }
+        return pool[slotIdx];
+      };
 
       const dpr = renderer.getPixelRatio() || 1;
       const bufferW = () => Math.max(1, Math.round(W * dpr));
@@ -634,7 +694,7 @@ export default function LiquidGlassCarouselSection({
         uVignette: { value: 0 },
         uVignetteSize: { value: 0.3 },
         uSamples: { value: 16 },
-        uBgColor: { value: toSrgbVec3(backgroundOf(wrapper), "#090809") },
+        uBgColor: { value: toSrgbVec3(resolvedBg, "#090809") },
       };
       const lensMat = new THREE.ShaderMaterial({ uniforms: lensUniforms, vertexShader, fragmentShader });
       const lensQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), lensMat);
@@ -643,10 +703,9 @@ export default function LiquidGlassCarouselSection({
       const applyLook = () => {
         renderer.setClearColor(0x000000, 0);
         lensUniforms.uBgColor.value.copy(toSrgbVec3(backgroundOf(wrapper), "#090809"));
-        const current = sourceIndex(scroll);
-        measurePanel();
+        const currentPos = readyIndices.length ? posMod(nearestPos(scroll)) : 0;
         recomputeTotal();
-        scroll = centerForIndex(current);
+        scroll = centerForPos(currentPos);
         target = scroll;
         prevScroll = scroll;
         lensUniforms.uAspect.value = W / H;
@@ -670,50 +729,63 @@ export default function LiquidGlassCarouselSection({
         panelRects = [];
         centeredPanel = null;
         let centeredDist = Infinity;
-        const half = W * (0.5 + sideRoom);
+        const count = readyIndices.length;
 
-        pool.forEach((p, poolIdx) => {
-          const rep = Math.floor(poolIdx / total);
-          const i = p.srcIndex;
-          const src = sources[i];
-          let x = slotCenter(i) - scroll;
-          x = ((x % totalWidth) + totalWidth) % totalWidth;
-          x += (rep - Math.floor(repeats / 2)) * totalWidth;
-          if (x > half + totalWidth) x -= totalWidth * repeats;
-          const centerX = x;
-          if (Math.abs(centerX) > half + slotWidth(i)) {
-            p.mesh.visible = false;
-            return;
-          }
-          const shrink = 1 - 0.25 * scrollEnergy;
-          const h = panelH * shrink;
+        if (!count || !totalWidth) {
+          for (let i = 0; i < pool.length; i++) pool[i].mesh.visible = false;
+          return;
+        }
+
+        const half = W * (0.5 + sideRoom);
+        const shrink = 1 - 0.25 * scrollEnergy;
+        const h = panelH * shrink;
+        let used = 0;
+
+        for (let pos = 0; pos < count; pos++) {
+          const srcIndex = readyIndices[pos];
+          const src = sources[srcIndex];
+          if (!src.tex) continue;
+          const slotW = slotWidthBySrc(srcIndex);
           const w = src.aspect * panelH * shrink;
-          if (src.tex && !p.bound) {
-            p.mat.map = src.tex;
-            p.mat.color.set(0xffffff);
-            p.mat.needsUpdate = true;
-            p.bound = true;
+          const rawX = slotCenter(pos) - scroll;
+          const kMin = Math.floor((-half - slotW - rawX) / totalWidth);
+          const kMax = Math.ceil((half + slotW - rawX) / totalWidth);
+
+          for (let k = kMin; k <= kMax; k++) {
+            const centerX = rawX + k * totalWidth;
+            if (Math.abs(centerX) > half + slotW) continue;
+            const p = acquirePanel(used);
+            if (p.mat.map !== src.tex) {
+              p.mat.map = src.tex;
+              p.mat.color.set(0xffffff);
+              p.mat.needsUpdate = true;
+            }
+            p.mesh.visible = true;
+            p.mesh.position.set(centerX, 0, 0);
+            p.mesh.scale.set(w, h, 1);
+
+            const sx = centerX + W / 2;
+            const sy = H / 2;
+            panelRects.push({
+              left: sx - w / 2,
+              right: sx + w / 2,
+              top: sy - h / 2,
+              bottom: sy + h / 2,
+              poolIdx: used,
+              srcIndex,
+              centerX,
+            });
+            if (Math.abs(centerX) < centeredDist) {
+              centeredDist = Math.abs(centerX);
+              centeredPanel = { srcIndex, poolIdx: used };
+            }
+            used++;
           }
-          p.mat.opacity = 1;
-          p.mesh.visible = true;
-          p.mesh.position.set(centerX, 0, 0);
-          p.mesh.scale.set(w, h, 1);
-          const sx = centerX + W / 2;
-          const sy = H / 2;
-          panelRects.push({
-            left: sx - w / 2,
-            right: sx + w / 2,
-            top: sy - h / 2,
-            bottom: sy + h / 2,
-            poolIdx,
-            srcIndex: i,
-            centerX,
-          });
-          if (Math.abs(centerX) < centeredDist) {
-            centeredDist = Math.abs(centerX);
-            centeredPanel = { srcIndex: i, poolIdx };
-          }
-        });
+        }
+
+        for (let i = used; i < pool.length; i++) {
+          pool[i].mesh.visible = false;
+        }
       };
 
       const el = mount;
@@ -749,7 +821,7 @@ export default function LiquidGlassCarouselSection({
         setHover(rectOf(lastPointerX, lastPointerY) !== null);
       };
       const onWheel = (e: WheelEvent) => {
-        if (wheel === "off") return;
+        if (wheel === "off" || !readyIndices.length) return;
         const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
         if (wheel === "horizontal" && !sideways) return;
         e.preventDefault();
@@ -760,7 +832,7 @@ export default function LiquidGlassCarouselSection({
       };
       const onPointerDown = (e: PointerEvent) => {
         suppressClick = false;
-        if (dragging) return;
+        if (dragging || !readyIndices.length) return;
         if (e.button !== 0 && e.pointerType === "mouse") return;
         dragging = true;
         dragPointerId = e.pointerId;
@@ -839,6 +911,7 @@ export default function LiquidGlassCarouselSection({
           suppressClick = false;
           return;
         }
+        if (!readyIndices.length) return;
         const hit = rectOf(e.clientX, e.clientY);
         if (!hit) return;
         if (centeredPanel && hit.poolIdx === centeredPanel.poolIdx) {
@@ -847,15 +920,16 @@ export default function LiquidGlassCarouselSection({
         }
         userInteracted = true;
         velocity = 0;
-        target = centerForIndex(nearestIndex(scroll + hit.centerX));
+        target = centerForPos(nearestPos(scroll + hit.centerX));
         snapped = true;
         setHover(false);
       };
 
       goRef.current = (step) => {
+        if (!readyIndices.length) return;
         userInteracted = true;
         velocity = 0;
-        target = centerForIndex(nearestIndex(target) + step);
+        target = centerForPos(nearestPos(target) + step);
         snapped = true;
       };
 
@@ -871,21 +945,29 @@ export default function LiquidGlassCarouselSection({
       let raf = 0;
       let visible = true;
       const tick = () => {
-        if (!dragging) {
-          target += velocity;
-          velocity *= friction;
-          if (Math.abs(velocity) < 0.05) velocity = 0;
-          if (!snapped && performance.now() - lastInput > snapIdle) {
-            target = centerForIndex(nearestIndex(scroll));
-            snapped = true;
+        if (readyIndices.length) {
+          if (!dragging) {
+            target += velocity;
+            velocity *= friction;
+            if (Math.abs(velocity) < 0.05) velocity = 0;
+            if (!snapped && performance.now() - lastInput > snapIdle) {
+              target = centerForPos(nearestPos(scroll));
+              snapped = true;
+            }
           }
-        }
-        const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? snapEase : ease;
-        scroll += (target - scroll) * follow;
-        const ci = sourceIndex(scroll);
-        if (ci !== lastCenter) {
-          lastCenter = ci;
-          setActive(ci);
+          const follow = dragging && dragPointerType !== "mouse" ? touchEase : snapped ? snapEase : ease;
+          scroll += (target - scroll) * follow;
+
+          const p = posMod(nearestPos(scroll));
+          const srcIdx = readyIndices[p];
+          if (srcIdx !== lastActiveSrc || p !== lastDisplayPos || readyIndices.length !== lastReadyCount) {
+            lastActiveSrc = srcIdx;
+            lastDisplayPos = p;
+            lastReadyCount = readyIndices.length;
+            setActive(srcIdx);
+            setDisplayPos(p);
+            setReadyCount(readyIndices.length);
+          }
         }
         const rawSpeed = scroll - prevScroll;
         prevScroll = scroll;
@@ -956,16 +1038,40 @@ export default function LiquidGlassCarouselSection({
     return () => mm.revert();
   }, [items, wheel, lensColor]);
 
+  const fallbackItems = items.filter((item) => !failedUrls[item.image]);
+  const hasReady = readyCount > 0;
+  const totalCount = canvasOn ? readyCount : fallbackItems.length;
+  const safeDisplayPos = totalCount > 0 ? Math.min(displayPos, totalCount - 1) : 0;
+  const current = canvasOn
+    ? hasReady
+      ? (items[active] ?? items[0] ?? null)
+      : null
+    : (fallbackItems[safeDisplayPos] ?? items[active] ?? fallbackItems[0] ?? null);
+
   useEffect(() => {
     const el = captionRef.current;
-    if (!el || !canvasOn) return;
+    if (!el || !canvasOn || !hasReady) return;
     const tween = gsap.fromTo(el, { yPercent: 20, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.35, ease: "power2.out" });
     return () => {
       tween.kill();
     };
-  }, [active, canvasOn]);
+  }, [active, canvasOn, hasReady]);
 
-  const current = items[active] ?? items[0];
+  const handleStep = (step: number) => {
+    if (canvasOn) {
+      goRef.current(step);
+      return;
+    }
+    const len = fallbackItems.length;
+    if (!len) return;
+    const nextPos = (((safeDisplayPos + step) % len) + len) % len;
+    const nextItem = fallbackItems[nextPos];
+    const origIndex = items.indexOf(nextItem);
+    setDisplayPos(nextPos);
+    if (origIndex >= 0) setActive(origIndex);
+    const node = itemRefs.current[origIndex >= 0 ? origIndex : nextPos];
+    node?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  };
 
   return (
     <section
@@ -1002,10 +1108,11 @@ export default function LiquidGlassCarouselSection({
         <div
           className={cn(
             "absolute inset-0 flex snap-x snap-mandatory items-center justify-start gap-6 overflow-x-auto px-8",
-            canvasOn && "sr-only"
+            canvasOn ? "sr-only" : "pb-20"
           )}
         >
-          {items.map((item, i) => {
+          {fallbackItems.map((item, i) => {
+            const origIndex = items.indexOf(item);
             const body = (
               <div className="group relative overflow-hidden">
                 <img
@@ -1013,6 +1120,9 @@ export default function LiquidGlassCarouselSection({
                   alt={item.alt ?? item.title}
                   crossOrigin="anonymous"
                   draggable={false}
+                  onError={() => {
+                    setFailedUrls((prev) => (prev[item.image] ? prev : { ...prev, [item.image]: true }));
+                  }}
                   style={{
                     objectPosition: `${Math.round((item.focalX ?? 0.5) * 100)}% ${Math.round((item.focalY ?? 0.35) * 100)}%`,
                   }}
@@ -1029,7 +1139,7 @@ export default function LiquidGlassCarouselSection({
                 key={item.image}
                 href={item.href}
                 ref={(node) => {
-                  itemRefs.current[i] = node;
+                  itemRefs.current[origIndex >= 0 ? origIndex : i] = node;
                 }}
                 className="flex-none snap-center"
               >
@@ -1039,7 +1149,7 @@ export default function LiquidGlassCarouselSection({
               <div
                 key={item.image}
                 ref={(node) => {
-                  itemRefs.current[i] = node;
+                  itemRefs.current[origIndex >= 0 ? origIndex : i] = node;
                 }}
                 className="flex-none snap-center"
               >
@@ -1050,44 +1160,44 @@ export default function LiquidGlassCarouselSection({
         </div>
 
         {canvasOn && current && (
-          <>
-            <div
-              ref={captionRef}
-              aria-live="polite"
-              className="pointer-events-none absolute left-1/2 top-[8%] -translate-x-1/2 px-4 text-center z-10"
-            >
-              <p className="font-serif text-[length:var(--text-h2)] leading-none uppercase tracking-wide text-foreground drop-shadow-md">
-                {current.title}
+          <div
+            ref={captionRef}
+            aria-live="polite"
+            className="pointer-events-none absolute left-1/2 top-[8%] -translate-x-1/2 px-4 text-center z-10"
+          >
+            <p className="font-serif text-[length:var(--text-h2)] leading-none uppercase tracking-wide text-foreground drop-shadow-md">
+              {current.title}
+            </p>
+            {current.subtitle && (
+              <p className="mt-1 font-mono text-xs tracking-wider opacity-80 uppercase text-primary">
+                {current.subtitle}
               </p>
-              {current.subtitle && (
-                <p className="mt-1 font-mono text-xs tracking-wider opacity-80 uppercase text-primary">
-                  {current.subtitle}
-                </p>
-              )}
-            </div>
+            )}
+          </div>
+        )}
 
-            <div className="absolute bottom-[6%] left-1/2 z-10 flex -translate-x-1/2 items-center gap-4">
-              <button
-                type="button"
-                aria-label="Vorige project"
-                onClick={() => goRef.current(-1)}
-                className="btn-secondary size-12 !p-0 !min-h-0 rounded-full flex items-center justify-center hover:text-primary transition-colors"
-              >
-                <ChevronLeft className="size-5" />
-              </button>
-              <p className="min-w-[4em] text-center font-mono text-xs tracking-widest tabular-nums text-foreground/80">
-                {`${String(active + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}
-              </p>
-              <button
-                type="button"
-                aria-label="Volgende project"
-                onClick={() => goRef.current(1)}
-                className="btn-primary size-12 !p-0 !min-h-0 rounded-full flex items-center justify-center transition-colors"
-              >
-                <ChevronRight className="size-5" />
-              </button>
-            </div>
-          </>
+        {current && totalCount > 0 && (
+          <div className="absolute bottom-[6%] left-1/2 z-10 flex -translate-x-1/2 items-center gap-4">
+            <button
+              type="button"
+              aria-label="Vorige project"
+              onClick={() => handleStep(-1)}
+              className="btn-secondary size-12 !p-0 !min-h-0 rounded-full flex items-center justify-center hover:text-primary transition-colors"
+            >
+              <ChevronLeft className="size-5" />
+            </button>
+            <p className="min-w-[4em] text-center font-mono text-xs tracking-widest tabular-nums text-foreground/80">
+              {`${String(safeDisplayPos + 1).padStart(2, "0")} / ${String(totalCount).padStart(2, "0")}`}
+            </p>
+            <button
+              type="button"
+              aria-label="Volgende project"
+              onClick={() => handleStep(1)}
+              className="btn-primary size-12 !p-0 !min-h-0 rounded-full flex items-center justify-center transition-colors"
+            >
+              <ChevronRight className="size-5" />
+            </button>
+          </div>
         )}
       </div>
     </section>
