@@ -168,7 +168,7 @@ const FULL_WIDTH_MEDIA_ITEMS: FullWidthMediaItem[] = [
     type: "video",
     link: videoUrl(VIDEOS.sliderFpvOverbeek),
     poster: VIDEOS.sliderFpvOverbeek.poster,
-    titel: "FPV - overbeek makelaars ",
+    titel: "Aqua Lekdetectie - Promo",
   },
   {
     type: "video",
