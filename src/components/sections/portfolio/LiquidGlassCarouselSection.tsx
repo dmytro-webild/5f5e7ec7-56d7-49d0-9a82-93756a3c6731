@@ -233,7 +233,6 @@ const fragmentShader = `
     }
     colRgb /= max(caW, vec3(0.001));
     colA /= max(caW, vec3(0.001));
-    colRgb *= mix(0.91, 1.0, smoothstep(0.0, 0.38, shapeND));
     vec3 col = colRgb + uBgColor * (1.0 - colA);
     float r2 = shapeND * shapeND * 0.25;
     float gs = max(uNovaSize * uGlow * 0.003, 0.004);
@@ -268,20 +267,6 @@ const fragmentShader = `
     gl_FragColor = vec4(outc, 1.0);
   }
 `;
-
-const toColor = (css: string, fallback: string) => {
-  if (typeof document === "undefined") return new THREE.Color(fallback);
-  const c = document.createElement("canvas");
-  c.width = 1;
-  c.height = 1;
-  const ctx = c.getContext("2d");
-  if (!ctx) return new THREE.Color(fallback);
-  ctx.fillStyle = fallback;
-  ctx.fillStyle = css;
-  ctx.fillRect(0, 0, 1, 1);
-  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
-  return new THREE.Color().setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
-};
 
 const toSrgbVec3 = (css: string, fallback: string) => {
   if (typeof document === "undefined") return new THREE.Vector3(9 / 255, 8 / 255, 9 / 255);
@@ -571,7 +556,7 @@ export default function LiquidGlassCarouselSection({
           tex.magFilter = THREE.LinearFilter;
           tex.generateMipmaps = useMipmaps;
           tex.anisotropy = maxAnisotropy;
-          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.colorSpace = THREE.NoColorSpace;
           tex.needsUpdate = true;
           return { tex, aspect };
         } catch {
@@ -580,7 +565,7 @@ export default function LiquidGlassCarouselSection({
           tex.magFilter = THREE.LinearFilter;
           tex.generateMipmaps = useMipmaps;
           tex.anisotropy = maxAnisotropy;
-          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.colorSpace = THREE.NoColorSpace;
           tex.needsUpdate = true;
           const aspect = Math.min(1.4, Math.max(0.75, img.naturalWidth / img.naturalHeight));
           return { tex, aspect };
@@ -687,7 +672,7 @@ export default function LiquidGlassCarouselSection({
         uRimTangential: { value: 0.3 },
         uRimFreq1: { value: 2 },
         uRimFreq2: { value: 1 },
-        uBlueColor: { value: toColor(ringColor, "#ff1e27") },
+        uBlueColor: { value: toSrgbVec3(ringColor, "#ff1e27") },
         uRimLine: { value: 1 },
         uRimLinePos: { value: 0.488 },
         uRimLineWidth: { value: 0.003 },
