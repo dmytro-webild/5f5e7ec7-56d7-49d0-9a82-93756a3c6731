@@ -310,6 +310,12 @@ export default function HomePage() {
         <AboutTwoVoiceStatement
           monogram="DV"
           label="Over Daan"
+          words={[
+            "DAANVISUALS",
+            "VIDEO",
+            "FOTO",
+            "FPV DRONE"
+          ]}
           text="IK VERTAAL JOUW VERHAAL NAAR BEELDEN DIE BLIJVEN HANGEN."
           serifWords={[
             "verhaal",
