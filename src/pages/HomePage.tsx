@@ -90,7 +90,7 @@ const PORTFOLIO_ITEMS: LiquidGlassItem[] = [
   {
     image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1797980427369-lkdipjf6.png",
     title: "Kinder Garden",
-    subtitle: "On Location Productie",
+    subtitle: "On Location shoot",
     alt: "Productiebeeld Kinder Garden door DaanVisuals",
     href: "#contact-form-portrait",
     focalX: 0.5,
