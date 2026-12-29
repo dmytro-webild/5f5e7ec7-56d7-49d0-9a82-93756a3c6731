@@ -97,15 +97,7 @@ export default function Layout() {
             },
             {
               label: "LinkedIn",
-              href: "#"
-            },
-            {
-              label: "YouTube",
-              href: "#"
-            },
-            {
-              label: "Vimeo",
-              href: "#"
+              href: "https://www.linkedin.com/in/daan-van-eijk-a68918192/"
             }
           ]}
           buttonText="Plan een kennismaking"
