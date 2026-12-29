@@ -33,8 +33,8 @@ const PORTFOLIO_ITEMS: LiquidGlassItem[] = [
   },
   {
     image: "https://storage.googleapis.com/webild/users/user_3NnLv1yic5Iv8clLAxrqcmNCjEb/uploaded-1798221576435-xsmcrn0w.png",
-    title: "Club & Festival",
-    subtitle: "Podiumverlichting & Live Sfeer",
+    title: "Festival",
+    subtitle: "aftermovie",
     alt: "DJ achter een Pioneer-mengpaneel onder rode podiumverlichting",
     href: "#contact-form-portrait",
     focalX: 0.58,
