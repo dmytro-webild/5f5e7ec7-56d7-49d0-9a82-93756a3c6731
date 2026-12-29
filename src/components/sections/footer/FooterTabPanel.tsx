@@ -124,13 +124,22 @@ const FooterTabPanel = ({
       <nav aria-label={title} className={cn("relative z-10 flex flex-col items-center gap-3 text-center", align)}>
         {title && <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground">{title}</p>}
         <ul className="flex flex-col items-center gap-1">
-          {links.map((link, index) => (
-            <li key={index}>
-              <a href={link.href ?? "#"} className="block text-[length:var(--text-h3)] font-[number:var(--heading-weight)] uppercase leading-[1.05] [font-stretch:78%] transition-opacity duration-[var(--dur-fast)] hover:opacity-60">
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {links.map((link, index) => {
+            const href = link.href ?? "#";
+            const isExternal = /^https?:\/\//i.test(href);
+            return (
+              <li key={index}>
+                <a
+                  href={href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  className="block text-[length:var(--text-h3)] font-[number:var(--heading-weight)] uppercase leading-[1.05] [font-stretch:78%] transition-opacity duration-[var(--dur-fast)] hover:opacity-60"
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     );
@@ -195,7 +204,7 @@ const FooterTabPanel = ({
                   />
                 )
               )}
-              {linkList(socialsTitle, socials, "lg:col-start-3 lg:row-start-1 lg:mb-[clamp(6rem,12vw,10rem)]")}
+              {linkList(socialsTitle, socials, "z-20 self-center lg:col-start-3 lg:row-start-1 lg:self-center")}
             </div>
           </div>
 
