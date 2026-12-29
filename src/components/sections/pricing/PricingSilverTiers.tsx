@@ -5,7 +5,7 @@ import HighlightMarkerReveal from "@/components/library/osmo/text/HighlightMarke
 
 type PricingCard = {
   name: string;
-  price: string;
+  idealFor: string;
   tagline: string;
   features: string[];
   featured?: boolean;
@@ -19,6 +19,7 @@ type PricingCategory = {
   id: string;
   label: string;
   unit: string;
+  priceNote: string;
   cards: PricingCard[];
 };
 
@@ -26,11 +27,12 @@ const categories: PricingCategory[] = [
   {
     id: "vastgoed",
     label: "Vastgoed",
-    unit: "Vastgoed (per object) combinaties mogelijk",
+    unit: "PER OBJECT · COMBINATIES MOGELIJK",
+    priceNote: "Prijs op maat per object",
     cards: [
       {
         name: "Essential",
-        price: "€395",
+        idealFor: "Helder.",
         tagline: '"De woning helder en compleet in beeld."',
         features: [
           "Interieur en exterieur",
@@ -40,12 +42,12 @@ const categories: PricingCategory[] = [
           "Klaar voor Funda",
           "Levering binnen 2 dagen",
         ],
-        ctaText: "Offerte aanvragen",
+        ctaText: "Vraag prijs op maat aan",
         ctaHref: "#contact-form-portrait",
       },
       {
         name: "Cinematic",
-        price: "€595",
+        idealFor: "Opvallen.",
         tagline: '"Een woningfilm die blijft hangen."',
         featured: true,
         badge: "Meest gekozen",
@@ -64,7 +66,7 @@ const categories: PricingCategory[] = [
       },
       {
         name: "Signature",
-        price: "€895",
+        idealFor: "Topklasse.",
         tagline: '"De volledige presentatie van een topobject."',
         features: [
           "Alles uit Cinematic, met 50 foto's",
@@ -75,7 +77,7 @@ const categories: PricingCategory[] = [
           "Plattegrondanimatie",
           "3 verticale reels",
         ],
-        ctaText: "Offerte aanvragen",
+        ctaText: "Vraag prijs op maat aan",
         ctaHref: "#contact-form-portrait",
       },
     ],
@@ -83,11 +85,12 @@ const categories: PricingCategory[] = [
   {
     id: "events",
     label: "Events & Festivals",
-    unit: "per event",
+    unit: "PER EVENT · COMBINATIES MOGELIJK",
+    priceNote: "Prijs op maat per event",
     cards: [
       {
         name: "Essential",
-        price: "€995",
+        idealFor: "Sfeer.",
         tagline: '"De sfeer van je event, strak samengevat."',
         features: [
           "1 videograaf, tot 4 uur",
@@ -98,12 +101,12 @@ const categories: PricingCategory[] = [
           "1 verticale reel",
           "Levering binnen 7 dagen",
         ],
-        ctaText: "Offerte aanvragen",
+        ctaText: "Vraag prijs op maat aan",
         ctaHref: "#contact-form-portrait",
       },
       {
         name: "Cinematic",
-        price: "€3.195",
+        idealFor: "Beleving.",
         tagline: '"Een aftermovie die je terug wilt voelen."',
         featured: true,
         badge: "Meest gekozen",
@@ -122,7 +125,7 @@ const categories: PricingCategory[] = [
       },
       {
         name: "Signature",
-        price: "€4.950",
+        idealFor: "Alles.",
         tagline: '"Complete dekking, van opbouw tot slotact."',
         features: [
           "Alles uit Cinematic, met 2 makers",
@@ -133,7 +136,7 @@ const categories: PricingCategory[] = [
           "150 bewerkte eventfoto's",
           "6 reels en TikTok-edits",
         ],
-        ctaText: "Offerte aanvragen",
+        ctaText: "Vraag prijs op maat aan",
         ctaHref: "#contact-form-portrait",
       },
     ],
@@ -141,11 +144,12 @@ const categories: PricingCategory[] = [
   {
     id: "commercieel",
     label: "Commercieel",
-    unit: "per traject",
+    unit: "PER PROJECT · COMBINATIES MOGELIJK",
+    priceNote: "Prijs op maat per project",
     cards: [
       {
         name: "Essential",
-        price: "€2.195",
+        idealFor: "Zichtbaar.",
         tagline: '"Eén sterke video voor je website en socials."',
         features: [
           "Intake en shotlist",
@@ -156,12 +160,12 @@ const categories: PricingCategory[] = [
           "Gelicentieerde muziek",
           "Titels en logo-animatie",
         ],
-        ctaText: "Offerte aanvragen",
+        ctaText: "Vraag prijs op maat aan",
         ctaHref: "#contact-form-portrait",
       },
       {
         name: "Cinematic",
-        price: "€3.950",
+        idealFor: "Verhaal.",
         tagline: '"Een merkfilm met een duidelijk verhaal."',
         featured: true,
         badge: "Meest gekozen",
@@ -180,7 +184,7 @@ const categories: PricingCategory[] = [
       },
       {
         name: "Signature",
-        price: "€6.250",
+        idealFor: "Campagne.",
         tagline: '"Een complete campagne uit één productie."',
         features: [
           "Alles uit Cinematic, met 2 draaidagen",
@@ -191,11 +195,18 @@ const categories: PricingCategory[] = [
           "Voice-over (NL of EN)",
           "75 merkfoto's en 8 social cuts",
         ],
-        ctaText: "Offerte aanvragen",
+        ctaText: "Vraag prijs op maat aan",
         ctaHref: "#contact-form-portrait",
       },
     ],
   },
+];
+
+const pricingFactors = [
+  "Omvang van de opdracht",
+  "Locatie en reisafstand",
+  "Gewenste extra's",
+  "Levertijd",
 ];
 
 const extrasList = [
@@ -209,6 +220,27 @@ const extrasList = [
   "Taalversie",
   "360°",
 ];
+
+function prefillContactForm(categoryLabel: string, packageName: string) {
+  const form = document.querySelector<HTMLFormElement>("#contact-form-portrait form");
+  if (!form) return;
+
+  const projectTypeInput = form.querySelector<HTMLInputElement>('input[name="project_type"]');
+  if (!projectTypeInput) return;
+
+  const value = `${categoryLabel} – ${packageName}`;
+  const nativeSetter = Object.getOwnPropertyDescriptor(
+    window.HTMLInputElement.prototype,
+    "value",
+  )?.set;
+  if (nativeSetter) {
+    nativeSetter.call(projectTypeInput, value);
+  } else {
+    projectTypeInput.value = value;
+  }
+  projectTypeInput.dispatchEvent(new Event("input", { bubbles: true }));
+  projectTypeInput.dispatchEvent(new Event("change", { bubbles: true }));
+}
 
 export default function PricingSilverTiers() {
   const [activeTab, setActiveTab] = useState<string>("vastgoed");
@@ -265,7 +297,7 @@ export default function PricingSilverTiers() {
         {/* Category Unit Indicator */}
         <div className="text-center mb-8 -mt-6">
           <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-            {currentCategory.label} ({currentCategory.unit})
+            {currentCategory.unit}
           </span>
         </div>
 
@@ -279,9 +311,9 @@ export default function PricingSilverTiers() {
             transition={{ duration: 0.3 }}
             className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch"
           >
-            {currentCategory.cards.map((card, idx) => (
+            {currentCategory.cards.map((card) => (
               <div
-                key={idx}
+                key={`${currentCategory.id}-${card.name}`}
                 className={`relative flex flex-col justify-between rounded-[var(--radius-card)] p-6 sm:p-8 transition-all duration-300 ${
                   card.featured
                     ? "bg-[#161213] border-2 border-[#ff1e27] shadow-[0_0_30px_rgba(255,30,39,0.18)] lg:-translate-y-2"
@@ -305,19 +337,17 @@ export default function PricingSilverTiers() {
                     </h3>
                   </div>
 
-                  {/* Price */}
+                  {/* Ideal For Highlight */}
                   <div className="mb-4">
                     <span className="text-[10px] font-mono tracking-widest uppercase text-neutral-400 block mb-1">
-                      VANAF
+                      IDEAAL VOOR
                     </span>
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-none">
-                        {card.price}
-                      </span>
-                      <span className="text-xs text-neutral-400 font-sans">
-                        / {currentCategory.unit}
-                      </span>
-                    </div>
+                    <span className="font-serif text-4xl sm:text-5xl lg:text-[clamp(2.25rem,3.6vw,3.35rem)] tracking-tight text-white leading-none whitespace-nowrap block">
+                      {card.idealFor}
+                    </span>
+                    <span className="mt-2 block text-xs text-neutral-400 font-sans">
+                      {currentCategory.priceNote}
+                    </span>
                   </div>
 
                   {/* Tagline */}
@@ -329,8 +359,8 @@ export default function PricingSilverTiers() {
 
                   {/* Features List */}
                   <ul className="flex flex-col gap-3 mb-8">
-                    {card.features.map((feature, fIdx) => (
-                      <li key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-300 leading-snug">
+                    {card.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-300 leading-snug">
                         <Check className="w-4 h-4 text-[#ff1e27] shrink-0 mt-0.5" />
                         <span>{feature}</span>
                       </li>
@@ -342,6 +372,7 @@ export default function PricingSilverTiers() {
                 <div className="mt-auto pt-4">
                   <a
                     href={card.ctaHref}
+                    onClick={() => prefillContactForm(currentCategory.label, card.name)}
                     className={`block w-full py-3 px-4 rounded-[var(--radius-button)] text-center text-sm font-medium transition-all duration-200 ${
                       card.isRedButton
                         ? "bg-[#ff1e27] hover:bg-[#d6141c] text-white shadow-lg shadow-red-950/40"
@@ -355,6 +386,27 @@ export default function PricingSilverTiers() {
             ))}
           </motion.div>
         </AnimatePresence>
+
+        {/* Price Factors Block */}
+        <div className="mt-12 rounded-[var(--radius-card)] bg-[#120e0f] border border-white/10 p-6 sm:p-8">
+          <h3 className="text-center font-serif font-normal normal-case tracking-tight text-2xl sm:text-3xl text-white">
+            Waar hangt de prijs van af?
+          </h3>
+          <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {pricingFactors.map((factor) => (
+              <li
+                key={factor}
+                className="flex items-center gap-2.5 rounded-[var(--radius-card)] bg-white/[0.03] border border-white/10 px-4 py-3 text-xs sm:text-sm text-neutral-300 font-sans"
+              >
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-[#ff1e27] shrink-0" />
+                <span>{factor}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-center text-xs sm:text-sm text-neutral-400 font-sans">
+            Na een korte kennismaking ontvang je een heldere offerte, vrijblijvend.
+          </p>
+        </div>
 
         {/* Extra's */}
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center">
@@ -373,7 +425,7 @@ export default function PricingSilverTiers() {
 
         {/* Voetnoot */}
         <p className="mt-6 text-center text-xs text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-          Vanafprijzen, excl. btw en reiskosten. Drone onder voorbehoud van weer en luchtruim. Levertijden in werkdagen.
+          Excl. btw en reiskosten. Drone onder voorbehoud van weer en luchtruim. Levertijden in werkdagen.
         </p>
       </div>
     </section>
